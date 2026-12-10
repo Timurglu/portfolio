@@ -145,7 +145,7 @@ function selectedCategories() {
 function updateCash() {
   const saved = selectedCategories();
   byId("cash-summary").textContent = saved.length
-    ? saved.map(item => item.rate + "% " + item.name).join(" · ")
+    ? saved.map(item => item.rate + "% " + item.name).join(", ")
     : "Выберите две категории на следующий месяц.";
   byId("cash-open-label").textContent = saved.length ? "Изменить категории" : "Выбрать категории";
 }
@@ -836,7 +836,7 @@ function renderWeatherHours() {
 function displayWeather(report, cached = false) {
   currentWeather = report.current;
   const observed = currentWeather.time * 1000;
-  currentWeatherStamp = (cached ? weatherDate.format(observed) + " · " : "Данные на ")
+  currentWeatherStamp = (cached ? weatherDate.format(observed) + " " : "Данные на ")
     + weatherTime.format(observed) + " МСК";
   byId("temperature").textContent = temperatureLabel(currentWeather.temperature_2m);
   byId("conditions").textContent = weatherCondition(currentWeather.weather_code)[1];
