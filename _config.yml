@@ -1,4 +1,6 @@
 baseurl: "/portfolio"
+exclude:
+  - prime
 plugins:
   - jekyll-redirect-from
 redirect_from:
