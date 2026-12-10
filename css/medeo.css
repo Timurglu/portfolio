@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Medeo Sans";
+  src: url("../assets/fonts/medeo/MedeoSansVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-medeo-sans: "Medeo Sans", system-ui, sans-serif;
+}

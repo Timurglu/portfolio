@@ -13,10 +13,8 @@ redirect_from:
   <meta name="author" content="Тимур Глухов">
   <title>Антиплагиат — AI-ассистент в отчёте проверки | Тимур Глухов</title>
   <meta name="description" content="Кейс Антиплагиат: проектирование AI-ассистента на странице результатов проверки, JTBD, интерактивный прототип, zero-prompt подсказки и дизайн-система.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/medeo.css">
+  <link rel="stylesheet" href="css/styles.css?v=case-assistant-demo">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="alternate icon" href="favicon.ico">
@@ -54,356 +52,482 @@ redirect_from:
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/108725720" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="brand" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">TIMUR GLUHOV</a>
-      <nav class="nav"><a href="#work">Кейсы</a><a href="#contact">Контакты</a></nav>
+  <div class="site-shell antiplagiat-layout">
+    <header class="topbar antiplagiat-topbar">
+      <a class="antiplagiat-author" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">Timur Gluhov</a>
+      <div class="antiplagiat-wordmark">
+        <img src="assets/images/logo-antiplagiat-shield.svg" alt="" width="76" height="76">
+        <h1>Антиплагиат</h1>
+      </div>
+      <nav class="antiplagiat-header-links" aria-label="Ссылки портфолио">
+        <a href="#work">Кейсы</a>
+        <a href="https://t.me/Timurgl" target="_blank" rel="noopener noreferrer" aria-label="Telegram">tg</a>
+        <a href="https://github.com/Timurglu" target="_blank" rel="noopener noreferrer">github</a>
+        <a href="assets/timur-gluhov-cv.pdf" target="_blank" rel="noopener" aria-label="Резюме в PDF">cv.pdf</a>
+      </nav>
     </header>
+    <nav class="case-contents" aria-label="Разделы кейса">
+      <ol>
+        <li><a href="antiplagiat/#overview" aria-current="location"><span aria-hidden="true">01</span> О проекте</a></li>
+        <li><a href="antiplagiat/#problem"><span aria-hidden="true">02</span> Проблема</a></li>
+        <li><a href="antiplagiat/#task"><span aria-hidden="true">03</span> Задача</a></li>
+        <li><a href="antiplagiat/#research"><span aria-hidden="true">04</span> Исследование</a></li>
+        <li><a href="antiplagiat/#delivery"><span aria-hidden="true">05</span> Деливери</a></li>
+        <li><a href="antiplagiat/#results"><span aria-hidden="true">06</span> Результаты</a></li>
+      </ol>
+    </nav>
     <main class="case-page">
-      <!-- HERO -->
-      <section class="case-hero finta-hero reveal">
-        <div class="finta-hero-left">
-          <p class="case-label">Case 02 Антиплагиат</p>
-          <h1>Антиплагиат</h1>
-          <div class="finta-hero-tags">
-            <span class="finta-hero-tag">B2B &amp; B2C / EdTech</span>
-            <span class="finta-hero-tag">Web &amp; Mobile</span>
-            <span class="finta-hero-tag">AI Assistant &amp; UX Research</span>
-            <span class="finta-hero-tag">Middle Product Designer</span>
+      <div class="antiplagiat-opening">
+        <section id="overview" class="antiplagiat-context" aria-labelledby="antiplagiat-context-title">
+          <div class="antiplagiat-overview">
+            <div class="antiplagiat-summary">
+              <h2 id="antiplagiat-context-title">Контекст</h2>
+              <p class="antiplagiat-lead">
+                Антиплагиат — сервис для проверки документов и текстов на оригинальность.
+                Он показывает долю заимствований и AI-генерации, список источников и подробный отчёт по фрагментам текста.
+              </p>
+            </div>
+            <section class="antiplagiat-audience">
+              <h3>Наша аудитория</h3>
+              <ul>
+                <li>Студенты и магистранты готовят курсовые, дипломы и статьи.</li>
+                <li>Преподаватели и научные руководители проверяют чужие работы.</li>
+                <li>Авторы, редакторы и SEO-специалисты проверяют свои тексты перед публикацией.</li>
+              </ul>
+            </section>
           </div>
-        </div>
-      </section>
-
-      <!-- ЗАДАЧА И РЕШЕНИЕ -->
-      <section class="case-stack reveal reveal-delay-1">
-        <div class="case-grid case-grid-two">
-          <article class="case-block case-card">
-            <span class="case-card-label">Задача</span>
-            <h2 class="case-split-heading">
-              Встроить AI-ассистента в&nbsp;страницу результатов проверки, перевести абстрактные проценты в&nbsp;ясный план действий и&nbsp;снизить отток пользователей.
-            </h2>
-          </article>
-          <article class="case-block case-card">
-            <span class="case-card-label">Решение</span>
+          <section id="problem">
+            <h3>Проблема</h3>
+            <div>
+              <p>
+                После проверки пользователь видит на странице результатов, например, «Оригинальность 62%» и «AI-генерация 34%».
+                В продуктовых метриках и интервью мы увидели два повторяющихся паттерна.
+              </p>
+              <ul>
+                <li>Растерянность. Пользователь не понимает, нормальный ли у него результат и что делать дальше.</li>
+                <li>Просмотр без действий. До 40% пользователей уходят со страницы, не открыв ни одного раздела или отчёта.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="task">
+            <h3>Задача</h3>
             <p>
-              Спроектировал контекстного AI-ассистента прямо на&nbsp;дашборде отчёта: добавил понятный человеческий статус-вердикт, zero-prompt карточки-подсказки, локализацию машинных фрагментов по&nbsp;главам и&nbsp;интерактивный переход к&nbsp;нужному месту документа в&nbsp;1&nbsp;клик.
+              Встроить AI-ассистента в страницу результатов проверки. Он должен объяснять показатели,
+              подсвечивать фрагменты с высокой долей AI-генерации или совпадений и отвечать на вопросы пользователя в чате.
             </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ВВОДНЫЕ И ПРОБЛЕМАТИКА -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Контекст и проблематика</span>
-          <h3 class="finta-section-title">После проверки пользователь видит цифры отчёта, но&nbsp;остаётся один на&nbsp;один с&nbsp;вопросом «Что делать дальше?»:</h3>
-          <div class="finta-signals-grid">
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">01</span>
-              <h4>Растерянность от цифр</h4>
-              <p>Показатели «Оригинальность 46.53% ниже порога 70%» и&nbsp;«Присутствует ИИ-генерация» пугают пользователей, но&nbsp;не&nbsp;дают ответа, какие конкретно абзацы признаны сгенерированными.</p>
+          </section>
+          <section>
+            <h3>Цель</h3>
+            <p>
+              Увеличить долю пользователей, которые после проверки переходят к краткому или полному отчёту либо открывают другие его разделы.
+            </p>
+            <div class="antiplagiat-criteria">
+              <h4>Критерии успеха</h4>
+              <ul>
+                <li>75% пользователей воспользуются AI-ассистентом.</li>
+                <li>Drop-off снизится на 40%.</li>
+                <li>Retention Rate вырастет на 15%.</li>
+              </ul>
             </div>
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">02</span>
-              <h4>Ступор перед пустым инпутом</h4>
-              <p>Обычное поле ввода чата вызывает барьер чистого листа: люди не&nbsp;знают, как&nbsp;сформулировать вопрос нейросети и&nbsp;какие данные она способна предоставить по&nbsp;тексту.</p>
-            </div>
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">03</span>
-              <h4>Высокий Drop-off</h4>
-              <p>Пользователи закрывали сервис сразу после беглого взгляда на&nbsp;проценты, так и&nbsp;не&nbsp;перейдя к&nbsp;глубокому изучению отчёта и&nbsp;не&nbsp;совершая целевых действий.</p>
-            </div>
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">04</span>
-              <h4>Разные цели аудитории</h4>
-              <p>Студентам важно уложиться в&nbsp;норматив кафедры, преподавателям&nbsp;— пресечь фальсификацию (микрошрифт, скрытые символы), а&nbsp;авторам&nbsp;— избавиться от&nbsp;машинного тона статьи.</p>
-            </div>
-          </div>
-        </article>
-      </section>
+          </section>
+        </section>
+      </div>
 
       <!-- JTBD / ИССЛЕДОВАНИЕ АУДИТОРИИ -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Исследование аудитории</span>
-          <h3 class="finta-section-title">Три ключевых сегмента пользователей и&nbsp;их реальные задачи:</h3>
-          <div class="finta-signals-grid">
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">Студенты</span>
-              <h4>Студенты и магистранты</h4>
-              <p>Когда работа не&nbsp;проходит норматив, я&nbsp;хочу увидеть, какие конкретно главы признаны ИИ и&nbsp;получить понятные советы по&nbsp;рерайту, чтобы вовремя защитить работу без&nbsp;риска дисквалификации.</p>
-            </div>
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">Преподаватели</span>
-              <h4>Преподаватели и рецензенты</h4>
-              <p>Когда студент показывает пограничный результат, я&nbsp;хочу быстро отделить корректные цитаты от&nbsp;плагиата и&nbsp;сразу узнать о&nbsp;попытках обхода системы (замена символов, микрошрифт, маскировка).</p>
-            </div>
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">Авторы / SEO</span>
-              <h4>Авторы, редакторы и копирайтеры</h4>
-              <p>Когда я&nbsp;сдаю коммерческий лонгрид, я&nbsp;хочу локализовать машинные обороты по&nbsp;разделам и&nbsp;отделить внешние совпадения от&nbsp;самоцитирования, чтобы статья успешно ранжировалась в&nbsp;поиске.</p>
-            </div>
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">Бенчмарки</span>
-              <h4>Конкурентный анализ</h4>
-              <p>Изучил практики рынка: ТЕКСТ.РУ (версионность и&nbsp;история правок), Paperpal (zero-prompt старт без&nbsp;ввода текста), GPTzero (вердикт на&nbsp;человеческом языке и&nbsp;топ подозрительных фраз).</p>
-            </div>
+      <section id="research" class="case-stack">
+        <div class="antiplagiat-research-intro">
+          <h2>Дискавери</h2>
+          <p>
+            Я начал с того, что разобрал сценарий после проверки документа. В отчёте уже были проценты и ссылки на источники. Мне было важно понять, как пользователи читают эти данные и в какой момент им не хватает подсказки.
+          </p>
+          <p>
+            Для этого я провёл три интервью — по одному с представителем каждой группы нашей целевой аудитории.
+          </p>
+        </div>
+
+        <section id="interviews" class="case-research-cards" aria-labelledby="case-interviews-title">
+          <h3 id="case-interviews-title">Интервью</h3>
+          <div class="case-research-row" tabindex="0" aria-label="Три интервью с пользователями">
+            <article class="case-research-group">
+              <header>
+                <h4>Иван</h4>
+                <p>Студент 2-го курса факультета управления, пишет курсовую</p>
+              </header>
+              <dl>
+                <div>
+                  <dt>Что ты делаешь, когда получаешь отчёт по работе?</dt>
+                  <dd>Смотрю на проценты. Хочется сразу понять, что в порядке и с чего начать правки.</dd>
+                </div>
+                <div>
+                  <dt>Что делаешь, если отчёт показывает высокий процент AI-генерации?</dt>
+                  <dd>Листаю отчёт. Ищу моменты, где больше всего отмеченных фрагментов.</dd>
+                </div>
+                <div>
+                  <dt>Как ты понимаешь, что работа проходит проверку?</dt>
+                  <dd>Сверяю процент с порогом кафедры.</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="case-research-group">
+              <header>
+                <h4>Константин</h4>
+                <p>Преподаёт информационные дисциплины и руководит научными работами</p>
+              </header>
+              <dl>
+                <div>
+                  <dt>Что ты смотришь первым, когда получаешь очередную работу на проверку?</dt>
+                  <dd>Краткую сводку. По ней решаю, стоит ли открывать полный отчёт.</dd>
+                </div>
+                <div>
+                  <dt>Что делаешь, когда процент совпадений или AI-генерации высокий?</dt>
+                  <dd>Ищу ключевые совпадения и ссылки на источники, чтобы показать студенту, что доработать.</dd>
+                </div>
+                <div>
+                  <dt>Что проверяешь, если результат пограничный, а текст всё равно вызывает сомнения?</dt>
+                  <dd>Ищу предупреждения о возможном обходе проверки и смотрю отмеченные места.</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="case-research-group">
+              <header>
+                <h4>Анжелика</h4>
+                <p>Автор научных текстов, хочет стать кандидатом наук</p>
+              </header>
+              <dl>
+                <div>
+                  <dt>Как работаешь с отчётом по длинной статье?</dt>
+                  <dd>Ищу, в каких главах больше всего отмеченных фрагментов, и дорабатываю их в первую очередь.</dd>
+                </div>
+                <div>
+                  <dt>Что делаешь, если сама написала фрагмент, а сервис отметил его как AI-генерацию?</dt>
+                  <dd>Открываю конкретный абзац. Хочу понять, какие формулировки вызвали сомнения, чтобы проверить их и обсудить с научруком.</dd>
+                </div>
+              </dl>
+            </article>
           </div>
-        </article>
+        </section>
+
+        <section id="interview-insights" class="antiplagiat-research-intro case-interview-insights" aria-labelledby="case-interview-insights-title">
+          <h2 id="case-interview-insights-title">Ключевые инсайты из интервью</h2>
+          <ul>
+            <li>Сразу показать, проходит ли оригинальность порог.</li>
+            <li>Дать короткую сводку, чтобы решить, нужно ли открывать полный отчёт.</li>
+            <li>Показывать ключевые совпадения со ссылками на источники.</li>
+            <li>Выделять главы, где больше всего отмеченных фрагментов.</li>
+            <li>Объяснять, какие формулировки вызвали отметку об AI-генерации.</li>
+          </ul>
+        </section>
+
+        <div class="antiplagiat-research-intro">
+          <p>Дальше я начал формулировать джобы для каждого сегмента аудитории. Для каждого описал ситуацию, задачу пользователя и результат, к которому он стремится.</p>
+        </div>
+
+        <section id="jobs" class="case-research-cards" aria-labelledby="case-jobs-title">
+          <h3 id="case-jobs-title">JTBD</h3>
+          <div class="case-research-row" tabindex="0" aria-label="Job Stories по трём сегментам">
+            <article class="case-research-group">
+              <header>
+                <h4>Студенты и магистранты</h4>
+              </header>
+              <ul>
+                <li>
+                  <p><strong>Когда</strong> я загружаю работу и вижу в отчёте несколько процентов,</p>
+                  <p><strong>я хочу</strong> понять результат простым языком и получить план правок,</p>
+                  <p><strong>чтобы</strong> сразу заняться критичными местами.</p>
+                </li>
+                <li>
+                  <p><strong>Когда</strong> я получаю процент оригинальности,</p>
+                  <p><strong>я хочу</strong> сверить его с минимальным порогом вуза или кафедры,</p>
+                  <p><strong>чтобы</strong> сразу понять, проходит ли работа проверку.</p>
+                </li>
+                <li>
+                  <p><strong>Когда</strong> сервис отмечает высокую долю AI-генерации,</p>
+                  <p><strong>я хочу</strong> увидеть главы с наибольшим числом отметок и перейти к ним,</p>
+                  <p><strong>чтобы</strong> не перечитывать работу целиком.</p>
+                </li>
+                <li>
+                  <p><strong>Когда</strong> сервис помечает абзац, который я написал сам,</p>
+                  <p><strong>я хочу</strong> понять, какие формулировки вызвали подозрение,</p>
+                  <p><strong>чтобы</strong> проверить спорное место и предметно обсудить его с научруком.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="case-research-group">
+              <header>
+                <h4>Преподаватели и научные руководители</h4>
+              </header>
+              <ul>
+                <li>
+                  <p><strong>Когда</strong> мне присылают очередную работу на проверку,</p>
+                  <p><strong>я хочу</strong> быстро получить короткое резюме по совпадениям и AI-генерации,</p>
+                  <p><strong>чтобы</strong> решить, нужно ли открывать полный отчёт.</p>
+                </li>
+                <li>
+                  <p><strong>Когда</strong> в работе много совпадений или отметок AI-генерации,</p>
+                  <p><strong>я хочу</strong> увидеть ключевые фрагменты и ссылки на первоисточники,</p>
+                  <p><strong>чтобы</strong> объяснить студенту, что именно нужно доработать.</p>
+                </li>
+                <li>
+                  <p><strong>Когда</strong> в отчёте много совпадений,</p>
+                  <p><strong>я хочу</strong> отделить оформленные цитаты и библиографию от заимствований без ссылки,</p>
+                  <p><strong>чтобы</strong> обоснованно оценить работу.</p>
+                </li>
+                <li>
+                  <p><strong>Когда</strong> результат пограничный или текст вызывает сомнения,</p>
+                  <p><strong>я хочу</strong> увидеть предупреждения о возможном обходе проверки и отмеченные места,</p>
+                  <p><strong>чтобы</strong> сначала проверить спорный фрагмент и решить, стоит ли читать работу целиком.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="case-research-group">
+              <header>
+                <h4>Авторы, редакторы и SEO-специалисты</h4>
+              </header>
+              <ul>
+                <li>
+                  <p><strong>Когда</strong> я готовлю статью к сдаче заказчику,</p>
+                  <p><strong>я хочу</strong> сверить уникальность и долю AI-генерации с требованиями из ТЗ,</p>
+                  <p><strong>чтобы</strong> сдать материал с первой итерации.</p>
+                </li>
+                <li>
+                  <p><strong>Когда</strong> я редактирую черновик, подготовленный с помощью нейросети,</p>
+                  <p><strong>я хочу</strong> перейти из отчёта к отмеченным фразам и абзацам,</p>
+                  <p><strong>чтобы</strong> точечно их доработать и сохранить естественный тон.</p>
+                </li>
+                <li>
+                  <p><strong>Когда</strong> я проверяю длинную статью,</p>
+                  <p><strong>я хочу</strong> увидеть, в каких главах больше всего отмеченных фрагментов,</p>
+                  <p><strong>чтобы</strong> усилить слабые разделы фактами и примерами без полной переработки текста.</p>
+                </li>
+                <li>
+                  <p><strong>Когда</strong> я готовлю новую статью для блога или серии материалов,</p>
+                  <p><strong>я хочу</strong> отделить внешние совпадения от повторов собственных публикаций,</p>
+                  <p><strong>чтобы</strong> развести темы и поисковые запросы старой и новой статей.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <div class="antiplagiat-research-intro">
+          <p>Эти джобы легли в основу сценариев ассистента. Он объясняет результат простым языком, предлагает следующий шаг и помогает перейти к нужному фрагменту документа.</p>
+        </div>
+
       </section>
 
       <!-- ГИПОТЕЗЫ -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card case-card-hypothesis">
-          <span class="case-card-label">Продуктовые гипотезы</span>
-          <div style="display: grid; gap: 16px;">
-            <blockquote class="finta-hypothesis-quote">
-              <strong>1. Человеческий вердикт:</strong> Если сразу при&nbsp;открытии покажем в&nbsp;чате понятный вердикт (работа в норме или требуется доработка), то снимем первую тревогу пользователя, потому что переведём абстрактные проценты в&nbsp;ясный статус.
-            </blockquote>
-            <blockquote class="finta-hypothesis-quote">
-              <strong>2. Zero-prompt подсказки:</strong> Если добавим готовые карточки-саджесты (Где найден ИИ?, Советы по рерайту, Объяснить маркеры ИИ), то вовлечём пользователя в&nbsp;диалог в&nbsp;1&nbsp;клик и&nbsp;уберём ступор перед&nbsp;пустым полем ввода.
-            </blockquote>
-            <blockquote class="finta-hypothesis-quote">
-              <strong>3. Локализация риска:</strong> Если ассистент будет подсвечивать конкретные главы документа с&nbsp;максимальным риском (например, Раздел 1.2 — 80% машинного тона), пользователь перестанет смотреть на&nbsp;общие графики и&nbsp;пойдёт исправлять конкретный текст.
-            </blockquote>
-            <blockquote class="finta-hypothesis-quote">
-              <strong>4. Прямой переход к&nbsp;тексту:</strong> Если сделаем в&nbsp;теле ответа интерактивную кнопку перехода к&nbsp;нужной главе (Посмотреть Раздел 1.2), путь до&nbsp;правки сократится до&nbsp;одного клика без&nbsp;ручного листания всего документа.
-            </blockquote>
-          </div>
+      <section id="hypotheses" class="case-research-cards" aria-labelledby="case-hypotheses-title">
+        <h3 id="case-hypotheses-title">Гипотезы</h3>
+        <p class="case-hypotheses-intro">На основе джобов и инсайтов из интервью я сформулировал четыре гипотезы для AI-ассистента.</p>
+        <ul class="case-research-row case-hypotheses" tabindex="0" aria-label="Четыре продуктовые гипотезы">
+          <li>
+            <strong>Если</strong> при открытии отчёта ассистент объяснит результат простым языком и покажет, проходит ли работа порог,
+            <strong>то</strong> пользователь быстрее поймёт, нужна ли доработка,
+            <strong>потому что</strong> сможет принять решение сразу по сводке.
+          </li>
+          <li>
+            <strong>Если</strong> добавить готовые вопросы о совпадениях, AI-генерации и первых правках,
+            <strong>то</strong> больше пользователей начнут диалог,
+            <strong>потому что</strong> смогут выбрать первый вопрос и сразу получить ответ.
+          </li>
+          <li>
+            <strong>Если</strong> ассистент выделит главы с наибольшим числом совпадений или отметок AI-генерации,
+            <strong>то</strong> пользователи чаще будут открывать отмеченные разделы,
+            <strong>потому что</strong> сразу увидят, с чего начать проверку.
+          </li>
+          <li>
+            <strong>Если</strong> добавить в ответы прямые ссылки на конкретные фрагменты отчёта,
+            <strong>то</strong> больше пользователей перейдут к подробному разбору,
+            <strong>потому что</strong> нужный фрагмент будет доступен в один клик.
+          </li>
+        </ul>
+      </section>
+
+      <section id="prioritization" class="case-research-cards case-ice" aria-labelledby="case-ice-title">
+        <h3 id="case-ice-title">Валидация и приоритизация гипотез</h3>
+        <div class="antiplagiat-research-intro">
+          <p>Я сопоставил гипотезы с задачами из интервью и оценил, какие решения стоит проверить первыми. Для каждой гипотезы определил, какое действие пользователя покажет, что сценарий сработал.</p>
+          <p id="case-ice-method">Это предварительная оценка. Влияние, уверенность и простоту реализации оценил по шкале от 1 до 10. Чем проще реализовать гипотезу, тем выше её оценка E. Итоговый балл ICE — произведение трёх оценок (I × C × E).</p>
+        </div>
+
+        <div class="case-ice-scroll" tabindex="0" role="region" aria-label="Матрица ICE">
+          <table aria-labelledby="case-ice-title" aria-describedby="case-ice-method">
+            <thead>
+              <tr>
+                <th scope="col">Гипотеза</th>
+                <th scope="col">I <span>Влияние</span></th>
+                <th scope="col">C <span>Уверенность</span></th>
+                <th scope="col">E <span>Простота</span></th>
+                <th scope="col">Балл ICE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Понятная сводка <span>Пользователь понимает, проходит ли работа порог и нужна ли доработка.</span></th>
+                <td>10</td>
+                <td>10</td>
+                <td>10</td>
+                <td>1000</td>
+              </tr>
+              <tr>
+                <th scope="row">Готовые вопросы <span>Пользователь начинает диалог прямо с первого экрана.</span></th>
+                <td>9</td>
+                <td>10</td>
+                <td>9</td>
+                <td>810</td>
+              </tr>
+              <tr>
+                <th scope="row">Подсветка глав <span>Пользователь находит и открывает главы с наибольшим числом отметок.</span></th>
+                <td>10</td>
+                <td>10</td>
+                <td>8</td>
+                <td>800</td>
+              </tr>
+              <tr>
+                <th scope="row">Прямые ссылки на фрагменты <span>Пользователь переходит из ответа ассистента к нужному фрагменту отчёта.</span></th>
+                <td>10</td>
+                <td>10</td>
+                <td>8</td>
+                <td>800</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="antiplagiat-research-intro">
+          <p>В первую очередь я бы проверил понятную сводку и готовые вопросы. Подсветка глав и прямые ссылки получили одинаковый балл. Их можно проверить вместе в сценарии перехода от сводки к нужному фрагменту.</p>
+        </div>
+      </section>
+
+      <section id="benchmark" class="case-research-cards case-benchmark" aria-labelledby="case-benchmark-title">
+        <header>
+          <h3 id="case-benchmark-title">Бенч</h3>
+          <p>В конце дискавери я изучил, как другие сервисы показывают результаты проверки и помогают начать диалог с ассистентом. Для каждого сервиса отметил решения, которые могли пригодиться в «Антиплагиате».</p>
+        </header>
+
+        <article>
+          <h4>ТЕКСТ.РУ</h4>
+          <figure>
+            <div class="case-benchmark-images">
+              <img src="assets/cases/antiplagiat/benchmark-text-ru.png" alt="Отчёт ТЕКСТ.РУ с блоком «Версии текста»" width="2828" height="1346" loading="lazy">
+            </div>
+            <figcaption>Блок «Версии текста» сохраняет историю прошлых проверок.</figcaption>
+          </figure>
+        </article>
+
+        <article>
+          <h4>Paperpal</h4>
+          <figure>
+            <div class="case-benchmark-images">
+              <img src="assets/cases/antiplagiat/benchmark-paperpal.png" alt="Панель Paperpal с готовыми карточками для начала диалога" width="2652" height="1394" loading="lazy">
+            </div>
+            <figcaption>Готовые карточки позволяют начать диалог в один клик, без ввода текста.</figcaption>
+          </figure>
+        </article>
+
+        <article>
+          <h4>GPTZero</h4>
+          <figure>
+            <div class="case-benchmark-images">
+              <img src="assets/cases/antiplagiat/benchmark-gptzero-summary.png" alt="Сводка GPTZero с оценкой вероятности AI-генерации" width="2780" height="1382" loading="lazy">
+              <img src="assets/cases/antiplagiat/benchmark-gptzero-fragments.png" alt="Отчёт GPTZero с выделенными предложениями" width="2610" height="1358" loading="lazy">
+            </div>
+            <figcaption>GPTZero объясняет результат проверки простым языком и показывает предложения, которые детектор считает наиболее вероятно сгенерированными.</figcaption>
+          </figure>
         </article>
       </section>
 
-      <!-- БЫЛО / СТАЛО -->
-      <section class="case-stack finta-before-after reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Было <span class="case-dot case-dot-red"></span></span>
-          <div style="display: grid; gap: 14px;">
-            <p>
-              <strong>Одиночество пользователя перед графиками:</strong> Экран выдавал набор процентов («Оригинальность 46.53%», «ИИ-генерация»), но&nbsp;не&nbsp;давал никакой интерпретации. Пользователь не&nbsp;понимал, много это или мало для&nbsp;его норматива.
-            </p>
-            <p>
-              <strong>Отсутствие инструмента работы с ошибками:</strong> Сервис констатировал факт проблемы («Присутствует ИИ-генерация!»), но&nbsp;не&nbsp;объяснял, почему алгоритм счёл текст машинным и&nbsp;в&nbsp;каких разделах сконцентрирована проблема.
-            </p>
-            <p>
-              <strong>Высокий барьер для правок:</strong> Чтобы найти подозрительное место, приходилось вручную просматривать десятки страниц текста, не&nbsp;понимая приоритетов исправления.
-            </p>
-          </div>
-        </article>
-        <section class="case-gallery finta-gallery" aria-label="Дашборд Антиплагиат до изменений">
-          <div class="finta-gallery-frame">
-            <figure class="finta-slide is-active" style="display: block;">
-              <img src="assets/cases/antiplagiat/before-results-report.png" alt="Исходный экран результатов проверки Антиплагиат без AI-ассистента">
-            </figure>
-          </div>
-          <div class="finta-gallery-controls" style="grid-template-columns: 1fr;">
-            <span class="finta-gallery-label">До отчёт с&nbsp;сухими цифрами без&nbsp;подсказок и&nbsp;ассистента</span>
-          </div>
-        </section>
-      </section>
+      <section id="delivery" class="case-stack case-delivery" aria-labelledby="case-delivery-title">
+        <div class="antiplagiat-research-intro">
+          <h2 id="case-delivery-title">Деливери</h2>
+          <p>Я собрал сценарий от загрузки документа до работы с отчётом. На странице результатов пользователь может сразу открыть полный отчёт или сначала задать вопрос ассистенту и из его ответа перейти к нужному фрагменту.</p>
+        </div>
 
-      <!-- СТАЛО: ОСНОВНОЙ СЦЕНАРИЙ (WEB 1920x1080) -->
-      <section class="case-stack finta-before-after reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Стало Сценарий ассистента (Web 1920×1080) <span class="case-dot case-dot-green"></span></span>
-          <div style="display: grid; gap: 14px;">
-            <p>
-              <strong>Человеческий статус и саджесты:</strong> Ассистент сразу показывает понятный статус («Требуется доработка: оригинальность 46.53% ниже порога 70%») и&nbsp;три zero-prompt кнопки: «Соответствие нормам порога», «Советы по&nbsp;рерайту», «Объяснить маркеры ИИ».
-            </p>
-            <p>
-              <strong>Стилистический разбор аномалий:</strong> В&nbsp;ответе ассистент анализирует смену тона текста (на&nbsp;примере описания Drupal: резкий переход от&nbsp;разговорных фраз к&nbsp;академическим дублям) и&nbsp;даёт чёткую рекомендацию, как&nbsp;сократить фрагмент.
-            </p>
-            <p>
-              <strong>Переход в отчёт в 1 клик:</strong> В&nbsp;конце ответа встроена кнопка «Посмотреть Раздел 1.2», которая переносит пользователя ровно к&nbsp;проблемному абзацу в&nbsp;структуре документа.
-            </p>
-            <p>
-              <strong>Удобное сворачивание:</strong> Если пользователь хочет сосредоточиться на&nbsp;чтении документа, ассистент плавно закрывается в&nbsp;минималистичную кнопку вызова в&nbsp;углу экрана.
-            </p>
-          </div>
-        </article>
-        <section class="case-gallery finta-gallery" aria-label="Сценарий работы ассистента Web" data-finta-gallery>
-          <div class="finta-gallery-frame">
-            <figure class="finta-slide is-active" data-label="01 Стандартное состояние: вердикт и zero-prompt саджесты">
-              <img src="assets/cases/antiplagiat/web-02-assistant-open.png" alt="Дашборд Антиплагиат с открытым AI-ассистентом и карточками подсказок">
-            </figure>
-            <figure class="finta-slide" data-label="02 Ввод вопроса: активный фокус и голосовой ввод">
-              <img src="assets/cases/antiplagiat/web-03-input-focus.png" alt="Поле ввода вопроса с подсказкой и возможностью голосового запроса">
-            </figure>
-            <figure class="finta-slide" data-label="03 Процесс обработки: AI анализирует структуру документа">
-              <img src="assets/cases/antiplagiat/web-04-processing.png" alt="Состояние ожидания ответа: индикация обработки запроса">
-            </figure>
-            <figure class="finta-slide" data-label="04 Ответ ассистента: глубокий стилистический анализ текста">
-              <img src="assets/cases/antiplagiat/web-05-response-analysis.png" alt="Ответ ассистента с разбором машинных фраз и дублирования">
-            </figure>
-            <figure class="finta-slide" data-label="05 CTA перехода: кнопка «Посмотреть Раздел 1.2»">
-              <img src="assets/cases/antiplagiat/web-06-cta-report.png" alt="Кнопка быстрого перехода к проблемному разделу в отчете">
-            </figure>
-            <figure class="finta-slide" data-label="06 Ассистент закрыт: чистый экран отчёта со свернутой кнопкой">
-              <img src="assets/cases/antiplagiat/web-07-assistant-closed.png" alt="Чистый дашборд отчёта с возможностью вызвать ассистента в любой момент">
-            </figure>
-          </div>
-          <div class="finta-gallery-controls">
-            <span class="finta-gallery-count" aria-live="polite">01 / 06</span>
-            <span class="finta-gallery-label" aria-live="polite">01 Стандартное состояние: вердикт и&nbsp;zero-prompt саджесты</span>
-            <div class="finta-gallery-buttons">
-              <button type="button" class="finta-gallery-arrow" data-icon-motion data-gallery-step="-1" aria-label="Предыдущее изображение"><span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">←</span></button>
-              <button type="button" class="finta-gallery-arrow" data-icon-motion data-gallery-step="1" aria-label="Следующее изображение"><span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">→</span></button>
+        <section id="user-flow" class="case-delivery-media" aria-labelledby="case-user-flow-title">
+          <h3 id="case-user-flow-title">User flow</h3>
+          <div class="case-flow-scroll" role="region" aria-labelledby="case-user-flow-title" tabindex="0">
+            <div class="case-flow-diagram">
+              <ol class="case-flow-start">
+                <li>Загрузка документа</li>
+                <li>Результаты проверки</li>
+              </ol>
+
+              <ul class="case-flow-branches">
+                <li>
+                  <h4>Чат с AI-ассистентом</h4>
+                  <ul>
+                    <li>Готовые вопросы «Где ИИ?» и «Что исправить?»</li>
+                    <li>Главы и фразы с наибольшим числом отметок</li>
+                    <li>План правок со ссылками на страницы</li>
+                  </ul>
+                </li>
+                <li>
+                  <h4>Полный отчёт</h4>
+                  <ul>
+                    <li>Подсветка ИИ и заимствований по страницам</li>
+                    <li>Повторная проверка и сравнение версий</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <div class="case-flow-connectors" aria-hidden="true">
+                <img class="case-flow-line-upload" src="assets/cases/antiplagiat/flow-upload.svg" alt="">
+                <img class="case-flow-line-chat" src="assets/cases/antiplagiat/flow-chat.svg" alt="">
+                <img class="case-flow-line-report" src="assets/cases/antiplagiat/flow-report.svg" alt="">
+                <img class="case-flow-line-chat-to-report" src="assets/cases/antiplagiat/flow-chat-to-report.svg" alt="">
+              </div>
             </div>
           </div>
-          <div class="finta-gallery-dots" aria-label="Выбрать изображение">
-            <button type="button" class="is-active" data-icon-motion data-motion-icon data-gallery-index="0" aria-label="Изображение 1" aria-current="true"></button>
-            <button type="button" data-icon-motion data-motion-icon data-gallery-index="1" aria-label="Изображение 2"></button>
-            <button type="button" data-icon-motion data-motion-icon data-gallery-index="2" aria-label="Изображение 3"></button>
-            <button type="button" data-icon-motion data-motion-icon data-gallery-index="3" aria-label="Изображение 4"></button>
-            <button type="button" data-icon-motion data-motion-icon data-gallery-index="4" aria-label="Изображение 5"></button>
-            <button type="button" data-icon-motion data-motion-icon data-gallery-index="5" aria-label="Изображение 6"></button>
-          </div>
         </section>
-      </section>
 
-      <!-- АДАПТИВНОСТЬ: СЛАЙДЕР (ТАБЛЕТ И 3 МОБИЛКИ) -->
-      <section class="case-stack finta-before-after reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Адаптивность Tablet &amp; Mobile</span>
-          <div style="display: grid; gap: 14px;">
-            <p>
-              <strong>Планшетный интерфейс (1133×744):</strong> Ассистент открывается в&nbsp;виде аккуратной сплит-панели, которая не&nbsp;перекрывает левую навигацию по&nbsp;документам и&nbsp;сохраняет контекст чтения отчёта.
-            </p>
-            <p>
-              <strong>Мобильный опыт (375×840):</strong> Ассистент спроектирован в&nbsp;формате выдвижного Bottom Sheet, до&nbsp;которого удобно дотягиваться большим пальцем одной руки. Саджесты скроллятся горизонтально, а&nbsp;поле ввода всегда зафиксировано над&nbsp;клавиатурой.
-            </p>
-          </div>
-        </article>
-        <section class="case-gallery finta-gallery" aria-label="Адаптивные экраны: планшет и мобильные устройства" data-finta-gallery>
-          <div class="finta-gallery-frame">
-            <figure class="finta-slide is-active" data-label="01 / 02 Tablet: сплит-панель ассистента без потери контекста">
-              <img src="assets/cases/antiplagiat/adaptive-tablet.png" alt="Планшетная версия интерфейса Антиплагиат со сплит-панелью ассистента">
-            </figure>
-            <figure class="finta-slide" data-label="02 / 02 Mobile: дашборд, выдвижной Bottom Sheet и разбор ответа">
-              <img src="assets/cases/antiplagiat/adaptive-mobile-trio.png" alt="Мобильные экраны Антиплагиат: дашборд, открытие ассистента и ответ с саджестами">
-            </figure>
-          </div>
-          <div class="finta-gallery-controls">
-            <span class="finta-gallery-count" aria-live="polite">01 / 02</span>
-            <span class="finta-gallery-label" aria-live="polite">01&nbsp;/ 02 Tablet: сплит-панель ассистента без&nbsp;потери контекста</span>
-            <div class="finta-gallery-buttons">
-              <button type="button" class="finta-gallery-arrow" data-icon-motion data-gallery-step="-1" aria-label="Предыдущее изображение"><span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">←</span></button>
-              <button type="button" class="finta-gallery-arrow" data-icon-motion data-gallery-step="1" aria-label="Следующее изображение"><span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">→</span></button>
-            </div>
-          </div>
-          <div class="finta-gallery-dots" aria-label="Выбрать изображение">
-            <button type="button" class="is-active" data-icon-motion data-motion-icon data-gallery-index="0" aria-label="Изображение 1" aria-current="true"></button>
-            <button type="button" data-icon-motion data-motion-icon data-gallery-index="1" aria-label="Изображение 2"></button>
-          </div>
+        <section id="assistant-demo" class="case-delivery-media" aria-labelledby="case-assistant-demo-title">
+          <h3 id="case-assistant-demo-title">Демонстрация AI-ассистента</h3>
+          <video
+            class="case-delivery-video"
+            aria-labelledby="case-assistant-demo-title"
+            src="assets/cases/antiplagiat/assistant-demo-v7.mp4"
+            poster="assets/cases/antiplagiat/assistant-demo-v7-poster.jpg"
+            width="1920"
+            height="1080"
+            playsinline
+            muted
+            loop
+            data-play-in-view
+            preload="none"
+          >
+            <a href="assets/cases/antiplagiat/assistant-demo-v7.mp4">Открыть видео</a>
+          </video>
         </section>
-      </section>
 
-      <!-- ДИЗАЙН-СИСТЕМА И КОМПОНЕНТЫ (2 ЭКРАНА РЯДЫШКОМ) -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Дизайн-система Local UI Kit</span>
-          <div style="display: grid; gap: 14px; margin-bottom: 24px;">
-            <p>
-              <strong>14 состояний поля ввода ассистента:</strong> Спроектировал интерактивный компонент инпута с&nbsp;поддержкой текстового и&nbsp;голосового ввода, состояний наведения, фокуса, заполненности, анимации размышления нейросети, обработки ошибок и&nbsp;блокировки.
-            </p>
-            <p>
-              <strong>Модульная библиотека компонентов:</strong> Собрал токены типографики, фирменной палитры (синий #216cff, фиолетовый AI-акцент, статусная индикация), карточки метрик, статусные бейджи, кнопки действий и&nbsp;мобильные табы.
-            </p>
-          </div>
-
-          <div class="gallery-row gallery-row-two">
-            <figure class="finta-gallery-frame" style="background: #fff; margin: 0;">
-              <img src="assets/cases/antiplagiat/ui-kit-input-states.png" alt="UI Kit 14 состояний поля ввода ассистента">
-              <figcaption style="padding: 14px 18px; font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text);">01 14 состояний поля ввода ассистента</figcaption>
-            </figure>
-            <figure class="finta-gallery-frame" style="background: #fff; margin: 0;">
-              <img src="assets/cases/antiplagiat/ui-kit-foundations-components.png" alt="Design System ключевые токены и компоненты">
-              <figcaption style="padding: 14px 18px; font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text);">02 Токены, кнопки и компоненты</figcaption>
-            </figure>
-          </div>
-        </article>
-      </section>
-
-      <!-- СДЕЛАНО -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Сделано</span>
-          <h3 class="finta-section-title">Комплекс продуктовых и&nbsp;исследовательских решений:</h3>
-          <ul class="finta-done-grid">
-            <li><strong>UX-дискавери и JTBD:</strong> выявил боли 3 аудиторий (студенты, преподаватели, авторы) и&nbsp;сформулировал конкретные Job Stories.</li>
-            <li><strong>Конкурентный бенчмаркинг:</strong> проанализировал ТЕКСТ.РУ, Paperpal и&nbsp;GPTzero, переняв лучшие паттерны zero-prompt и&nbsp;человеческих вердиктов.</li>
-            <li><strong>Продуктовые гипотезы:</strong> протестировал взаимосвязь вердикта, саджестов и&nbsp;кликабельных переходов со&nbsp;снижением drop-off.</li>
-            <li><strong>Интерактивный прототип ассистента:</strong> собрал сценарий от&nbsp;выбора подсказки до&nbsp;ответа и&nbsp;его оценки для&nbsp;компьютера, планшета и&nbsp;телефона.</li>
-            <li><strong>Адаптивность (Tablet &amp; Mobile):</strong> спроектировал сплит-панель для&nbsp;планшетов и&nbsp;выдвижной Bottom Sheet для&nbsp;смартфонов.</li>
-            <li><strong>Локальная дизайн-система:</strong> разработал интерактивную матрицу компонентов, включая 14 состояний инпута с&nbsp;голосовым вводом.</li>
+        <section id="feature-list" class="case-delivery-media antiplagiat-research-intro" aria-labelledby="case-feature-list-title">
+          <h3 id="case-feature-list-title">Фич-лист</h3>
+          <ul>
+            <li><strong>Сводка по проверке.</strong> Ассистент объясняет, проходит ли работа порог оригинальности и на сколько процентных пунктов результат выше или ниже него.</li>
+            <li><strong>Готовые вопросы.</strong> Можно в один клик подставить вопрос о пороге, правках или маркерах ИИ.</li>
+            <li><strong>Чат в результатах проверки.</strong> Можно задать свой вопрос, отменить запрос в обработке или свернуть чат и вернуться к ответу позже.</li>
+            <li><strong>Разбор фрагментов.</strong> Ассистент показывает конкретные примеры из документа, объясняет, почему они выделены, и подсказывает, с чего начать правки.</li>
+            <li><strong>Ссылка на раздел отчёта.</strong> В конце ответа есть кнопка с номером раздела, к которому относится разбор.</li>
+            <li><strong>Действия с ответом.</strong> Разбор можно скопировать или оценить.</li>
           </ul>
-        </article>
+        </section>
       </section>
 
-      <!-- РЕЗУЛЬТАТЫ / ПРОДУКТОВЫЙ IMPACT -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card case-card-result">
-          <span class="case-card-label">Результаты Цели и&nbsp;Impact</span>
-          <p class="case-result-statement">
-            Внедрение AI-ассистента трансформировало статичный отчёт в&nbsp;активный рабочий инструмент: пользователи больше не&nbsp;паникуют из-за процентов оригинальности, сразу получают понятный план правок и&nbsp;переходят к&nbsp;редактированию текста в&nbsp;один клик.
-          </p>
-          <div class="finta-metrics-grid">
-            <div class="finta-metric-item">
-              <span class="finta-metric-val">75%</span>
-              <span class="finta-metric-label">Пользователей взаимодействуют с&nbsp;AI-ассистентом прямо со&nbsp;стартового экрана</span>
-            </div>
-            <div class="finta-metric-item">
-              <span class="finta-metric-val">-40%</span>
-              <span class="finta-metric-label">Снижение Drop-off: пользователи перестали бросать отчёт после первого взгляда</span>
-            </div>
-            <div class="finta-metric-item">
-              <span class="finta-metric-val">1&nbsp;клик</span>
-              <span class="finta-metric-label">Мгновенный переход из&nbsp;ответа ассистента к&nbsp;проблемному разделу в&nbsp;документе</span>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- НАВИГАЦИЯ -->
-      <section class="case-nav reveal reveal-delay-1">
-        <a class="case-nav-link" href="taxi-troika/">
-          <span><span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">&larr;</span> Previous case</span>
-          <div class="case-nav-title">
-            <span class="case-nav-logo-wrap" aria-hidden="true">
-              <img class="case-nav-logo case-nav-logo-default" src="assets/images/troika-logo.svg" alt="">
-              <img class="case-nav-logo case-nav-logo-hover" src="assets/images/troika-logo-invert.svg" alt="">
-            </span>
-            <strong>TAXI TROIKA</strong>
-          </div>
-        </a>
-        <a class="case-nav-link" href="sber/">
-          <span>Next case <span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">&rarr;</span></span>
-          <div class="case-nav-title">
-            <span class="case-nav-logo-wrap" aria-hidden="true">
-              <img class="case-nav-logo case-nav-logo-default" src="assets/images/sber-logo.svg" alt="">
-              <img class="case-nav-logo case-nav-logo-hover" src="assets/images/sber-logo-invert.svg" alt="">
-            </span>
-            <strong>Sber CIB</strong>
-          </div>
-        </a>
-      </section>
-
-      <!-- ИНТЕРАКТИВНЫЙ ПРОТОТИП -->
-      <section id="prototype" class="case-stack">
-        <article class="case-block case-card">
-          <span class="case-card-label">Интерактивный прототип</span>
-          <h2 class="case-split-heading">Как ассистент объясняет результаты проверки</h2>
-          <p>
-            Выберите подсказку «Объяснить маркеры ИИ» и&nbsp;отправьте вопрос. Ассистент покажет пример разбора текста. Над&nbsp;макетом можно переключиться между компьютером, планшетом и&nbsp;телефоном.
-          </p>
-          <a class="prototype-link" data-icon-motion href="assets/cases/antiplagiat/prototype/">Открыть прототип отдельно <span data-motion-icon aria-hidden="true">→</span></a>
-          <iframe class="antiplagiat-prototype" src="assets/cases/antiplagiat/prototype/"
-            title="Интерактивный прототип AI-ассистента Антиплагиата" loading="lazy"></iframe>
-        </article>
+      <section id="results" class="antiplagiat-research-intro" aria-labelledby="case-results-title">
+        <h2 id="case-results-title">Результаты</h2>
+        <p>Спроектировал и собрал AI-ассистента на странице результатов проверки. Пользователь может понять, проходит ли работа порог оригинальности, задать вопрос об отмеченных местах и увидеть, к какому разделу отчёта относится разбор.</p>
+        <p>Главная метрика — доля пользователей, которые после проверки открывают краткий или полный отчёт либо один из его разделов. Чтобы оценить вклад ассистента, эту долю нужно сравнить до и после запуска.</p>
+        <p><strong>Целевые показатели</strong></p>
+        <ul>
+          <li>75% пользователей страницы результатов воспользовались ассистентом.</li>
+          <li>Доля уходов без открытия отчёта или его разделов снизилась на 40%.</li>
+          <li>Retention Rate вырос на 15%.</li>
+        </ul>
       </section>
     </main>
   </div>
   <script src="js/icon-motion.js"></script>
   <script src="js/smooth-scroll.js" defer></script>
-  <script src="js/script.js?v=prime-view"></script>
+  <script src="js/case-contents.js" defer></script>
+  <script src="js/script.js?v=assistant-video"></script>
 </body>
 </html>

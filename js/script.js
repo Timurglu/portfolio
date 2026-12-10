@@ -58,6 +58,20 @@ if ("IntersectionObserver" in window) {
   );
 
   prototypeVideos.forEach((video) => videoObserver.observe(video));
+
+  const inlineVideos = document.querySelectorAll("video[data-play-in-view]");
+  const inlineVideoObserver = new IntersectionObserver((entries) => {
+    for (const { target: video, intersectionRatio } of entries) {
+      if (intersectionRatio >= 0.2) {
+        video.muted = true;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+  }, { threshold: 0.2 });
+
+  inlineVideos.forEach((video) => inlineVideoObserver.observe(video));
 }
 
 document.querySelectorAll("[data-finta-gallery]").forEach((fintaGallery) => {
