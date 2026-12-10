@@ -31,6 +31,7 @@
   font: 100%/1.5 var(--display);
   color: var(--ink);
   background: var(--paper);
+  scroll-behavior: smooth;
   transition: background-color 260ms ease, color 260ms ease;
 }
 :root[data-theme="dark"] {
@@ -559,6 +560,7 @@ dialog::backdrop { background: rgba(17,17,16,.69); }
   .cash-picker { padding: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
 
