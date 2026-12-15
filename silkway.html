@@ -11,13 +11,13 @@ redirect_from:
   <base href="{{ site.baseurl }}/">
   <link rel="canonical" href="https://timurglu.github.io/portfolio/silkway/">
   <meta name="author" content="Тимур Глухов">
-  <title>Silkway — редизайн профиля и UI-кит | Тимур Глухов</title>
+  <title>Silkway — кейсы по продуктовому дизайну | Тимур Глухов</title>
   <meta
     name="description"
-    content="Кейс Silkway: создание масштабируемого UI-кита и UX-редизайн профиля пользователя в iOS-приложении."
+    content="Два кейса Silkway: дизайн-система для iOS и создание мультикарточки для продавца."
   >
   <link rel="stylesheet" href="css/medeo.css">
-  <link rel="stylesheet" href="css/styles.css?v=case-page">
+  <link rel="stylesheet" href="css/styles.css?v=silkway-cases">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="alternate icon" href="favicon.ico">
@@ -52,227 +52,51 @@ redirect_from:
     });
   </script>
   <link rel="stylesheet" href="css/icon-motion.css">
+  <script>
+    if (/^#(overview|task|research|hypothesis|ui-kit|profile|results)$/.test(location.hash)) {
+      const section = location.hash === "#profile" ? "#ui-kit" : location.hash;
+      location.replace(new URL("silkway/profile/" + section, document.baseURI));
+    }
+  </script>
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/108725720" style="position:absolute; left:-9999px;" alt=""></div></noscript>
   <div class="site-shell">
-    <header class="topbar">
-      <a class="brand" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">TIMUR GLUHOV</a>
-      <nav class="nav">
-        <a href="#work">Кейсы</a>
-        <a href="#contact">Контакты</a>
+    <header class="topbar case-topbar">
+      <a class="case-author" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">Timur Gluhov</a>
+      <div class="case-wordmark">
+        <img src="assets/images/silkway-logo.svg" alt="" width="20" height="20">
+        <h1>Silkway</h1>
+      </div>
+      <nav class="case-header-links" aria-label="Ссылки портфолио">
+        <a href="{{ site.baseurl }}/#work">Кейсы</a>
+        <a href="https://t.me/Timurgl" target="_blank" rel="noopener noreferrer" aria-label="Telegram">tg</a>
+        <a href="assets/timur-gluhov-cv.pdf" target="_blank" rel="noopener" aria-label="Резюме в PDF">cv.pdf</a>
       </nav>
     </header>
 
-    <main class="case-page">
-      <!-- HERO -->
-      <section class="case-hero case-hero-split reveal">
-        <div class="case-hero-left">
-          <p class="case-label">Case 04 Silkway</p>
-          <h1>Silkway</h1>
-          <div class="case-hero-tags">
-            <span class="case-hero-tag">B2C / Mobile</span>
-            <span class="case-hero-tag">iOS</span>
-            <span class="case-hero-tag">Design System &amp; UX</span>
-          </div>
-        </div>
+    <main class="case-page silkway-case-index">
+      <section class="case-context case-summary" aria-labelledby="silkway-cases-title">
+        <h2 id="silkway-cases-title">Кейсы Silkway</h2>
+        <p>Silkway — международный маркетплейс с товарами поставщиков из СНГ и Китая. На платформе можно оформить оптовую закупку и выбрать перевозчика.</p>
       </section>
 
-      <!-- ЗАДАЧА И РЕШЕНИЕ -->
-      <section class="case-stack reveal reveal-delay-1">
-        <div class="case-grid case-grid-two">
-          <article class="case-block case-card">
-            <span class="case-card-label">Задача</span>
-            <h2 class="case-split-heading">
-              Устранить визуальную разрозненность интерфейса, стандартизировать кодовую базу и&nbsp;превратить профиль в&nbsp;точку притяжения аудитории.
-            </h2>
-          </article>
-          <article class="case-block case-card">
-            <span class="case-card-label">Решение</span>
-            <p>
-              Разработал атомарную библиотеку универсальных компонентов с&nbsp;жесткими правилами состояний, типографики и&nbsp;отступов. Экран профиля переосмыслил в&nbsp;виде блочной архитектуры с&nbsp;быстрыми действиями, индикаторами активности и&nbsp;прозрачной навигацией.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ВВОДНЫЕ И СИГНАЛЫ -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Вводные</span>
-          <h3 class="case-section-title">Аудит продукта и&nbsp;коммуникация с&nbsp;разработкой обозначили четыре барьера:</h3>
-          <div class="case-signals-grid">
-            <div class="case-signal-item">
-              <span class="case-signal-number">01</span>
-              <h4>Хаос в&nbsp;компонентах</h4>
-              <p>Элементы интерфейса отрисовывались заново под&nbsp;каждый экран: шрифты, цвета и&nbsp;отступы не&nbsp;совпадали между&nbsp;разделами.</p>
-            </div>
-            <div class="case-signal-item">
-              <span class="case-signal-number">02</span>
-              <h4>Дорогая разработка</h4>
-              <p>Любое глобальное изменение требовало долгой ручной правки в&nbsp;десятках мест кода, раздувая бюджет и&nbsp;срывая дедлайны.</p>
-            </div>
-            <div class="case-signal-item">
-              <span class="case-signal-number">03</span>
-              <h4>Слепая зона в&nbsp;профиле</h4>
-              <p>Старая версия профиля представляла собой плоский список пунктов без&nbsp;акцентов&nbsp;— пользователи игнорировали ключевые сценарии.</p>
-            </div>
-            <div class="case-signal-item">
-              <span class="case-signal-number">04</span>
-              <h4>Потеря ценности продукта</h4>
-              <p>Бонусные программы, статус аккаунта и&nbsp;история активности тонули в&nbsp;глубине меню, снижая вовлеченность и&nbsp;Retention.</p>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- ГИПОТЕЗА -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card case-card-hypothesis">
-          <span class="case-card-label">Гипотеза</span>
-          <blockquote class="case-hypothesis-quote">
-            «Если внедрить гибкую модульную дизайн-систему компонентов и&nbsp;пересобрать профиль в&nbsp;логичный дашборд с&nbsp;фокусом на&nbsp;частые действия, то скорость разработки вырастет в&nbsp;полтора раза, а&nbsp;вовлеченность и&nbsp;глубина переходов в&nbsp;ключевые разделы приложения увеличатся на&nbsp;четверть».
-          </blockquote>
-        </article>
-      </section>
-
-      <!-- ЧАСТЬ 1: ДИЗАЙН-СИСТЕМА И UI-KIT -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-panel case-card">
-          <span class="case-card-label">Часть 01 UI-кит и&nbsp;система компонентов</span>
-          <p>
-            <strong>Контекст задачи:</strong> отсутствие UI-кита приводило к&nbsp;несогласованности экранов и&nbsp;трудностям масштабирования. Была собрана единая библиотека переиспользуемых элементов: кнопки, инпуты, карточки, табы и&nbsp;навигационные паттерны.
-          </p>
-          <p>
-            <strong>Результат внедрения:</strong> единый визуальный ритм во&nbsp;всем приложении и&nbsp;сокращение времени на&nbsp;сборку нового экрана с&nbsp;нескольких дней до&nbsp;пары часов.
-          </p>
-        </article>
-      </section>
-
-      <section class="case-gallery reveal reveal-delay-1">
-        <article class="gallery-group case-card">
-          <span class="case-card-label">До&nbsp;изменений <span class="case-dot case-dot-red"></span></span>
-          <div class="gallery-row">
-            <img src="assets/cases/silkway/task2/before-1.png" alt="Silkway экраны до редизайна 1">
-            <img src="assets/cases/silkway/task2/before-2.png" alt="Silkway экраны до редизайна 2">
-            <img src="assets/cases/silkway/task2/before-3.png" alt="Silkway экраны до редизайна 3">
-            <img src="assets/cases/silkway/task2/before-4.png" alt="Silkway экраны до редизайна 4">
-          </div>
-        </article>
-
-        <article class="gallery-group case-card">
-          <span class="case-card-label">После изменений <span class="case-dot case-dot-green"></span></span>
-          <div class="gallery-row">
-            <img src="assets/cases/silkway/task2/after-1.png" alt="Silkway экраны после внедрения дизайн-системы 1">
-            <img src="assets/cases/silkway/task2/after-2.png" alt="Silkway экраны после внедрения дизайн-системы 2">
-            <img src="assets/cases/silkway/task2/after-3.png" alt="Silkway экраны после внедрения дизайн-системы 3">
-            <img src="assets/cases/silkway/task2/after-4.png" alt="Silkway экраны после внедрения дизайн-системы 4">
-          </div>
-        </article>
-      </section>
-
-      <section class="case-gallery reveal reveal-delay-1">
-        <article class="gallery-group case-card">
-          <span class="case-card-label">Библиотека компонентов UI-Kit</span>
-          <div class="gallery-row gallery-row-two">
-            <img src="assets/cases/silkway/task2/ui-kit-1.png" alt="Silkway UI-kit overview">
-            <img src="assets/cases/silkway/task2/ui-kit-2.png" alt="Silkway UI-kit components">
-          </div>
-        </article>
-      </section>
-
-      <!-- ЧАСТЬ 2: UX-РЕДИЗАЙН ПРОФИЛЯ -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-panel case-card">
-          <span class="case-card-label">Часть 02 UX-редизайн профиля пользователя</span>
-          <p>
-            <strong>Контекст задачи:</strong> старый профиль выглядел как&nbsp;скучный список настроек. Пользователю было трудно оценить свой статус и&nbsp;найти нужные разделы.
-          </p>
-          <p>
-            <strong>Решение:</strong> профиль превратился в&nbsp;центр управления. В&nbsp;верхней части вынесен статус и&nbsp;аватар, ключевые функции оформлены в&nbsp;виде быстрой плиточной сетки, а&nbsp;второстепенные настройки сгруппированы логически.
-          </p>
-        </article>
-      </section>
-
-      <section class="case-compare reveal reveal-delay-1">
-        <article class="compare-card case-card">
-          <span class="case-card-label">До&nbsp;<span class="case-dot case-dot-red"></span></span>
-          <img src="assets/cases/silkway/profile-before.png" alt="Старая версия профиля Silkway">
-        </article>
-        <article class="compare-card case-card">
-          <span class="case-card-label">После <span class="case-dot case-dot-green"></span></span>
-          <img src="assets/cases/silkway/profile-after.png" alt="Обновленная версия профиля Silkway">
-        </article>
-      </section>
-
-      <!-- СДЕЛАНО -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Сделано</span>
-          <h3 class="case-section-title">Комплекс дизайн-системных и&nbsp;интерфейсных решений:</h3>
-          <ul class="case-done-grid">
-            <li><strong>Атомарная библиотека компонентов:</strong> собрал универсальные блоки с&nbsp;вариативными свойствами в&nbsp;Figma.</li>
-            <li><strong>Стандартизация дизайн-токенов:</strong> определил единую цветовую палитру, сетку отступов и&nbsp;шкалу типографики.</li>
-            <li><strong>Модульная архитектура профиля:</strong> реорганизовал экран из&nbsp;линейного перечня в&nbsp;удобный дашборд.</li>
-            <li><strong>Сетка быстрых действий:</strong> вынес частые сценарии в&nbsp;один клик для&nbsp;сокращения пользовательского пути.</li>
-            <li><strong>Индикаторы статуса и&nbsp;баланса:</strong> сделал прогресс пользователя и&nbsp;накопленные бонусы наглядными.</li>
-            <li><strong>Подготовка спецификаций для&nbsp;iOS-разработки:</strong> обеспечил бесшовную передачу макетов команде разработки.</li>
-          </ul>
-        </article>
-      </section>
-
-      <!-- РЕЗУЛЬТАТЫ / ПРОДУКТОВЫЙ IMPACT -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card case-card-result">
-          <span class="case-card-label">Результаты Статистика и&nbsp;Impact</span>
-          <p class="case-result-statement">
-            За&nbsp;счёт повторного использования компонентов, сокращения ручной работы и&nbsp;уменьшения количества UI-ошибок на&nbsp;зрелом проекте отдельные типовые задачи могут выполняться в&nbsp;1,5–2&nbsp;раза быстрее и&nbsp;обходиться дешевле, а&nbsp;профиль стал удобным рабочим инструментом.
-          </p>
-          <div class="case-metrics-grid">
-            <div class="case-metric-item">
-              <span class="case-metric-val">1,5–2×</span>
-              <span class="case-metric-label">Быстрее выполнение типовых задач на&nbsp;зрелом проекте за&nbsp;счёт повторного использования компонентов</span>
-            </div>
-            <div class="case-metric-item">
-              <span class="case-metric-val">Дешевле</span>
-              <span class="case-metric-label">Сокращение объёма ручной работы и&nbsp;уменьшение количества UI-ошибок при&nbsp;разработке и&nbsp;поддержке</span>
-            </div>
-            <div class="case-metric-item">
-              <span class="case-metric-val">1&nbsp;экран</span>
-              <span class="case-metric-label">Быстрый доступ к&nbsp;заказам и&nbsp;сервисам: профиль стал точкой регулярного входа, а&nbsp;не&nbsp;скрытым меню</span>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- НАВИГАЦИЯ -->
-      <section class="case-nav reveal reveal-delay-1">
-        <a class="case-nav-link" href="sber/">
-          <span><span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">&larr;</span> Previous case</span>
-          <div class="case-nav-title">
-            <span class="case-nav-logo-wrap" aria-hidden="true">
-              <img class="case-nav-logo case-nav-logo-default" src="assets/images/sber-logo.svg" alt="">
-              <img class="case-nav-logo case-nav-logo-hover" src="assets/images/sber-logo-invert.svg" alt="">
-            </span>
-            <strong>Sber CIB</strong>
-          </div>
+      <nav class="case-nav" aria-label="Кейсы Silkway">
+        <a class="case-nav-link silkway-case-option" href="silkway/profile/">
+          <strong>Дизайн-система для iOS</strong>
+          <p>Как я собрал UI-кит Silkway на токенах и подготовил его к разработке.</p>
+          <span class="silkway-case-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="case-nav-link" href="taxi-troika/">
-          <span>Next case <span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">&rarr;</span></span>
-          <div class="case-nav-title">
-            <span class="case-nav-logo-wrap" aria-hidden="true">
-              <img class="case-nav-logo case-nav-logo-default" src="assets/images/troika-logo.svg" alt="">
-              <img class="case-nav-logo case-nav-logo-hover" src="assets/images/troika-logo-invert.svg" alt="">
-            </span>
-            <strong>TAXI TROIKA</strong>
-          </div>
+        <a class="case-nav-link silkway-case-option" href="silkway/multicard/">
+          <strong>Создание мультикарточки</strong>
+          <p>Как я спроектировал сценарий, в котором продавец объединяет несколько товаров в одну карточку.</p>
+          <span class="silkway-case-arrow" aria-hidden="true">→</span>
         </a>
-      </section>
+      </nav>
     </main>
+
   </div>
 
-  <script src="js/icon-motion.js"></script>
   <script src="js/smooth-scroll.js" defer></script>
-  <script src="js/script.js?v=prime-view"></script>
 </body>
 </html>

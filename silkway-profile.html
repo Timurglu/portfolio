@@ -1,0 +1,906 @@
+---
+permalink: /silkway/profile/
+---
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="{{ site.baseurl }}/">
+  <link rel="canonical" href="https://timurglu.github.io/portfolio/silkway/profile/">
+  <meta name="author" content="Тимур Глухов">
+  <title>Silkway — дизайн-система для iOS | Тимур Глухов</title>
+  <meta
+    name="description"
+    content="Кейс Silkway о дизайн-системе для iOS-приложения."
+  >
+  <link rel="stylesheet" href="css/medeo.css">
+  <link rel="stylesheet" href="css/styles.css?v=silkway-case-spacing">
+  <link rel="stylesheet" href="css/silkway-kit-controls.css?v=silkway-board-padding">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+  <script type="text/javascript">
+    (function(m, e, t, r, i, k, a) {
+      m[i] = m[i] || function() {
+        (m[i].a = m[i].a || []).push(arguments);
+      };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) {
+          return;
+        }
+      }
+      k = e.createElement(t);
+      a = e.getElementsByTagName(t)[0];
+      k.async = 1;
+      k.src = r;
+      a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=108725720", "ym");
+
+    ym(108725720, "init", {
+      ssr: true,
+      webvisor: true,
+      clickmap: true,
+      ecommerce: "dataLayer",
+      referrer: document.referrer,
+      url: location.href,
+      accurateTrackBounce: true,
+      trackLinks: true
+    });
+  </script>
+  <link rel="stylesheet" href="css/icon-motion.css">
+</head>
+<body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/108725720" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <div class="site-shell case-with-contents">
+    <header class="topbar case-topbar">
+      <a class="case-author" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">Timur Gluhov</a>
+      <div class="case-wordmark">
+        <img src="assets/images/silkway-logo.svg" alt="" width="20" height="20">
+        <h1>Silkway</h1>
+      </div>
+      <nav class="case-header-links" aria-label="Ссылки портфолио">
+        <a href="silkway/">Кейсы Silkway</a>
+        <a href="https://t.me/Timurgl" target="_blank" rel="noopener noreferrer" aria-label="Telegram">tg</a>
+        <a href="assets/timur-gluhov-cv.pdf" target="_blank" rel="noopener" aria-label="Резюме в PDF">cv.pdf</a>
+      </nav>
+    </header>
+
+    <nav class="case-contents" aria-label="Разделы кейса">
+      <ol>
+        <li><a href="silkway/profile/#ui-kit-motion" aria-current="location"><span aria-hidden="true">01</span> UI-кит в действии</a></li>
+        <li><a href="silkway/profile/#overview"><span aria-hidden="true">02</span> О проекте</a></li>
+        <li><a href="silkway/profile/#ui-kit"><span aria-hidden="true">03</span> UI-кит</a></li>
+        <li><a href="silkway/profile/#ui-kit-colors"><span aria-hidden="true">04</span> Палитра</a></li>
+        <li><a href="silkway/profile/#ui-kit-typography"><span aria-hidden="true">05</span> Типографика</a></li>
+        <li><a href="silkway/profile/#ui-kit-iconography"><span aria-hidden="true">06</span> Иконография</a></li>
+        <li><a href="silkway/profile/#ui-kit-buttons"><span aria-hidden="true">07</span> Кнопки</a></li>
+        <li><a href="silkway/profile/#ui-kit-controls"><span aria-hidden="true">08</span> Элементы управления</a></li>
+        <li><a href="silkway/profile/#ui-kit-inputs"><span aria-hidden="true">09</span> Поля ввода</a></li>
+        <li><a href="silkway/profile/#ui-kit-atomic"><span aria-hidden="true">10</span> Карточки</a></li>
+        <li><a href="silkway/profile/#ui-kit-screens"><span aria-hidden="true">11</span> До и после</a></li>
+        <li><a href="silkway/profile/#design-md"><span aria-hidden="true">12</span> Design.md</a></li>
+        <li><a href="silkway/profile/#results"><span aria-hidden="true">13</span> Результаты</a></li>
+      </ol>
+    </nav>
+
+    <main class="case-page silkway-profile">
+      <section id="ui-kit-motion" class="case-context silkway-kit-example" aria-labelledby="silkway-motion-title">
+        <h3 id="silkway-motion-title">UI-кит в действии</h3>
+        <video
+          class="case-delivery-video"
+          aria-label="Смена состояний кнопок, переключателей и полей ввода, превращение иконок, сборка карточек и переход к HTML-коду заказа из design.md"
+          src="assets/cases/silkway/task2/ui-kit-motion.mp4?v=11"
+          poster="assets/cases/silkway/task2/ui-kit-motion.jpg?v=5"
+          playsinline
+          muted
+          loop
+          data-play-in-view
+          preload="none"
+        >
+          <a href="assets/cases/silkway/task2/ui-kit-motion.mp4?v=11">Открыть видео</a>
+        </video>
+      </section>
+
+      <section id="overview" class="case-context silkway-kit-copy" aria-labelledby="silkway-context-title">
+        <div class="case-summary">
+          <h2 id="silkway-context-title">Контекст</h2>
+          <p>Silkway — международный B2C- и B2B-маркетплейс с товарами от поставщиков из стран СНГ и Китая. На платформе можно оформить оптовую закупку и выбрать карго-перевозчика для доставки.</p>
+        </div>
+      </section>
+
+      <!-- ЗАДАЧА И РЕШЕНИЕ -->
+      <section id="task" class="case-stack reveal reveal-delay-1" hidden>
+        <div class="case-grid case-grid-two">
+          <article class="case-block case-card">
+            <span class="case-card-label">Задача</span>
+            <h2 class="case-split-heading">
+              Устранить визуальную разрозненность интерфейса, стандартизировать кодовую базу и&nbsp;превратить профиль в&nbsp;точку притяжения аудитории.
+            </h2>
+          </article>
+          <article class="case-block case-card">
+            <span class="case-card-label">Решение</span>
+            <p>
+              Разработал атомарную библиотеку универсальных компонентов с&nbsp;жесткими правилами состояний, типографики и&nbsp;отступов. Экран профиля переосмыслил в&nbsp;виде блочной архитектуры с&nbsp;быстрыми действиями, индикаторами активности и&nbsp;прозрачной навигацией.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ВВОДНЫЕ И СИГНАЛЫ -->
+      <section id="research" class="case-stack reveal reveal-delay-1" hidden>
+        <article class="case-block case-card">
+          <span class="case-card-label">Вводные</span>
+          <h3 class="case-section-title">Аудит продукта и&nbsp;коммуникация с&nbsp;разработкой обозначили четыре барьера:</h3>
+          <div class="case-signals-grid">
+            <div class="case-signal-item">
+              <span class="case-signal-number">01</span>
+              <h4>Хаос в&nbsp;компонентах</h4>
+              <p>Элементы интерфейса отрисовывались заново под&nbsp;каждый экран: шрифты, цвета и&nbsp;отступы не&nbsp;совпадали между&nbsp;разделами.</p>
+            </div>
+            <div class="case-signal-item">
+              <span class="case-signal-number">02</span>
+              <h4>Дорогая разработка</h4>
+              <p>Любое глобальное изменение требовало долгой ручной правки в&nbsp;десятках мест кода, раздувая бюджет и&nbsp;срывая дедлайны.</p>
+            </div>
+            <div class="case-signal-item">
+              <span class="case-signal-number">03</span>
+              <h4>Слепая зона в&nbsp;профиле</h4>
+              <p>Старая версия профиля представляла собой плоский список пунктов без&nbsp;акцентов&nbsp;— пользователи игнорировали ключевые сценарии.</p>
+            </div>
+            <div class="case-signal-item">
+              <span class="case-signal-number">04</span>
+              <h4>Потеря ценности продукта</h4>
+              <p>Бонусные программы, статус аккаунта и&nbsp;история активности тонули в&nbsp;глубине меню, снижая вовлеченность и&nbsp;Retention.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ГИПОТЕЗА -->
+      <section id="hypothesis" class="case-stack reveal reveal-delay-1" hidden>
+        <article class="case-block case-card case-card-hypothesis">
+          <span class="case-card-label">Гипотеза</span>
+          <blockquote class="case-hypothesis-quote">
+            «Если внедрить гибкую модульную дизайн-систему компонентов и&nbsp;пересобрать профиль в&nbsp;логичный дашборд с&nbsp;фокусом на&nbsp;частые действия, то скорость разработки вырастет в&nbsp;полтора раза, а&nbsp;вовлеченность и&nbsp;глубина переходов в&nbsp;ключевые разделы приложения увеличатся на&nbsp;четверть».
+          </blockquote>
+        </article>
+      </section>
+
+      <section id="ui-kit" class="case-context silkway-kit" aria-label="UI-кит Silkway">
+        <div class="case-summary silkway-kit-copy silkway-kit-intro">
+          <section>
+            <h3>Проблема</h3>
+            <p>Дизайн Silkway развивался без единых правил, поэтому похожие элементы выглядели и работали по-разному на разных экранах. Их приходилось заново проектировать и верстать, что увеличивало сроки и стоимость разработки. Когда часть задач выполняли с помощью ИИ, сгенерированный код часто расходился с макетами и требовал ручных правок.</p>
+          </section>
+          <section>
+            <h3>Задача</h3>
+            <p>Внедрить дизайн-систему Silkway в Figma и в коде приложения. Команда сможет собирать новые экраны из готовых компонентов и тратить меньше времени и ресурсов на разработку.</p>
+          </section>
+        </div>
+
+        <section id="ui-kit-colors" class="silkway-kit-example" aria-labelledby="silkway-colors-title">
+          <div class="case-summary silkway-kit-copy">
+            <h3 id="silkway-colors-title">Цветовая палитра</h3>
+            <p>Разделил цвета по назначению. У действий, текста, иконок, линий, фонов, статусов интерфейса и статусов заказа свои наборы токенов.</p>
+          </div>
+          <div class="silkway-type-board silkway-color-board" lang="en">
+            <div class="silkway-color-board-groups">
+              <section class="silkway-color-group" aria-labelledby="silkway-color-action">
+                <h4 id="silkway-color-action">Action</h4>
+                <dl class="silkway-color-grid">
+                  <div class="silkway-color-swatch" style="--swatch: #FF0011">
+                    <dt>Default</dt>
+                    <dd><code>#FF0011</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #C12020">
+                    <dt>Pressed</dt>
+                    <dd><code>#C12020</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #9E0909">
+                    <dt>Active</dt>
+                    <dd><code>#9E0909</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #D1D7E1">
+                    <dt>Disabled</dt>
+                    <dd><code>#D1D7E1</code></dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="silkway-color-group" aria-labelledby="silkway-color-text">
+                <h4 id="silkway-color-text">Text</h4>
+                <dl class="silkway-color-grid">
+                  <div class="silkway-color-swatch" style="--swatch: #2A2A2A">
+                    <dt>Primary</dt>
+                    <dd><code>#2A2A2A</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #777878">
+                    <dt>Secondary</dt>
+                    <dd><code>#777878</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #9B9B9B">
+                    <dt>Placeholder</dt>
+                    <dd><code>#9B9B9B</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #E2E2E2">
+                    <dt>Disabled</dt>
+                    <dd><code>#E2E2E2</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #FFFFFF">
+                    <dt>Invert</dt>
+                    <dd><code>#FFFFFF</code></dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="silkway-color-group" aria-labelledby="silkway-color-icon">
+                <h4 id="silkway-color-icon">Icon</h4>
+                <dl class="silkway-color-grid">
+                  <div class="silkway-color-swatch" style="--swatch: #000000">
+                    <dt>Primary</dt>
+                    <dd><code>#000000</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #A1A5A9">
+                    <dt>Secondary</dt>
+                    <dd><code>#A1A5A9</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #C9C9C9">
+                    <dt>Disabled</dt>
+                    <dd><code>#C9C9C9</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #FFFFFF">
+                    <dt>Invert</dt>
+                    <dd><code>#FFFFFF</code></dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="silkway-color-group" aria-labelledby="silkway-color-line">
+                <h4 id="silkway-color-line">Line</h4>
+                <dl class="silkway-color-grid">
+                  <div class="silkway-color-swatch" style="--swatch: #F0F0F0">
+                    <dt>Base</dt>
+                    <dd><code>#F0F0F0</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #D2D2D2">
+                    <dt>Pressed</dt>
+                    <dd><code>#D2D2D2</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #FBFBFB">
+                    <dt>Disabled</dt>
+                    <dd><code>#FBFBFB</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #FFFFFF">
+                    <dt>Invert</dt>
+                    <dd><code>#FFFFFF</code></dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="silkway-color-group" aria-labelledby="silkway-color-background">
+                <h4 id="silkway-color-background">Background</h4>
+                <dl class="silkway-color-grid">
+                  <div class="silkway-color-swatch" style="--swatch: #FFFFFF">
+                    <dt>Primary</dt>
+                    <dd><code>#FFFFFF</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #F5F7FA">
+                    <dt>Secondary</dt>
+                    <dd><code>#F5F7FA</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #FDFDFD">
+                    <dt>Pressed</dt>
+                    <dd><code>#FDFDFD</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #F7F7F7">
+                    <dt>Active</dt>
+                    <dd><code>#F7F7F7</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #FBFBFB">
+                    <dt>Disabled</dt>
+                    <dd><code>#FBFBFB</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #232324">
+                    <dt>Invert</dt>
+                    <dd><code>#232324</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #0000004D">
+                    <dt>Modal</dt>
+                    <dd><code>#000000 30%</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #FFFFFF80">
+                    <dt>Light</dt>
+                    <dd><code>#FFFFFF 50%</code></dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="silkway-color-group" aria-labelledby="silkway-color-status">
+                <h4 id="silkway-color-status">Status</h4>
+                <dl class="silkway-color-grid">
+                  <div class="silkway-color-swatch" style="--swatch: #80C856">
+                    <dt>Success</dt>
+                    <dd><code>#80C856</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #FCCE58">
+                    <dt>Warning</dt>
+                    <dd><code>#FCCE58</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #DD3333">
+                    <dt>Error</dt>
+                    <dd><code>#DD3333</code></dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="silkway-color-group" aria-labelledby="silkway-color-order-status">
+                <h4 id="silkway-color-order-status">Order status</h4>
+                <dl class="silkway-color-grid">
+                  <div class="silkway-color-swatch" style="--swatch: #FEB200">
+                    <dt>Yellow</dt>
+                    <dd><code>#FEB200</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #FF0011">
+                    <dt>Red</dt>
+                    <dd><code>#FF0011</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #21C700">
+                    <dt>Green</dt>
+                    <dd><code>#21C700</code></dd>
+                  </div>
+                  <div class="silkway-color-swatch" style="--swatch: #0C73FE">
+                    <dt>Blue</dt>
+                    <dd><code>#0C73FE</code></dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="ui-kit-typography" class="silkway-kit-example" aria-labelledby="silkway-typography-title">
+          <div class="case-summary silkway-kit-copy">
+            <h3 id="silkway-typography-title">Типографика</h3>
+            <p>У каждого текстового стиля своя роль. В UI-ките зафиксированы размеры, межстрочные интервалы и начертания для заголовков, основного текста, подписей и кнопок.</p>
+          </div>
+          <div class="silkway-type-board" lang="en">
+            <dl class="silkway-type-board-grid">
+              <div>
+                <dt>Headlines</dt>
+                <dd class="type-18-24 type-medium">H1 18-24</dd>
+                <dd class="type-18-24">H2 18-24</dd>
+                <dd class="type-18-24 type-medium">H2 18-24 medium</dd>
+                <dd class="type-16-20">H3 16-20</dd>
+                <dd class="type-16-20 type-medium">H3 medium 16-20</dd>
+                <dd class="type-16-20 type-bold">H3 bold 16-20</dd>
+              </div>
+              <div>
+                <dt>Subtitle</dt>
+                <dd class="type-14-18">Regular 14-18</dd>
+              </div>
+              <div>
+                <dt>Body</dt>
+                <dd class="type-14-18">Regular 14-18</dd>
+                <dd class="type-15-20">Regular 15-20</dd>
+                <dd class="type-12-14 type-light">light 12-14</dd>
+              </div>
+              <div>
+                <dt>Caption</dt>
+                <dd class="type-12-14">Regular 12-14</dd>
+                <dd class="type-8-10">Regular 8-10</dd>
+              </div>
+              <div>
+                <dt>Button</dt>
+                <dd class="type-14-20 type-bold">Bold 14-20</dd>
+                <dd class="type-14-20 type-medium">Medium 14-20</dd>
+                <dd class="type-14-20">Regular 14-20</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="ui-kit-iconography" class="silkway-kit-example" aria-labelledby="silkway-iconography-title">
+          <div class="case-summary silkway-kit-copy">
+            <h3 id="silkway-iconography-title">Иконография</h3>
+          </div>
+          <div class="silkway-type-board silkway-iconography-board">
+            <section class="silkway-iconography-group" aria-labelledby="silkway-iconography-group-1">
+              <h4 id="silkway-iconography-group-1">Навигация и поиск</h4>
+              <div class="silkway-iconography-sizes">
+                <div class="silkway-iconography-size">
+                  <h5>24 px</h5>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-1"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-2"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-3"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-4"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-5"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-6"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-1"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-2"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-3"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-4"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-5"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-6"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-1"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-2"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-3"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-4"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-5"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-6"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-7"></use></svg>
+                  </div>
+                </div>
+                <div class="silkway-iconography-size">
+                  <h5>20 px</h5>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-1"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-2"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-3"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-4"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-5"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-6"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-1"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-2"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-3"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-4"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-5"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-6"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-1"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-2"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-3"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-4"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-5"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-6"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-7"></use></svg>
+                  </div>
+                </div>
+                <div class="silkway-iconography-size">
+                  <h5>16 px</h5>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-1"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-2"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-3"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-4"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-5"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-1-6"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-1"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-2"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-3"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-4"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-5"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-2-6"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-1"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-2"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-3"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-4"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-5"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-6"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-1-3-7"></use></svg>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="silkway-iconography-group" aria-labelledby="silkway-iconography-group-2">
+              <h4 id="silkway-iconography-group-2">Действия</h4>
+              <div class="silkway-iconography-sizes">
+                <div class="silkway-iconography-size">
+                  <h5>24 px</h5>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-1"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-2"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-3"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-4"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-5"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-1"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-2"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-3"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-4"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-5"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-6"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-7"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-1"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-2"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-3"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-4"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-5"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-6"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-7"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-4-1"></use></svg>
+                    <svg width="24" height="24"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-4-2"></use></svg>
+                  </div>
+                </div>
+                <div class="silkway-iconography-size">
+                  <h5>20 px</h5>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-1"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-2"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-3"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-4"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-5"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-1"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-2"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-3"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-4"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-5"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-6"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-7"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-1"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-2"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-3"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-4"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-5"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-6"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-7"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-4-1"></use></svg>
+                    <svg width="20" height="20"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-4-2"></use></svg>
+                  </div>
+                </div>
+                <div class="silkway-iconography-size">
+                  <h5>16 px</h5>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-1"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-2"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-3"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-4"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-1-5"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-1"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-2"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-3"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-4"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-5"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-6"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-2-7"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-1"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-2"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-3"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-4"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-5"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-6"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-3-7"></use></svg>
+                  </div>
+                  <div class="silkway-iconography-row" aria-hidden="true">
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-4-1"></use></svg>
+                    <svg width="16" height="16"><use href="assets/cases/silkway/task2/iconography.svg#icon-2-4-2"></use></svg>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="ui-kit-buttons" class="silkway-kit-example" aria-labelledby="silkway-buttons-title">
+          <div class="case-summary silkway-kit-copy">
+            <h3 id="silkway-buttons-title">Кнопки</h3>
+            <p>Кнопки и ссылки в разных размерах и состояниях.</p>
+          </div>
+          <div class="silkway-type-board silkway-components" inert>
+            <fieldset class="kit-demo-set kit-button-set">
+              <legend>Варианты кнопок</legend>
+              <div class="kit-variants">
+                <button class="kit-button kit-dark" type="button" aria-label="Button — Обычное"><img src="assets/cases/silkway/task2/components/button-white-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-white-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-dark kit-is-pressed" type="button" aria-label="Button — Нажатие"><img src="assets/cases/silkway/task2/components/button-white-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-white-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-dark kit-is-active" type="button" aria-label="Button — Активное"><img src="assets/cases/silkway/task2/components/button-white-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-white-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-dark" type="button" aria-label="Button — Недоступное" disabled><img src="assets/cases/silkway/task2/components/button-disabled-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-disabled-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-dark kit-small" type="button" aria-label="Button — Обычное"><img src="assets/cases/silkway/task2/components/button-white-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-white-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-dark kit-small kit-is-pressed" type="button" aria-label="Button — Нажатие"><img src="assets/cases/silkway/task2/components/button-white-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-white-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-dark kit-small kit-is-active" type="button" aria-label="Button — Активное"><img src="assets/cases/silkway/task2/components/button-white-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-white-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-dark kit-small" type="button" aria-label="Button — Недоступное" disabled><img src="assets/cases/silkway/task2/components/button-disabled-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-disabled-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+              </div>
+              <div class="kit-variants">
+                <button class="kit-button" type="button" aria-label="Button — Обычное"><img src="assets/cases/silkway/task2/components/button-grey-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-grey-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-is-pressed" type="button" aria-label="Button — Нажатие"><img src="assets/cases/silkway/task2/components/button-grey-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-grey-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-is-active" type="button" aria-label="Button — Активное"><img src="assets/cases/silkway/task2/components/button-grey-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-grey-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button" type="button" aria-label="Button — Недоступное" disabled><img src="assets/cases/silkway/task2/components/button-disabled-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-disabled-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-small" type="button" aria-label="Button — Обычное"><img src="assets/cases/silkway/task2/components/button-grey-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-grey-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-small kit-is-pressed" type="button" aria-label="Button — Нажатие"><img src="assets/cases/silkway/task2/components/button-grey-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-grey-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-small kit-is-active" type="button" aria-label="Button — Активное"><img src="assets/cases/silkway/task2/components/button-grey-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-grey-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-small" type="button" aria-label="Button — Недоступное" disabled><img src="assets/cases/silkway/task2/components/button-disabled-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-disabled-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+              </div>
+              <div class="kit-variants">
+                <button class="kit-button kit-accent kit-compact" type="button" aria-label="Подробнее — Обычное">Подробнее</button>
+                <button class="kit-button kit-accent kit-compact kit-is-pressed" type="button" aria-label="Подробнее — Нажатие">Подробнее</button>
+                <button class="kit-button kit-accent kit-compact kit-is-active" type="button" aria-label="Подробнее — Активное">Подробнее</button>
+                <button class="kit-button kit-accent kit-compact" type="button" aria-label="Подробнее — Недоступное" disabled>Подробнее</button>
+                <button class="kit-button kit-accent kit-small" type="button" aria-label="Button — Обычное"><img src="assets/cases/silkway/task2/components/button-white-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-white-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-accent kit-small kit-is-pressed" type="button" aria-label="Button — Нажатие"><img src="assets/cases/silkway/task2/components/button-white-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-white-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-accent kit-small kit-is-active" type="button" aria-label="Button — Активное"><img src="assets/cases/silkway/task2/components/button-white-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-white-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+                <button class="kit-button kit-accent kit-small" type="button" aria-label="Button — Недоступное" disabled><img src="assets/cases/silkway/task2/components/button-disabled-left.svg" width="18" height="18" alt="" loading="lazy">Button<img src="assets/cases/silkway/task2/components/button-disabled-right.svg" width="18" height="18" alt="" loading="lazy"></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="kit-demo-set">
+              <legend>Ссылки</legend>
+              <div class="kit-link-grid">
+                <button class="kit-button kit-link" type="button" aria-label="Link — Обычное"><img src="assets/cases/silkway/task2/components/link-red-left.svg" width="12" height="12" alt="" loading="lazy">Link<img src="assets/cases/silkway/task2/components/link-red-right.svg" width="12" height="12" alt="" loading="lazy"></button>
+                <button class="kit-button kit-link kit-link-secondary kit-is-active" type="button" aria-label="Link — Активное"><img src="assets/cases/silkway/task2/components/link-grey-left.svg" width="12" height="12" alt="" loading="lazy">Link<img src="assets/cases/silkway/task2/components/link-grey-right.svg" width="12" height="12" alt="" loading="lazy"></button>
+                <button class="kit-button kit-link kit-is-pressed" type="button" aria-label="Link — Нажатие"><img src="assets/cases/silkway/task2/components/link-red-left.svg" width="12" height="12" alt="" loading="lazy">Link<img src="assets/cases/silkway/task2/components/link-red-right.svg" width="12" height="12" alt="" loading="lazy"></button>
+                <button class="kit-button kit-link kit-link-secondary" type="button" aria-label="Link — Обычное"><img src="assets/cases/silkway/task2/components/link-grey-left.svg" width="12" height="12" alt="" loading="lazy">Link<img src="assets/cases/silkway/task2/components/link-grey-right.svg" width="12" height="12" alt="" loading="lazy"></button>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section id="ui-kit-controls" class="silkway-kit-example" aria-labelledby="silkway-controls-title">
+          <div class="case-summary silkway-kit-copy">
+            <h3 id="silkway-controls-title">Элементы управления</h3>
+            <p>Радиокнопки, чекбоксы и переключатели в разных состояниях, с подписями и без.</p>
+          </div>
+          <div class="silkway-type-board silkway-components" inert>
+            <div class="kit-demo-row kit-control-overview">
+              <fieldset class="kit-demo-set">
+              <legend>Радиокнопки</legend>
+              <div class="kit-radio-grid">
+                <label class="kit-choice"><input type="radio" name="kit-radio-0" aria-label="Радиокнопка — Обычное"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/radio-mark.svg" width="7.5" height="7.5" alt="" loading="lazy"></span></label>
+                <label class="kit-choice"><input type="radio" name="kit-radio-2" disabled aria-label="Радиокнопка — Недоступно"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/radio-mark.svg" width="7.5" height="7.5" alt="" loading="lazy"></span></label>
+                <label class="kit-choice"><input type="radio" name="kit-radio-0" checked aria-label="Радиокнопка — Выбрано"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/radio-mark.svg" width="7.5" height="7.5" alt="" loading="lazy"></span></label>
+                <label class="kit-choice"><input type="radio" name="kit-radio-2" checked disabled aria-label="Радиокнопка — Выбрано и недоступно"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/radio-mark.svg" width="7.5" height="7.5" alt="" loading="lazy"></span></label>
+              </div>
+            </fieldset>
+              <fieldset class="kit-demo-set">
+              <legend>Чекбоксы</legend>
+              <div class="kit-control-set">
+                <label class="kit-choice"><input type="checkbox" aria-label="Чекбокс — Обычное"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox.svg" width="20" height="20" alt="" loading="lazy"></span></label>
+                <label class="kit-choice"><input type="checkbox" checked aria-label="Чекбокс — Выбрано"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox.svg" width="20" height="20" alt="" loading="lazy"></span></label>
+                <label class="kit-choice"><input type="checkbox" disabled aria-label="Чекбокс — Недоступно"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox.svg" width="20" height="20" alt="" loading="lazy"></span></label>
+                <label class="kit-choice"><input type="checkbox" checked disabled aria-label="Чекбокс — Выбрано и недоступно"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox-disabled.svg" width="20" height="20" alt="" loading="lazy"></span></label>
+                <label class="kit-choice"><input type="checkbox" aria-invalid="true" aria-label="Чекбокс — Ошибка"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox.svg" width="20" height="20" alt="" loading="lazy"></span></label>
+              </div>
+            </fieldset>
+              <fieldset class="kit-demo-set">
+              <legend>Переключатели</legend>
+              <div class="kit-demo-row kit-switch-pair">
+                <button class="kit-switch" type="button" aria-label="Переключатель" role="switch" aria-checked="false"></button>
+                <button class="kit-switch" type="button" aria-label="Переключатель" role="switch" aria-checked="true"></button>
+              </div>
+            </fieldset>
+            </div>
+
+            <fieldset class="kit-demo-set">
+              <legend>Радиокнопки с подписями</legend>
+              <div class="kit-control-set">
+                <label class="kit-choice"><input type="radio" name="kit-labelled-radio-0" aria-label="Радиокнопка — Обычное"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/radio-mark.svg" width="7.5" height="7.5" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+                <label class="kit-choice"><input type="radio" name="kit-labelled-radio-0" checked aria-label="Радиокнопка — Выбрано"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/radio-mark.svg" width="7.5" height="7.5" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+                <label class="kit-choice"><input type="radio" name="kit-labelled-radio-2" disabled aria-label="Радиокнопка — Недоступно"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/radio-mark.svg" width="7.5" height="7.5" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+                <label class="kit-choice"><input type="radio" name="kit-labelled-radio-2" checked disabled aria-label="Радиокнопка — Выбрано и недоступно"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/radio-mark.svg" width="7.5" height="7.5" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+                <label class="kit-choice"><input type="radio" name="kit-labelled-radio-3" aria-invalid="true" aria-label="Радиокнопка — Ошибка"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/radio-mark.svg" width="7.5" height="7.5" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+              </div>
+            </fieldset>
+
+            <div class="kit-demo-row">
+              <fieldset class="kit-demo-set">
+              <legend>Чекбоксы с подписями</legend>
+              <div class="kit-control-set">
+                <label class="kit-choice"><input type="checkbox" aria-label="Чекбокс — Обычное"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox-label.svg" width="20" height="20" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+                <label class="kit-choice"><input type="checkbox" checked aria-label="Чекбокс — Выбрано"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox-label.svg" width="20" height="20" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+                <label class="kit-choice"><input type="checkbox" disabled aria-label="Чекбокс — Недоступно"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox-label.svg" width="20" height="20" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+                <label class="kit-choice"><input type="checkbox" checked disabled aria-label="Чекбокс — Выбрано и недоступно"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox-disabled.svg" width="20" height="20" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+                <label class="kit-choice"><input type="checkbox" aria-invalid="true" aria-label="Чекбокс — Ошибка"><span class="kit-choice-face" aria-hidden="true"><img src="assets/cases/silkway/task2/components/checkbox-label.svg" width="20" height="20" alt="" loading="lazy"></span><span class="kit-control-copy">Label <small>Footnote</small></span></label>
+              </div>
+            </fieldset>
+            </div>
+          </div>
+        </section>
+
+        <section id="ui-kit-inputs" class="silkway-kit-example" aria-labelledby="silkway-inputs-title">
+          <div class="case-summary silkway-kit-copy">
+            <h3 id="silkway-inputs-title">Поля ввода</h3>
+            <p>Текстовые поля, ввод цифр по ячейкам и счётчики количества.</p>
+          </div>
+          <div class="silkway-type-board silkway-components kit-input-board" inert>
+            <fieldset class="kit-demo-set kit-field-set">
+              <legend>Состояния поля ввода</legend>
+              <label class="kit-field">
+                <span class="kit-field-label">Optional label</span>
+                <span class="kit-field-shell"><img src="assets/cases/silkway/task2/components/input-left.svg" width="18" height="18" alt="" loading="lazy"><input class="kit-text-field" type="text" aria-label="Поле ввода — Default" placeholder="Optional placeholder"><img src="assets/cases/silkway/task2/components/input-right.svg" width="18" height="18" alt="" loading="lazy"></span>
+                <span class="kit-field-note">Additional text</span>
+              </label>
+              <label class="kit-field">
+                <span class="kit-field-label">Optional label</span>
+                <span class="kit-field-shell"><img src="assets/cases/silkway/task2/components/input-left.svg" width="18" height="18" alt="" loading="lazy"><input class="kit-text-field" type="text" aria-label="Поле ввода — Active" placeholder="Optional placeholder" value="Optional placeholder"><img src="assets/cases/silkway/task2/components/input-right.svg" width="18" height="18" alt="" loading="lazy"></span>
+                <span class="kit-field-note">Additional text</span>
+              </label>
+              <label class="kit-field">
+                <span class="kit-field-label">Optional label</span>
+                <span class="kit-field-shell"><img src="assets/cases/silkway/task2/components/input-left.svg" width="18" height="18" alt="" loading="lazy"><input class="kit-text-field" type="text" aria-label="Поле ввода — Filled" placeholder="Optional placeholder" value="Optional placeholder"><img src="assets/cases/silkway/task2/components/input-right.svg" width="18" height="18" alt="" loading="lazy"></span>
+                <span class="kit-field-note">Optional placeholder</span>
+              </label>
+              <label class="kit-field">
+                <span class="kit-field-label">Optional label</span>
+                <span class="kit-field-shell"><img src="assets/cases/silkway/task2/components/input-disabled-left.svg" width="18" height="18" alt="" loading="lazy"><input class="kit-text-field" type="text" aria-label="Поле ввода — Disabled" placeholder="Optional placeholder" disabled><img src="assets/cases/silkway/task2/components/input-disabled-right.svg" width="18" height="18" alt="" loading="lazy"></span>
+                <span class="kit-field-note">Additional text</span>
+              </label>
+              <label class="kit-field kit-error">
+                <span class="kit-field-label">Optional label</span>
+                <span class="kit-field-shell"><img src="assets/cases/silkway/task2/components/input-left.svg" width="18" height="18" alt="" loading="lazy"><input class="kit-text-field" type="text" aria-label="Поле ввода — Error" placeholder="Optional placeholder" value="Optional placeholder" aria-invalid="true"><img src="assets/cases/silkway/task2/components/input-right.svg" width="18" height="18" alt="" loading="lazy"></span>
+                <span class="kit-field-note">Additional text</span>
+              </label>
+              <label class="kit-field kit-success">
+                <span class="kit-field-label">Optional label</span>
+                <span class="kit-field-shell"><img src="assets/cases/silkway/task2/components/input-left.svg" width="18" height="18" alt="" loading="lazy"><input class="kit-text-field" type="text" aria-label="Поле ввода — Success" placeholder="Optional placeholder" value="Optional placeholder"><img src="assets/cases/silkway/task2/components/input-right.svg" width="18" height="18" alt="" loading="lazy"></span>
+                <span class="kit-field-note">Additional text</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="kit-demo-set kit-group">
+              <legend>Одно поле для цифры</legend>
+              <div class="kit-digit-row kit-single-digits">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 1 — Default">
+                <input type="text" class="kit-digit kit-focused" inputmode="numeric" maxlength="1" aria-label="Цифра 2 — Active">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 3 — Filled" value="1">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 4 — Error" value="1" aria-invalid="true">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 5 — Disabled" disabled>
+              </div>
+            </fieldset>
+
+            <fieldset class="kit-demo-set kit-group kit-digits-set">
+              <legend>Многоразрядный ввод</legend>
+              <div class="kit-digit-row">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 1 — Default">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 2 — Default">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 3 — Default">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 4 — Default">
+              </div>
+              <div class="kit-digit-row">
+                <input type="text" class="kit-digit kit-focused" inputmode="numeric" maxlength="1" aria-label="Цифра 1 — Active">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 2 — Default">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 3 — Default">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 4 — Default">
+              </div>
+              <div class="kit-digit-row">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 1 — Filled" value="1">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 2 — Filled" value="2">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 3 — Filled" value="3">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 4 — Filled" value="4">
+              </div>
+              <div class="kit-digit-row">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 1 — Error" value="1" aria-invalid="true">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 2 — Error" value="1" aria-invalid="true">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 3 — Error" value="1" aria-invalid="true">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 4 — Error" value="1" aria-invalid="true">
+              </div>
+              <span class="kit-field-note kit-counter-error">Additional text</span>
+              <div class="kit-digit-row">
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 1 — Disabled" disabled>
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 2 — Disabled" disabled>
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 3 — Disabled" disabled>
+                <input type="text" class="kit-digit" inputmode="numeric" maxlength="1" aria-label="Цифра 4 — Disabled" disabled>
+              </div>
+            </fieldset>
+
+            <fieldset class="kit-demo-set kit-group">
+              <legend>Счётчики количества</legend>
+              <div class="kit-counter"><button class="kit-icon-button" type="button" aria-label="Уменьшить количество"><img src="assets/cases/silkway/task2/components/minus.svg" width="20.0137" height="18.5137" alt="" loading="lazy"></button><input type="text" inputmode="numeric" aria-label="Количество — Default" value="1"><button class="kit-icon-button" type="button" aria-label="Увеличить количество"><img src="assets/cases/silkway/task2/components/plus.svg" width="24" height="24" alt="" loading="lazy"></button></div>
+              <div class="kit-counter kit-filled"><button class="kit-icon-button" type="button" aria-label="Уменьшить количество"><img src="assets/cases/silkway/task2/components/minus.svg" width="20.0137" height="18.5137" alt="" loading="lazy"></button><input type="text" inputmode="numeric" aria-label="Количество — Filled" value="1 500"><button class="kit-icon-button" type="button" aria-label="Увеличить количество"><img src="assets/cases/silkway/task2/components/plus.svg" width="24" height="24" alt="" loading="lazy"></button></div>
+              <div class="kit-counter kit-alert"><button class="kit-icon-button" type="button" aria-label="Уменьшить количество"><img src="assets/cases/silkway/task2/components/minus.svg" width="20.0137" height="18.5137" alt="" loading="lazy"></button><input type="text" inputmode="numeric" aria-label="Количество — Active" value="1"><button class="kit-icon-button" type="button" aria-label="Увеличить количество"><img src="assets/cases/silkway/task2/components/plus.svg" width="24" height="24" alt="" loading="lazy"></button></div>
+              <div class="kit-counter"><button class="kit-icon-button" type="button" aria-label="Уменьшить количество" disabled><img src="assets/cases/silkway/task2/components/minus.svg" width="20.0137" height="18.5137" alt="" loading="lazy"></button><input type="text" inputmode="numeric" aria-label="Количество — Disabled" value="1" disabled><button class="kit-icon-button" type="button" aria-label="Увеличить количество" disabled><img src="assets/cases/silkway/task2/components/plus.svg" width="24" height="24" alt="" loading="lazy"></button></div>
+            </fieldset>
+
+            <hr class="kit-counter-divider">
+          </div>
+        </section>
+      </section>
+
+      <section id="ui-kit-atomic" class="case-context silkway-kit-example" aria-labelledby="silkway-kit-atomic-title">
+        <div class="case-summary silkway-kit-copy">
+          <h3 id="silkway-kit-atomic-title">Результат атомарного дизайна</h3>
+          <p>Из кнопок, меток статуса, иконок и чекбоксов собрал карточки заказов и товаров. У заказа меняются статус и доступные действия, у товара можно показать сразу несколько меток. В обоих случаях используются одни и те же компоненты UI-кита.</p>
+        </div>
+        <div class="silkway-atomic-cards">
+          <figure>
+            <figcaption>Карточки заказа</figcaption>
+            <img class="case-media-image" src="assets/cases/silkway/task2/atomic-order.png" width="383" height="308"
+              alt="Два варианта карточки заказа. Первый со статусом «Новый», второй с кнопкой «Оплатить»." loading="lazy">
+          </figure>
+          <figure>
+            <figcaption>Карточки товара</figcaption>
+            <img class="case-media-image" src="assets/cases/silkway/task2/atomic-product.png" width="383" height="248"
+              alt="Два варианта карточки товара. У первой метка «Отгружен», у второй метки «Отгружен» и «Новый»." loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <section id="ui-kit-screens" class="case-context case-gallery silkway-kit-screens" aria-labelledby="silkway-kit-screens-title">
+        <div class="case-summary silkway-kit-copy">
+          <h3 id="silkway-kit-screens-title">Как библиотека работает на экранах</h3>
+          <p>На странице «Запросы на товар» вкладки фильтруют список, метки на карточках показывают статус, а кнопка создания нового запроса вынесена вниз.</p>
+        </div>
+        <article class="silkway-screen-group">
+          <span class="case-card-label">До&nbsp;изменений</span>
+          <div class="gallery-row">
+            <img src="assets/cases/silkway/task2/before-1.png" alt="Silkway экраны до редизайна 1">
+            <img src="assets/cases/silkway/task2/before-2.png" alt="Silkway экраны до редизайна 2">
+            <img src="assets/cases/silkway/task2/before-3.png" alt="Silkway экраны до редизайна 3">
+            <img src="assets/cases/silkway/task2/before-4.png" alt="Silkway экраны до редизайна 4">
+          </div>
+        </article>
+
+        <article class="silkway-screen-group">
+          <span class="case-card-label">После изменений</span>
+          <div class="gallery-row">
+            <img src="assets/cases/silkway/task2/after-1.png" alt="Silkway экраны после внедрения дизайн-системы 1">
+            <img src="assets/cases/silkway/task2/after-2.png" alt="Silkway экраны после внедрения дизайн-системы 2">
+            <img src="assets/cases/silkway/task2/after-3.png" alt="Silkway экраны после внедрения дизайн-системы 3">
+            <img src="assets/cases/silkway/task2/after-4.png" alt="Silkway экраны после внедрения дизайн-системы 4">
+          </div>
+        </article>
+      </section>
+
+      <section id="design-md" class="case-context case-summary silkway-kit-copy silkway-design-download" aria-labelledby="silkway-design-md-title">
+        <h3 id="silkway-design-md-title">Design.md</h3>
+        <p>После того как все элементы интерфейса были собраны в Figma, я создал файл для дальнейшей разработки с ИИ.</p>
+        <a class="silkway-desktop-file" href="design.md?v=2" download="design.md" aria-label="Скачать design.md">
+          <pre class="silkway-file-preview" aria-hidden="true"></pre>
+          <span class="silkway-file-content">
+            <span class="silkway-file-icon" aria-hidden="true">MD</span>
+            <span class="silkway-file-name">design.md</span>
+            <span class="silkway-file-action">Скачать</span>
+          </span>
+        </a>
+      </section>
+
+      <section id="results" class="case-context silkway-kit-copy" aria-labelledby="silkway-results-title">
+        <div class="case-summary">
+          <h3 id="silkway-results-title">Результаты</h3>
+          <p>После внедрения дизайн-системы разработка стала быстрее и дешевле. Дизайнеры и разработчики стали использовать готовые компоненты и тратить меньше времени на создание макетов и вёрстку.</p>
+        </div>
+      </section>
+
+      <!-- НАВИГАЦИЯ -->
+      <section class="case-nav reveal reveal-delay-1">
+        <a class="case-nav-link" href="sber/">
+          <span><span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">&larr;</span> Previous case</span>
+          <div class="case-nav-title">
+            <span class="case-nav-logo-wrap" aria-hidden="true">
+              <img class="case-nav-logo case-nav-logo-default" src="assets/images/sber-logo.svg" alt="">
+              <img class="case-nav-logo case-nav-logo-hover" src="assets/images/sber-logo-invert.svg" alt="">
+            </span>
+            <strong>Sber CIB</strong>
+          </div>
+        </a>
+        <a class="case-nav-link" href="taxi-troika/">
+          <span>Next case <span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">&rarr;</span></span>
+          <div class="case-nav-title">
+            <span class="case-nav-logo-wrap" aria-hidden="true">
+              <img class="case-nav-logo case-nav-logo-default" src="assets/images/troika-logo.svg" alt="">
+              <img class="case-nav-logo case-nav-logo-hover" src="assets/images/troika-logo-invert.svg" alt="">
+            </span>
+            <strong>TAXI TROIKA</strong>
+          </div>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/icon-motion.js"></script>
+  <script src="js/smooth-scroll.js" defer></script>
+  <script src="js/case-contents.js" defer></script>
+  <script src="js/silkway-design-preview.js" defer></script>
+  <script src="js/script.js?v=prime-view"></script>
+</body>
+</html>

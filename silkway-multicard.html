@@ -1,0 +1,139 @@
+---
+permalink: /silkway/multicard/
+---
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="{{ site.baseurl }}/">
+  <link rel="canonical" href="https://timurglu.github.io/portfolio/silkway/multicard/">
+  <meta name="author" content="Тимур Глухов">
+  <title>Silkway — создание мультикарточки | Тимур Глухов</title>
+  <meta
+    name="description"
+    content="Как продавец Silkway объединяет несколько товаров в одну карточку, настраивает состав и оформление."
+  >
+  <link rel="stylesheet" href="css/medeo.css">
+  <link rel="stylesheet" href="css/styles.css?v=silkway-cases">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+  <script type="text/javascript">
+    (function(m, e, t, r, i, k, a) {
+      m[i] = m[i] || function() {
+        (m[i].a = m[i].a || []).push(arguments);
+      };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) {
+          return;
+        }
+      }
+      k = e.createElement(t);
+      a = e.getElementsByTagName(t)[0];
+      k.async = 1;
+      k.src = r;
+      a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=108725720", "ym");
+
+    ym(108725720, "init", {
+      ssr: true,
+      webvisor: true,
+      clickmap: true,
+      ecommerce: "dataLayer",
+      referrer: document.referrer,
+      url: location.href,
+      accurateTrackBounce: true,
+      trackLinks: true
+    });
+  </script>
+  <link rel="stylesheet" href="css/icon-motion.css">
+</head>
+<body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/108725720" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <div class="site-shell case-with-contents">
+    <header class="topbar case-topbar">
+      <a class="case-author" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">Timur Gluhov</a>
+      <div class="case-wordmark">
+        <img src="assets/images/silkway-logo.svg" alt="" width="20" height="20">
+        <h1>Silkway</h1>
+      </div>
+      <nav class="case-header-links" aria-label="Ссылки портфолио">
+        <a href="silkway/">Кейсы Silkway</a>
+        <a href="https://t.me/Timurgl" target="_blank" rel="noopener noreferrer" aria-label="Telegram">tg</a>
+        <a href="assets/timur-gluhov-cv.pdf" target="_blank" rel="noopener" aria-label="Резюме в PDF">cv.pdf</a>
+      </nav>
+    </header>
+
+    <nav class="case-contents" aria-label="Разделы кейса">
+      <ol>
+        <li><a href="silkway/multicard/#overview" aria-current="location"><span aria-hidden="true">01</span> О кейсе</a></li>
+        <li><a href="silkway/multicard/#flow"><span aria-hidden="true">02</span> Сценарий</a></li>
+        <li><a href="silkway/multicard/#decisions"><span aria-hidden="true">03</span> Решения</a></li>
+        <li><a href="silkway/multicard/#validation"><span aria-hidden="true">04</span> Проверка</a></li>
+      </ol>
+    </nav>
+
+    <main class="case-page silkway-multicard">
+      <section id="overview" class="case-opening case-context" aria-labelledby="multicard-title">
+        <div class="case-summary">
+          <h2 id="multicard-title">Создание мультикарточки</h2>
+          <p>Я спроектировал сценарий, в котором продавец Silkway объединяет несколько существующих товаров в одну карточку. Он выбирает основной товар, добавляет остальные позиции, настраивает их порядок и задаёт название и обложку.</p>
+        </div>
+      </section>
+
+      <section id="flow" class="case-context case-summary" aria-labelledby="multicard-flow-title">
+        <h2 id="multicard-flow-title">Сценарий продавца</h2>
+        <a href="assets/cases/silkway/multicard-flow.png" target="_blank" rel="noopener" aria-label="Открыть шесть экранов сценария в полном размере">
+          <img class="silkway-flow-image" src="assets/cases/silkway/multicard-flow.png" width="2400" height="1035" alt="Шесть экранов создания мультикарточки" loading="lazy">
+        </a>
+        <ol class="silkway-flow-steps">
+          <li>Выбрать основной товар.</li>
+          <li>Добавить другие позиции.</li>
+          <li>Изменить порядок при необходимости.</li>
+          <li>Убрать лишние позиции.</li>
+          <li>Задать название и обложку.</li>
+          <li>Открыть созданную мультикарточку.</li>
+        </ol>
+        <p><a class="silkway-text-link" href="https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=9717-143561">Посмотреть сценарий в Figma ↗</a></p>
+      </section>
+
+      <section id="decisions" class="case-context case-summary case-opening" aria-labelledby="multicard-decisions-title">
+        <h2 id="multicard-decisions-title">Ключевые решения</h2>
+        <section>
+          <h3>Сначала основной товар</h3>
+          <p>Я разделил выбор на два шага, чтобы продавец явно определил, вокруг какого товара собирает карточку. На втором шаге счётчик показывает, сколько дополнительных позиций уже выбрано.</p>
+        </section>
+        <section>
+          <h3>Состав можно изменить перед созданием</h3>
+          <p>Все выбранные товары собраны на одном экране. Здесь продавец может переставить позиции или убрать лишние.</p>
+        </section>
+        <section>
+          <h3>Оформление после выбора состава</h3>
+          <p>Название и обложку продавец задаёт после настройки состава, когда уже понятно, какие товары нужно представить в карточке.</p>
+        </section>
+      </section>
+
+      <section id="validation" class="case-opening case-context" aria-labelledby="multicard-validation-title">
+        <div class="case-summary">
+          <h2 id="multicard-validation-title">Как проверить сценарий</h2>
+          <p>В клик-тесте можно попросить продавца собрать карточку из трёх товаров с заданным основным товаром. Карта первых кликов покажет, где участники начинают сценарий. В конце задания можно проверить, правильно ли они назначили основной товар.</p>
+        </div>
+      </section>
+
+      <section class="case-nav" aria-label="Другой кейс Silkway">
+        <a class="case-nav-link" href="silkway/profile/">
+          <span>Другой кейс Silkway →</span>
+          <strong>Дизайн-система для iOS</strong>
+        </a>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="js/smooth-scroll.js" defer></script>
+  <script src="js/case-contents.js" defer></script>
+</body>
+</html>
