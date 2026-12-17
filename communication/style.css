@@ -36,9 +36,10 @@ h1 {
 }
 h1 img { width: 11vw; height: 13vw; object-fit: cover; border-radius: 12%; transform: rotate(-9deg) }
 .intro { align-items: end }
-.intro p { max-width: 29em; font-size: 1.26em; text-wrap: balance }
+.intro p { max-width: 24em; font-size: 1.26em; text-wrap: balance }
 .intro a { flex: none }
-article {
+.project {
+  display: block;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -47,9 +48,9 @@ article {
   cursor: pointer;
   color: white;
 }
-article h2 { font-size: 6.15vw; font-weight: 580; line-height: .96; letter-spacing: -.05em; max-width: 51% }
-article p { max-width: 37%; margin-top: 1.5vw; text-wrap: balance }
-article button, .viewer button {
+.project h2 { font-size: 6.15vw; font-weight: 580; line-height: .96; letter-spacing: -.05em; max-width: 51% }
+.project p { max-width: 37%; margin-top: 1.5vw; text-wrap: balance }
+.project span {
   display: grid;
   place-content: center;
   width: 1.85em;
@@ -58,8 +59,7 @@ article button, .viewer button {
   border: 1.5px solid;
   font: 400 clamp(26px,3vw,80px)/1 Arial, sans-serif;
 }
-article button { position: absolute; bottom: var(--edge); left: var(--edge) }
-article button::after { content: ""; position: absolute; inset: -10px }
+.project span { position: absolute; bottom: var(--edge); left: var(--edge) }
 .art { position: absolute; inset: 0 0 0 47%; z-index: -1 }
 .art img { width: 100%; height: 100%; object-fit: contain }
 .forum { background: #1554e9 }
@@ -77,28 +77,41 @@ article button::after { content: ""; position: absolute; inset: -10px }
 .heroes .art { inset: 0 2% 0 41%; transform: rotate(-8deg) }
 .heroes img { filter: drop-shadow(0 16px 18px #0006) }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  article:hover .art { scale: 1.035 }
+  .project:hover .art { scale: 1.035 }
   .art { transition: scale .45s ease }
-  article:hover button, .viewer button:hover { background: white; color: #151412; border-color: white }
+  .project:hover span { background: white; color: #151412; border-color: white }
 }
-html:has(dialog[open]) { overflow: hidden }
-dialog {
-  background: #131313;
+.case { background: #eee }
+.case header { color: white }
+.case header.winter { color: #103c77 }
+.case header.ski { color: #123961 }
+.case h1 {
+  display: block;
+  font-size: clamp(32px, 6vw, 108px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  margin: .75em 0 .25em;
+  text-wrap: balance;
+}
+.case header p { text-wrap: balance }
+.case main { display: flex; flex-direction: column; gap: clamp(6px, 1.2vw, 24px) }
+.case main h2 {
+  padding: 1em var(--edge);
+  background: #1554e9;
   color: white;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
+  font-size: clamp(24px, 4.5vw, 80px);
+  font-weight: 580;
+  letter-spacing: -.04em;
 }
-.viewer { height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 16px var(--edge) }
-.viewer h2 { font-size: 1em; font-weight: 520 }
-.viewer button { flex: none; font-size: 26px }
-.slide { min-height: 0; position: relative; touch-action: pan-y pinch-zoom }
-.slide img { position: absolute; width: 100%; height: 100%; object-fit: contain }
-.controls { text-align: center; font-variant-numeric: tabular-nums }
+.case main img {
+  display: block;
+  width: 100%;
+  max-width: 1600px;
+  height: auto;
+  margin-inline: auto;
+}
+.case main img[src*="/photo"] { max-width: 720px }
+.case footer { background: var(--orange) }
 @media(max-width:720px) {
   :root { --edge: 5vw }
   header, footer { padding-block: 22px }
@@ -108,21 +121,12 @@ dialog {
   .intro { display: block }
   .intro p { font-size: 5.4vw; max-width: 20em }
   .intro a { display: inline-block; margin-top: 20px }
-  article { min-height: 115vw; padding-block: 7vw }
-  article h2 { font-size: 10vw; max-width: 100% }
-  article p { max-width: 92%; margin-top: 4vw }
+  .project { min-height: 115vw; padding-block: 7vw }
+  .project h2 { font-size: 10vw; max-width: 100% }
+  .project p { max-width: 92%; margin-top: 4vw }
   .forum .art { inset: 44% 0 0 17% }
   .promo .art { inset: 25% 0 0; mask-image: linear-gradient(transparent, black 12%) }
   .promo img { object-position: 65% bottom; mask-image: none }
   .winter .art, .ski .art { inset: 43% -5% 10% 9% }
   .heroes .art { inset: 24% 5% 12% }
-  .viewer { gap: 6px; padding-inline: 10px }
-}
-@media(max-height:520px) and (orientation:landscape) {
-  .viewer { padding: 0 64px; display: block }
-  .slide { height: 100% }
-  .viewer h2, .controls span { display: none }
-  .viewer button { position: absolute; top: 50%; right: 6px }
-  #prev { left: 6px }
-  #close { top: 6px }
 }
