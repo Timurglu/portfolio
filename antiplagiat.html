@@ -14,7 +14,7 @@ redirect_from:
   <title>Антиплагиат — AI-ассистент в отчёте проверки | Тимур Глухов</title>
   <meta name="description" content="Кейс Антиплагиат: проектирование AI-ассистента на странице результатов проверки, JTBD, интерактивный прототип, zero-prompt подсказки и дизайн-система.">
   <link rel="stylesheet" href="css/medeo.css">
-  <link rel="stylesheet" href="css/styles.css?v=case-assistant-demo">
+  <link rel="stylesheet" href="css/styles.css?v=case-text-width">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="alternate icon" href="favicon.ico">
@@ -52,14 +52,14 @@ redirect_from:
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/108725720" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-  <div class="site-shell antiplagiat-layout">
-    <header class="topbar antiplagiat-topbar">
-      <a class="antiplagiat-author" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">Timur Gluhov</a>
-      <div class="antiplagiat-wordmark">
+  <div class="site-shell case-with-contents">
+    <header class="topbar case-topbar">
+      <a class="case-author" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">Timur Gluhov</a>
+      <div class="case-wordmark">
         <img src="assets/images/logo-antiplagiat-shield.svg" alt="" width="76" height="76">
         <h1>Антиплагиат</h1>
       </div>
-      <nav class="antiplagiat-header-links" aria-label="Ссылки портфолио">
+      <nav class="case-header-links" aria-label="Ссылки портфолио">
         <a href="#work">Кейсы</a>
         <a href="https://t.me/Timurgl" target="_blank" rel="noopener noreferrer" aria-label="Telegram">tg</a>
         <a href="assets/timur-gluhov-cv.pdf" target="_blank" rel="noopener" aria-label="Резюме в PDF">cv.pdf</a>
@@ -76,11 +76,30 @@ redirect_from:
       </ol>
     </nav>
     <main class="case-page">
-      <div class="antiplagiat-opening">
-        <section id="overview" class="antiplagiat-context" aria-labelledby="antiplagiat-context-title">
+      <section id="assistant-demo" class="case-delivery-media" aria-labelledby="case-assistant-demo-title">
+        <h3 id="case-assistant-demo-title">Демонстрация AI-ассистента</h3>
+        <video
+          class="case-delivery-video"
+          aria-labelledby="case-assistant-demo-title"
+          src="assets/cases/antiplagiat/assistant-demo-open.mp4"
+          poster="assets/cases/antiplagiat/assistant-demo-open-poster.jpg"
+          width="1920"
+          height="1080"
+          playsinline
+          muted
+          loop
+          data-play-in-view
+          preload="none"
+        >
+          <a href="assets/cases/antiplagiat/assistant-demo-open.mp4">Открыть видео</a>
+        </video>
+      </section>
+
+      <div class="case-opening">
+        <section id="overview" class="case-context" aria-labelledby="case-context-title">
           <div class="antiplagiat-overview">
-            <div class="antiplagiat-summary">
-              <h2 id="antiplagiat-context-title">Контекст</h2>
+            <div class="case-summary">
+              <h2 id="case-context-title">Контекст</h2>
               <p class="antiplagiat-lead">
                 Антиплагиат — сервис для проверки документов и текстов на оригинальность.
                 Он показывает долю заимствований и AI-генерации, список источников и подробный отчёт по фрагментам текста.
@@ -146,7 +165,7 @@ redirect_from:
 
         <section id="interviews" class="case-research-cards" aria-labelledby="case-interviews-title">
           <h3 id="case-interviews-title">Интервью</h3>
-          <div class="case-research-row" tabindex="0" aria-label="Три интервью с пользователями">
+          <div class="case-research-row" aria-label="Три интервью с пользователями">
             <article class="case-research-group">
               <header>
                 <h4>Иван</h4>
@@ -223,7 +242,7 @@ redirect_from:
 
         <section id="jobs" class="case-research-cards" aria-labelledby="case-jobs-title">
           <h3 id="case-jobs-title">JTBD</h3>
-          <div class="case-research-row" tabindex="0" aria-label="Job Stories по трём сегментам">
+          <div class="case-research-row" aria-label="Job Stories по трём сегментам">
             <article class="case-research-group">
               <header>
                 <h4>Студенты и магистранты</h4>
@@ -318,7 +337,7 @@ redirect_from:
       <section id="hypotheses" class="case-research-cards" aria-labelledby="case-hypotheses-title">
         <h3 id="case-hypotheses-title">Гипотезы</h3>
         <p class="case-hypotheses-intro">На основе джобов и инсайтов из интервью я сформулировал четыре гипотезы для AI-ассистента.</p>
-        <ul class="case-research-row case-hypotheses" tabindex="0" aria-label="Четыре продуктовые гипотезы">
+        <ul class="case-research-row case-hypotheses" aria-label="Четыре продуктовые гипотезы">
           <li>
             <strong>Если</strong> при открытии отчёта ассистент объяснит результат простым языком и покажет, проходит ли работа порог,
             <strong>то</strong> пользователь быстрее поймёт, нужна ли доработка,
@@ -479,23 +498,21 @@ redirect_from:
           </div>
         </section>
 
-        <section id="assistant-demo" class="case-delivery-media" aria-labelledby="case-assistant-demo-title">
-          <h3 id="case-assistant-demo-title">Демонстрация AI-ассистента</h3>
-          <video
-            class="case-delivery-video"
-            aria-labelledby="case-assistant-demo-title"
-            src="assets/cases/antiplagiat/assistant-demo-v7.mp4"
-            poster="assets/cases/antiplagiat/assistant-demo-v7-poster.jpg"
-            width="1920"
-            height="1080"
-            playsinline
-            muted
-            loop
-            data-play-in-view
-            preload="none"
-          >
-            <a href="assets/cases/antiplagiat/assistant-demo-v7.mp4">Открыть видео</a>
-          </video>
+        <section id="before-prototype" class="case-delivery-media antiplagiat-research-intro" aria-labelledby="case-before-prototype-title">
+          <h3 id="case-before-prototype-title">Было</h3>
+          <img class="case-media-image" src="assets/cases/antiplagiat/before-results-figma.png"
+            alt="Экран результатов проверки до появления AI-ассистента. На экране показатели проверки и структура документа."
+            width="1920" height="1080" loading="lazy" decoding="async">
+        </section>
+
+        <section id="prototype" class="case-delivery-media antiplagiat-research-intro" aria-labelledby="case-prototype-title">
+          <h3 id="case-prototype-title">Стало</h3>
+          <p>Выбери готовый вопрос или введи свой. После ответа прокрути чат до ссылки на раздел отчёта.</p>
+          <div class="case-prototype-scroll" role="region" aria-label="Область просмотра десктопного прототипа" tabindex="0">
+            <iframe class="antiplagiat-prototype" src="assets/cases/antiplagiat/prototype/?v=stable-header"
+              title="Десктопный интерактивный макет AI-ассистента Антиплагиата" loading="lazy"></iframe>
+          </div>
+          <p><a class="prototype-link" href="assets/cases/antiplagiat/prototype/?v=stable-header">Открыть прототип отдельно</a></p>
         </section>
 
         <section id="feature-list" class="case-delivery-media antiplagiat-research-intro" aria-labelledby="case-feature-list-title">

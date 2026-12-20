@@ -78,6 +78,7 @@ body:has(.antiplagiat-layout, :is(.case-topbar, .antiplagiat-topbar)) {
 
 :is(.case-opening, .antiplagiat-opening),
 .antiplagiat-research-intro,
+.case-research-cards,
 .case-delivery-media {
   width: 80%;
 }
@@ -228,7 +229,7 @@ body:has(.antiplagiat-layout, :is(.case-topbar, .antiplagiat-topbar)) {
 }
 
 .case-research-cards {
-  width: calc(100% + max(0px, (100vw - var(--container) - 40px) / 2));
+  min-width: 0;
   padding-block: 20px;
 }
 
@@ -243,10 +244,8 @@ body:has(.antiplagiat-layout, :is(.case-topbar, .antiplagiat-topbar)) {
 
 .case-research-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
   gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
 }
 
 .case-research-group {
@@ -255,7 +254,6 @@ body:has(.antiplagiat-layout, :is(.case-topbar, .antiplagiat-topbar)) {
   grid-row: span 2;
   gap: 12px;
   min-width: 0;
-  scroll-snap-align: start;
 }
 
 .case-research-group :is(h4, p, dl, dd, ul) {
@@ -309,7 +307,7 @@ body:has(.antiplagiat-layout, :is(.case-topbar, .antiplagiat-topbar)) {
 }
 
 .case-hypotheses {
-  grid-template-columns: repeat(4, minmax(215px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -318,7 +316,6 @@ body:has(.antiplagiat-layout, :is(.case-topbar, .antiplagiat-topbar)) {
 .case-hypotheses > li {
   border-color: var(--line-soft);
   background: var(--bg);
-  scroll-snap-align: start;
 }
 
 .case-ice {
@@ -330,13 +327,19 @@ body:has(.antiplagiat-layout, :is(.case-topbar, .antiplagiat-topbar)) {
   margin-bottom: 0;
 }
 
+.case-ice > .antiplagiat-research-intro,
+.case-ice-scroll {
+  width: 100%;
+  min-width: 0;
+}
+
 .case-ice-scroll {
   overflow-x: auto;
 }
 
 .case-ice table {
   width: 100%;
-  min-width: 700px;
+  min-width: 600px;
   border-collapse: collapse;
   font-size: 16px;
   line-height: 24px;
@@ -600,6 +603,7 @@ body:has(.antiplagiat-layout, :is(.case-topbar, .antiplagiat-topbar)) {
 
   :is(.case-opening, .antiplagiat-opening),
   .antiplagiat-research-intro,
+  .case-research-cards,
   .case-delivery-media {
     width: calc(100% * 2 / 3);
     margin-inline: auto;
@@ -638,6 +642,7 @@ body:has(.antiplagiat-layout, :is(.case-topbar, .antiplagiat-topbar)) {
 
   :is(.case-opening, .antiplagiat-opening),
   .antiplagiat-research-intro,
+  .case-research-cards,
   .case-delivery-media {
     width: calc(100% - 24px);
   }
@@ -701,7 +706,10 @@ blockquote,
 .case-block,
 .case-card,
 .case-signal-item,
-.finta-signal-item,
+.finta-signal-item {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .case-metric-item,
 .finta-metric-item,
 .compare-card,
@@ -2045,12 +2053,17 @@ a {
   height: auto;
 }
 
+.case-prototype-scroll {
+  overflow-x: auto;
+}
+
 .antiplagiat-prototype {
   display: block;
   width: 100%;
-  height: min(88vh, 884px);
-  height: min(88svh, 884px);
+  min-width: 800px;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--line-soft);
+  border-radius: 8px;
   background: var(--bg);
 }
 

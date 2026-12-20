@@ -25,6 +25,12 @@
   --motion: cubic-bezier(.3, 0, .2, 1);
 }
 
+.dashboard-header {
+  /* Keep header text on a stable layer while the results animate underneath. */
+  z-index: 4;
+  transform: translateZ(0);
+}
+
 [data-layout="open"] {
   z-index: 1;
   background: #fff;
