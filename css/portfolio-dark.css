@@ -1,0 +1,18 @@
+:root.dark {
+  color-scheme: dark;
+  --bg: #141517;
+  --text: #f4f5f7;
+  --muted: #a8adb7;
+  --line-soft: #373a40;
+  --surface: #222429;
+}
+
+.dark :is(.case-hero, .case-card, .case-nav-link, .finta-gallery) {
+  background-color: var(--surface);
+  border-color: var(--line-soft);
+}
+.dark .case-research-group :is(dl > div, li), .dark .case-hypotheses > li {
+  background: #1b2539;
+  border-color: #445b89;
+}
+.dark .case-benchmark figcaption { background: #1b3024; border-color: #425f49; }

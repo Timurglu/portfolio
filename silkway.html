@@ -14,7 +14,7 @@ redirect_from:
   <title>Silkway — кейсы по продуктовому дизайну | Тимур Глухов</title>
   <meta
     name="description"
-    content="Два кейса Silkway: дизайн-система для iOS и создание мультикарточки для продавца."
+    content="Два кейса Silkway: дизайн-система для iOS и дизайн-процесс создания продукта."
   >
   <link rel="stylesheet" href="css/medeo.css">
   <link rel="stylesheet" href="css/styles.css?v=silkway-cases">
@@ -55,9 +55,11 @@ redirect_from:
   <script>
     if (/^#(overview|task|research|hypothesis|ui-kit|profile|results)$/.test(location.hash)) {
       const section = location.hash === "#profile" ? "#ui-kit" : location.hash;
-      location.replace(new URL("silkway/profile/" + section, document.baseURI));
+      location.replace(new URL("silkway/design-system/" + section, document.baseURI));
     }
   </script>
+  <link rel="stylesheet" href="css/portfolio-embed.css?v=3">
+  <script src="js/portfolio-embed.js?v=3" defer></script>
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/108725720" style="position:absolute; left:-9999px;" alt=""></div></noscript>
@@ -82,14 +84,14 @@ redirect_from:
       </section>
 
       <nav class="case-nav" aria-label="Кейсы Silkway">
-        <a class="case-nav-link silkway-case-option" href="silkway/profile/">
+        <a class="case-nav-link silkway-case-option" href="silkway/design-system/">
           <strong>Дизайн-система для iOS</strong>
           <p>Как я собрал UI-кит Silkway на токенах и подготовил его к разработке.</p>
           <span class="silkway-case-arrow" aria-hidden="true">→</span>
         </a>
         <a class="case-nav-link silkway-case-option" href="silkway/multicard/">
-          <strong>Создание мультикарточки</strong>
-          <p>Как я спроектировал сценарий, в котором продавец объединяет несколько товаров в одну карточку.</p>
+          <strong>Дизайн продукта</strong>
+          <p>Как мы создавали международный маркетплейс Silkway.</p>
           <span class="silkway-case-arrow" aria-hidden="true">→</span>
         </a>
       </nav>

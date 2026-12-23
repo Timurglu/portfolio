@@ -1,0 +1,45 @@
+/* SVG and motion adapted from https://github.com/pqoqubbw/icons/tree/main/icons
+   Licenses in assets/vendor/lucide-animated. */
+.portfolio-home .case-header-links a,
+.portfolio-home .portfolio-detail-back,
+.portfolio-mentions summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+}
+.lucide {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lucide, .lucide * { transform-origin: center; }
+.lucide [pathLength] { stroke-dasharray: 1; }
+.send > path { stroke-dashoffset: 1; }
+.portfolio-mentions[open] .chevron-down { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .lucide, .lucide g, .send > path { transition: transform .4s ease, stroke-dashoffset .5s ease; }
+  :is(a,button,summary):is(:hover,:focus-visible,:active) {
+    .at-sign *, .x path { animation: lucide-draw .32s backwards; }
+    .at-sign path { animation-delay: .25s; }
+    .x path + path { animation-delay: .1s; }
+    .send g { transform: translate(3px,-3px) scale(.8); }
+    .send > path { stroke-dashoffset: 0; }
+    .file-text { transform: scale(1.05); }
+    .file-text [pathLength] { animation: lucide-write .7s; }
+    .file-text path:nth-child(4) { animation-delay: .08s; }
+    .file-text path:nth-child(5) { animation-delay: .16s; }
+    .chevron-down path { animation: lucide-dip .5s; }
+  }
+}
+@keyframes lucide-draw { from { stroke-dashoffset: 1; } }
+@keyframes lucide-write { 50% { stroke-dashoffset: 1; } }
+@keyframes lucide-dip { 50% { transform: translateY(2px); } }
+@media (max-width: 440px) {
+  .portfolio-home .case-header-links a { width: 26px; height: 36px; justify-content: center; }
+  .case-header-links .lucide { width: 18px; height: 18px; }
+  .case-header-links a span { position: absolute; clip-path: inset(50%); }
+}

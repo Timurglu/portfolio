@@ -1446,6 +1446,27 @@ a {
   padding-bottom: 0;
 }
 
+.finta-outline .case-delivery-video {
+  aspect-ratio: auto 1168 / 636;
+}
+
+.finta-outline .finta-gallery {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.finta-outline .finta-gallery-frame {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.finta-outline .finta-gallery-controls {
+  display: flex;
+  justify-content: space-between;
+}
+
 .silkway-multicard .silkway-flow-steps {
   margin: 0;
   padding-inline-start: 24px;

@@ -14,7 +14,7 @@ redirect_from:
   <title>FINTA — редизайн финтех-дашборда | Тимур Глухов</title>
   <meta name="description" content="Кейс FINTA: редизайн дашборда, органичная интеграция баннеров и узнаваемые виртуальные карты.">
   <link rel="stylesheet" href="css/medeo.css">
-  <link rel="stylesheet" href="css/styles.css?v=case-page">
+  <link rel="stylesheet" href="css/styles.css?v=finta-research">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="alternate icon" href="favicon.ico">
@@ -49,102 +49,115 @@ redirect_from:
     });
   </script>
   <link rel="stylesheet" href="css/icon-motion.css">
+  <link rel="stylesheet" href="css/portfolio-embed.css?v=3">
+  <script src="js/portfolio-embed.js?v=3" defer></script>
+  <script src="js/case-contents.js?v=2" defer></script>
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/108725720" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="brand" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">TIMUR GLUHOV</a>
-      <nav class="nav"><a href="#work">Кейсы</a><a href="#contact">Контакты</a></nav>
+  <div class="site-shell case-with-contents">
+    <header class="topbar case-topbar">
+      <a class="case-author" href="{{ site.baseurl }}/" rel="author" aria-label="Тимур Глухов — главная страница портфолио">Timur Gluhov</a>
+      <div class="case-wordmark">
+        <img src="assets/images/finta-logo.svg" alt="" width="20" height="20">
+        <h1>FINTA</h1>
+      </div>
+      <nav class="case-header-links" aria-label="Ссылки портфолио">
+        <a href="./">Кейсы</a>
+        <a href="https://t.me/Timurgl" target="_blank" rel="noopener noreferrer" aria-label="Telegram">tg</a>
+        <a href="assets/timur-gluhov-cv.pdf" target="_blank" rel="noopener" aria-label="Резюме в PDF">cv.pdf</a>
+      </nav>
     </header>
-    <main class="case-page">
-      <!-- HERO -->
-      <section class="case-hero finta-hero reveal">
-        <div class="finta-hero-left">
-          <p class="case-label">Case 01 FINTA</p>
-          <h1>FINTA</h1>
-          <div class="finta-hero-tags">
-            <span class="finta-hero-tag">B2C / Fintech</span>
-            <span class="finta-hero-tag">Web &amp; Mobile</span>
-            <span class="finta-hero-tag">Product Designer, UX / UI</span>
+
+    <nav class="case-contents" aria-label="Разделы кейса">
+      <ol>
+        <li><a href="finta/#overview" aria-current="location"><span aria-hidden="true">01</span> О проекте</a></li>
+        <li><a href="finta/#problem"><span aria-hidden="true">02</span> Проблема</a></li>
+        <li><a href="finta/#task"><span aria-hidden="true">03</span> Задача</a></li>
+        <li><a href="finta/#research"><span aria-hidden="true">04</span> Исследование</a></li>
+        <li><a href="finta/#delivery"><span aria-hidden="true">05</span> Деливери</a></li>
+        <li><a href="finta/#results"><span aria-hidden="true">06</span> Результаты</a></li>
+      </ol>
+    </nav>
+    <main class="case-page finta-outline">
+      <section id="dashboard-demo" class="case-delivery-media" aria-labelledby="demo-title">
+        <h3 id="demo-title">Редизайн дашборда FINTA</h3>
+        <video class="case-delivery-video" width="1168" height="636" autoplay muted playsinline loop disablepictureinpicture data-play-in-view
+          aria-label="Дашборд FINTA до и после редизайна. Баннер занимает место Decline, а карты получают индивидуальные обложки."
+          poster="assets/cases/FINTA/dashboard-poster.png" src="assets/cases/FINTA/dashboard.mp4?v=2"></video>
+      </section>
+
+      <div class="case-opening">
+        <section id="overview" class="case-context" aria-labelledby="finta-overview">
+          <div class="antiplagiat-overview">
+            <div class="case-summary">
+              <h2 id="finta-overview">Контекст</h2>
+              <p class="antiplagiat-lead">FINTA — B2B финтех-сервис для выпуска и управления виртуальными картами. Я переработал дашборд, главный экран, на котором пользователи проверяют баланс, следят за расходами и выбирают карты для оплаты онлайн-сервисов.</p>
+            </div>
+            <section id="role" class="antiplagiat-audience">
+              <h3>Моя роль</h3>
+              <p>Я отвечал за&nbsp;редизайн дашборда от&nbsp;первых гипотез до&nbsp;запуска. Сформулировал три гипотезы о&nbsp;том, как упростить выбор карты, сделать сообщения заметнее и&nbsp;помочь пользователям быстрее находить статистику расходов.</p>
+              <p>Вместе с&nbsp;продактом и&nbsp;разработчиками обсудил ограничения и&nbsp;согласовал итоговый вариант. Затем подготовил финальные макеты и&nbsp;сопровождал разработку до&nbsp;релиза.</p>
+            </section>
           </div>
+
+          <section id="problem">
+            <h3>Проблема</h3>
+            <div>
+              <p>Продакт обратился ко&nbsp;мне с&nbsp;задачей переработать дашборд. Для этого было три причины.</p>
+              <ul>
+                <li><strong>Лишние действия при выборе карты.</strong> В&nbsp;аналитике мы заметили повторяющийся сценарий. Пользователь открывал одну карту, почти сразу возвращался на&nbsp;дашборд и&nbsp;открывал другую. Почему так происходило, ещё предстояло выяснить.</li>
+                <li><strong>Отмена платы за&nbsp;Decline.</strong> FINTA готовилась отменить комиссию за&nbsp;отклонённые транзакции. После отмены отдельная карточка Decline на&nbsp;главном экране стала&nbsp;бы лишней.</li>
+                <li><strong>Пользователи пропускали сообщения в&nbsp;баннерах.</strong> Люди жаловались, что баннеры слишком громоздкие, а&nbsp;сами сообщения пропускали. В&nbsp;поддержку приходили вопросы, ответы на&nbsp;которые уже были в&nbsp;баннерах.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="task">
+            <h3>Задача</h3>
+            <p>Помочь пользователям быстрее выбирать нужную карту и&nbsp;замечать важные сообщения, не&nbsp;перекрывая баннером рабочую область дашборда.</p>
+          </section>
+        </section>
+      </div>
+
+      <section id="research" class="case-stack">
+        <div class="antiplagiat-research-intro" id="design">
+          <h2>Дискавери</h2>
+          <p>В&nbsp;аналитике я видел, как пользователи переключались между картами. На&nbsp;дашборде миниатюры выглядели почти одинаково, хотя у&nbsp;самих карт были разные обложки. Рядом со&nbsp;списком карт в&nbsp;том&nbsp;же блоке находилась статистика расходов.</p>
+          <p>Вопросы в&nbsp;поддержку подсказали, что даже большой баннер легко пропустить. После отмены комиссии за&nbsp;Decline для сообщений освобождалось место в&nbsp;самой сетке дашборда.</p>
         </div>
+
+        <section id="hypotheses" class="case-research-cards" aria-labelledby="hypotheses-title">
+          <h3 id="hypotheses-title">Гипотезы</h3>
+          <p class="case-hypotheses-intro">На основе аналитики и обращений в поддержку я сформулировал три гипотезы.</p>
+          <ul class="case-research-row case-hypotheses" aria-label="Три продуктовые гипотезы">
+            <li>
+              <strong>Если</strong> разместить сообщения и рекламу на месте Decline в стиле соседних карточек,
+              <strong>то</strong> пользователи будут реже пропускать их,
+              <strong>потому что</strong> воспримут этот блок как часть дашборда.
+            </li>
+            <li>
+              <strong>Если</strong> сохранить на миниатюрах оригинальные обложки карт,
+              <strong>то</strong> пользователи чаще будут выбирать нужную карту с первого раза,
+              <strong>потому что</strong> узнают её ещё до открытия.
+            </li>
+            <li>
+              <strong>Если</strong> вынести статистику расходов в отдельный блок,
+              <strong>то</strong> пользователям будет проще оценить расходы,
+              <strong>потому что</strong> они увидят сводку отдельно от балансов конкретных карт.
+            </li>
+          </ul>
+        </section>
       </section>
 
-      <!-- ЗАДАЧА И РЕШЕНИЕ -->
-      <section class="case-stack reveal reveal-delay-1">
-        <div class="case-grid case-grid-two">
-          <article class="case-block case-card">
-            <span class="case-card-label">Задача</span>
-            <h2 class="case-split-heading">
-              Убрать визуальный шум, встроить промо в&nbsp;сетку дашборда и&nbsp;ускорить выбор карты для&nbsp;регулярных платежей.
-            </h2>
-          </article>
-          <article class="case-block case-card">
-            <span class="case-card-label">Решение</span>
-            <p>
-              Заменил неактуальный блок Decline на&nbsp;модульный промо-слот в&nbsp;дизайн-системе FINTA и&nbsp;перенёс фирменные обложки на&nbsp;мини-карты, исключив путаницу со&nbsp;счетами.
-            </p>
-          </article>
+      <section id="delivery" class="case-stack case-delivery" aria-labelledby="delivery-title">
+        <div class="antiplagiat-research-intro">
+          <h2 id="delivery-title">Деливери</h2>
+          <p>Я перестроил сетку дашборда, перенёс сообщения на место Decline, обновил слайдер карт и отделил от него статистику расходов.</p>
         </div>
-      </section>
 
-      <!-- ВВОДНЫЕ И СИГНАЛЫ -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Вводные</span>
-          <h3 class="finta-section-title">Продакт пришёл с&nbsp;задачей переработать дашборд, основываясь на&nbsp;четырёх сигналах:</h3>
-          <div class="finta-signals-grid">
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">01</span>
-              <h4>Жалобы в&nbsp;поддержку</h4>
-              <p>Пользователи жаловались на&nbsp;баннеры: они выглядели как&nbsp;громоздкие инородные врезки, ломали сетку дашборда и&nbsp;закрывали рабочую область.</p>
-            </div>
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">02</span>
-              <h4>Устаревший блок</h4>
-              <p>С&nbsp;1&nbsp;мая сервис отменил плату за&nbsp;Decline (отклонение транзакций). Информационная карточка Decline потеряла актуальность, но&nbsp;оставалась «мертвым грузом» на&nbsp;первом экране.</p>
-            </div>
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">03</span>
-              <h4>Сигнал в&nbsp;аналитике</h4>
-              <p>Пользователи совершали серии быстрых повторных кликов между&nbsp;картами в&nbsp;поисках нужной, по&nbsp;нескольку раз открывая одни и&nbsp;те&nbsp;же сущности.</p>
-            </div>
-            <div class="finta-signal-item">
-              <span class="finta-signal-number">04</span>
-              <h4>Разрыв ментальной модели</h4>
-              <p>Мини-карты не&nbsp;имели визуального сходства с&nbsp;полноразмерными картами&nbsp;— пользователю приходилось раскрывать карту целиком, чтобы сверить оформление и&nbsp;реквизиты.</p>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- ГИПОТЕЗА -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card case-card-hypothesis">
-          <span class="case-card-label">Гипотеза</span>
-          <blockquote class="finta-hypothesis-quote">
-            «Если переиспользовать освободившееся пространство карточки Decline под&nbsp;стандартизированный слот баннеров в&nbsp;дизайн-системе FINTA, а&nbsp;миниатюры сделать точными узнаваемыми копиями полноразмерных карт с&nbsp;сохранением обложек, то когнитивная нагрузка снизится, путь до&nbsp;целевого действия сократится, а&nbsp;системные сообщения перестанут восприниматься как&nbsp;спам».
-          </blockquote>
-        </article>
-      </section>
-
-      <!-- БЫЛО -->
-      <section class="case-stack finta-before-after reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Было <span class="case-dot case-dot-red"></span></span>
-          <div style="display: grid; gap: 14px;">
-            <p>
-              <strong>Визуальный дисбаланс и&nbsp;баннерная слепота:</strong> Баннер выглядел крупной отдельной вставкой и&nbsp;перетягивал на&nbsp;себя всё внимание. Он не&nbsp;вписывался в&nbsp;модульную сетку дашборда и&nbsp;вызывал раздражение у&nbsp;регулярных пользователей.
-            </p>
-            <p>
-              <strong>Неэффективное использование рабочей площади:</strong> На&nbsp;дашборде оставалась карточка Decline, которая после отмены тарификации больше не&nbsp;несла никакой ценности, но&nbsp;занимала одно из&nbsp;самых кликабельных мест.
-            </p>
-            <p>
-              <strong>Слепой поиск карт:</strong> Мини-карты показывали карты обезличенно и&nbsp;иначе, чем&nbsp;их полноразмерные версии. Пользователю приходилось переключаться туда и&nbsp;обратно, чтобы проверить, ту&nbsp;ли карту он выбрал.
-            </p>
-          </div>
-        </article>
+        <section id="before" class="case-delivery-media antiplagiat-research-intro">
+          <h3>Было</h3>
         <section class="case-gallery finta-gallery" aria-label="Дашборд FINTA до изменений" data-finta-gallery>
           <div class="finta-gallery-frame">
             <figure class="finta-slide is-active" data-label="До крупный баннер и карточка Decline">
@@ -167,24 +180,13 @@ redirect_from:
             <button type="button" data-icon-motion data-motion-icon data-gallery-index="1" aria-label="Изображение 2"></button>
           </div>
         </section>
-      </section>
+        </section>
 
-      <!-- СТАЛО -->
-      <section class="case-stack finta-before-after reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Стало <span class="case-dot case-dot-green"></span></span>
-          <div style="display: grid; gap: 14px;">
-            <p>
-              <strong>Нативная интеграция коммуникаций:</strong> На&nbsp;месте карточки Decline появился аккуратный блок для&nbsp;баннеров в&nbsp;едином стиле FINTA. Он даёт сообщениям своё место на&nbsp;странице, строго соблюдает иерархию и&nbsp;не&nbsp;выглядит отдельной громоздкой вставкой.
-            </p>
-            <p>
-              <strong>Мгновенная узнаваемость карт:</strong> Мини-карты стали уменьшенными копиями полноразмерных: сохранили фирменные обложки, цветовую дифференциацию и&nbsp;визуальные маркеры статуса.
-            </p>
-            <p>
-              <strong>Бесшовное принятие решений:</strong> Пользователю больше не&nbsp;нужно совершать паразитные переключения&nbsp;— нужная карта легко идентифицируется периферийным зрением с&nbsp;первого взгляда.
-            </p>
-          </div>
-        </article>
+        <section id="after" class="case-delivery-media antiplagiat-research-intro">
+          <h3>Стало</h3>
+          <video class="case-delivery-video" width="1168" height="636" autoplay muted playsinline loop disablepictureinpicture data-play-in-view
+            aria-label="Прокрутка карт и баннеров на обновлённом дашборде FINTA"
+            poster="assets/cases/FINTA/dashboard-after.png" src="assets/cases/FINTA/dashboard-after.mp4"></video>
         <section class="case-gallery finta-gallery" aria-label="Дашборд FINTA после изменений" data-finta-gallery>
           <div class="finta-gallery-frame">
             <figure class="finta-slide is-active" data-label="После мини-карты с обложками">
@@ -207,14 +209,16 @@ redirect_from:
             <button type="button" data-icon-motion data-motion-icon data-gallery-index="1" aria-label="Изображение 2"></button>
           </div>
         </section>
-      </section>
+          <ul>
+            <li><strong>Нативная интеграция коммуникаций:</strong> На&nbsp;месте карточки Decline появился аккуратный блок для&nbsp;баннеров в&nbsp;едином стиле FINTA. Он даёт сообщениям своё место на&nbsp;странице, строго соблюдает иерархию и&nbsp;не&nbsp;выглядит отдельной громоздкой вставкой.</li>
+            <li><strong>Мгновенная узнаваемость карт:</strong> Мини-карты стали уменьшенными копиями полноразмерных: сохранили фирменные обложки, цветовую дифференциацию и&nbsp;визуальные маркеры статуса.</li>
+            <li><strong>Бесшовное принятие решений:</strong> Пользователю больше не&nbsp;нужно совершать паразитные переключения&nbsp;— нужная карта легко идентифицируется периферийным зрением с&nbsp;первого взгляда.</li>
+          </ul>
+        </section>
 
-      <!-- СДЕЛАНО -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card">
-          <span class="case-card-label">Сделано</span>
-          <h3 class="finta-section-title">Комплекс продуктовых и&nbsp;UI-улучшений:</h3>
-          <ul class="finta-done-grid">
+        <section id="feature-list" class="case-delivery-media antiplagiat-research-intro">
+          <h3>Фич-лист</h3>
+          <ul>
             <li><strong>Замена блока Decline:</strong> освободил приоритетное пространство экрана от&nbsp;неактуального функционала под&nbsp;модульный промо-слот.</li>
             <li><strong>Модульный промо-слот:</strong> спроектировал фиксированное место под&nbsp;сервисные и&nbsp;рекламные уведомления без&nbsp;нарушения сетки.</li>
             <li><strong>Интеграция в&nbsp;дизайн-систему:</strong> подчинил оформление баннеров общим токенам дашборда (шрифты, радиусы, контраст).</li>
@@ -222,55 +226,14 @@ redirect_from:
             <li><strong>Статусные индикаторы:</strong> внедрил визуальные маркеры платежных систем и&nbsp;активности прямо в&nbsp;превью карты.</li>
             <li><strong>Снижение когнитивной нагрузки:</strong> избавил пользователей от&nbsp;проверочных переключений и&nbsp;поиска «вслепую».</li>
           </ul>
-        </article>
+        </section>
       </section>
 
-      <!-- РЕЗУЛЬТАТЫ / ПРОДУКТОВЫЙ IMPACT -->
-      <section class="case-stack reveal reveal-delay-1">
-        <article class="case-block case-card case-card-result">
-          <span class="case-card-label">Результаты Статистика и&nbsp;Impact</span>
-          <p class="case-result-statement">
-            По&nbsp;данным аналитики из&nbsp;сессий ушли хаотичные переключения&nbsp;— пользователи попадают в&nbsp;нужную карту с&nbsp;первого раза. В&nbsp;саппорт больше не&nbsp;поступают жалобы на&nbsp;баннеры, а&nbsp;нативная реклама получила стабильный рост кликов.
-          </p>
-          <div class="finta-metrics-grid">
-            <div class="finta-metric-item">
-              <span class="finta-metric-val">1&nbsp;клик</span>
-              <span class="finta-metric-label">Попадание в&nbsp;нужную карту с&nbsp;первого раза: из&nbsp;статистики ушли паразитные переключения</span>
-            </div>
-            <div class="finta-metric-item">
-              <span class="finta-metric-val">0&nbsp;жалоб</span>
-              <span class="finta-metric-label">Пользователи больше не&nbsp;обращаются в&nbsp;саппорт с&nbsp;жалобами на&nbsp;навязчивые баннеры</span>
-            </div>
-            <div class="finta-metric-item">
-              <span class="finta-metric-val">+Клики</span>
-              <span class="finta-metric-label">Пользователи стали чаще кликать на&nbsp;промо, органично интегрированное в&nbsp;интерфейс</span>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- НАВИГАЦИЯ -->
-      <section class="case-nav reveal reveal-delay-1">
-        <a class="case-nav-link" href="antiplagiat/">
-          <span><span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">&larr;</span> Previous case</span>
-          <div class="case-nav-title">
-            <span class="case-nav-logo-wrap" aria-hidden="true">
-              <img class="case-nav-logo case-nav-logo-default" src="assets/images/logo-antiplagiat-shield.svg" alt="">
-              <img class="case-nav-logo case-nav-logo-hover" src="assets/images/logo-antiplagiat-shield-invert.svg" alt="">
-            </span>
-            <strong>Антиплагиат</strong>
-          </div>
-        </a>
-        <a class="case-nav-link" href="silkway/">
-          <span>Next case <span class="gallery-arrow-symbol" data-motion-icon aria-hidden="true">&rarr;</span></span>
-          <div class="case-nav-title">
-            <span class="case-nav-logo-wrap" aria-hidden="true">
-              <img class="case-nav-logo case-nav-logo-default" src="assets/images/silkway-logo.svg" alt="">
-              <img class="case-nav-logo case-nav-logo-hover" src="assets/images/silkway-logo-invert.svg" alt="">
-            </span>
-            <strong>Silkway</strong>
-          </div>
-        </a>
+      <section id="results" class="antiplagiat-research-intro" aria-labelledby="finta-results">
+        <h2 id="finta-results">Результаты</h2>
+        <p><strong>Снизилась нагрузка на&nbsp;поддержку</strong><br>Пользователи стали чаще находить ответы прямо на&nbsp;дашборде. В&nbsp;поддержку реже обращались с&nbsp;вопросами, которые мы уже разобрали в&nbsp;информационном блоке.</p>
+        <p><strong>Пользователи стали быстрее выбирать нужную карту</strong><br>По&nbsp;обложке на&nbsp;дашборде стало проще узнать нужную карту. Пользователи реже открывали одну карту и&nbsp;сразу возвращались, чтобы выбрать другую.</p>
+        <p><strong>По&nbsp;рекламным баннерам стали чаще кликать</strong><br>Я оформил рекламный блок в&nbsp;стиле соседних карточек. Думаю, пользователи стали воспринимать его как часть дашборда и&nbsp;реже пропускать предложения.</p>
       </section>
     </main>
   </div>

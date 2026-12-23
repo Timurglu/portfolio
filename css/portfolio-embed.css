@@ -1,0 +1,65 @@
+html.portfolio-embedded:has(.site-shell) {
+  scroll-padding-top: 16px;
+}
+
+.portfolio-embedded body::before { content: none; }
+.portfolio-embedded .site-shell > .topbar { display: none; }
+.portfolio-embedded .site-shell {
+  width: min(calc(100% - 32px), 1080px);
+  margin-inline: auto;
+  padding-bottom: 48px;
+}
+
+.portfolio-embedded .case-with-contents {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.portfolio-embedded .case-page { padding-top: 20px; }
+.portfolio-embedded .case-opening,
+.portfolio-embedded .antiplagiat-research-intro,
+.portfolio-embedded .case-research-cards,
+.portfolio-embedded .case-delivery-media {
+  width: 100%;
+  margin-inline: 0;
+}
+
+/* The opening turn already reveals the first screen. */
+.portfolio-embedded .case-page > .reveal:nth-child(-n+2) {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Keep the reading column aligned with the cube inside a full-width scrollport. */
+@media (min-width: 900px) {
+  html.portfolio-embedded:has(.site-shell) { scroll-padding-top: 72px; }
+  .portfolio-embedded .site-shell {
+    --gutter: calc(clamp(160px, 17vw, 230px) + 64px);
+    width: min(calc(100% - 2 * var(--gutter)), 1080px);
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+}
+@media (max-width: 899px) {
+  .portfolio-embedded .site-shell { width: calc(100% - 60px); }
+}
+
+.portfolio-embedded .case-page { container-type: inline-size; }
+.portfolio-embedded :is(.case-signals-grid, .finta-signals-grid, .case-done-grid, .finta-done-grid, .case-metrics-grid, .finta-metrics-grid) {
+  grid-column: 1 / -1;
+}
+@container (max-width: 980px) {
+  :is(.case-signals-grid, .finta-signals-grid, .case-metrics-grid, .finta-metrics-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 860px) {
+  :is(.case-grid, .case-grid-two, .case-hero-split, .finta-before-after, .gallery-row-two) {
+    grid-template-columns: 1fr !important;
+  }
+}
+@container (max-width: 540px) {
+  :is(.case-signals-grid, .finta-signals-grid, .case-done-grid, .finta-done-grid, .case-metrics-grid, .finta-metrics-grid) {
+    grid-template-columns: 1fr !important;
+  }
+}

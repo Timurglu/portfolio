@@ -1,0 +1,639 @@
+(() => {
+  const cube = document.querySelector('[data-case-cube]');
+  if (!cube) return;
+
+  const cases = Array.from(cube.querySelectorAll('[data-case]'));
+  const showcase = cube.closest('main');
+  const detail = showcase.querySelector('[data-case-detail]');
+  const reader = detail.querySelector('.portfolio-reader');
+  const menu = document.querySelector('[data-case-menu]');
+  const back = document.querySelector('[data-case-close]');
+  const covers = cases.map(item => item.querySelector('.portfolio-cover'));
+  const projects = covers.map(link => link.pathname.split('/').filter(Boolean).at(-1));
+  let opened = -1;
+  const timeline = document.querySelector('.portfolio-timeline');
+  const timelineItems = cases.map((item, index) => {
+    const li = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.caseIndex = index;
+    const number = String(index + 1).padStart(2, '0');
+    button.textContent = number;
+    button.setAttribute('aria-label', number + ' ' + item.querySelector('h2').textContent);
+    li.append(button);
+    timeline.querySelector('ol').append(li);
+    return button;
+  });
+  const status = document.querySelector('[data-case-status]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = window.matchMedia('(min-width: 900px) and (min-height: 600px)');
+  const count = cases.length;
+  let position = 0;
+  let target = 0;
+  let activeIndex = -1;
+  let frame = 0;
+  let startTime = 0;
+  let startPosition = 0;
+  let wheelGesture = null;
+  let drag = null;
+  let ignoreClickUntil = 0;
+
+  const pixelsPerCase = () => covers[activeIndex].offsetWidth * 0.8;
+
+  const sound = document.querySelector('.portfolio-sound');
+  let audio;
+  let hovered = null;
+  let lastTick = -Infinity;
+
+  const soundEnabled = () => sound.getAttribute('aria-pressed') === 'true';
+
+  function updateSoundButton() {
+    const active = soundEnabled() && !sound.hasAttribute('data-blocked');
+    sound.title = active ? 'Выключить звук' : 'Включить звук';
+  }
+  let pendingTick;
+  function syncAudio() {
+    const running = audio?.state === 'running';
+    sound.toggleAttribute('data-blocked', soundEnabled() && !running);
+    updateSoundButton();
+    if (running && pendingTick) {
+      const { kind, time } = pendingTick;
+      pendingTick = null;
+      if (!document.hidden && performance.now() - time < 250) playTick(kind);
+    }
+  }
+
+  function enableAudio() {
+    if (!window.AudioContext || !soundEnabled()) return;
+    if (!audio || audio.state === 'closed') {
+      audio = new AudioContext();
+      audio.addEventListener('statechange', syncAudio);
+    }
+    if (audio.state !== 'running') {
+      audio.resume().then(syncAudio, syncAudio);
+      syncAudio();
+    }
+  }
+
+  function playTick(kind) {
+    if (!soundEnabled() || audio?.state !== 'running') return;
+    if (!motion.matches) {
+      sound.querySelectorAll('.audio-lines path').forEach((bar, i) => {
+        bar.animate({ transform: ['scaleY(1)', 'scaleY(.22)', 'scaleY(1)'] },
+          { duration: 260, delay: (i % 3) * 35, easing: 'ease-out' });
+      });
+    }
+    const start = audio.currentTime + 0.012;
+    if (kind === 'open' || kind === 'close') {
+      playTransition(start, kind === 'open');
+      return;
+    }
+    if (kind === 'switch') playPulse(start, 1400, 0.006, 0.026);
+    else playPulse(start, 3500, 0.0132, 0.008);
+  }
+
+  function playTransition(start, opening) {
+    // Digital Echo
+    const hz = opening ? 570 : 490;
+    playPulse(start, hz * 0.9, 0.009, 0.026);
+    [0.021, 0.0047, 0.001].forEach((peak, i) => {
+      playPulse(start + 0.11 * (i + 1), hz, peak, 0.028);
+    });
+  }
+
+  function playPulse(start, frequency, peak, duration) {
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    tone.frequency.value = frequency;
+    const envelope = Float32Array.from({ length: 65 }, (_, i) => {
+      const t = i / 8;
+      return peak * t * Math.exp(1 - t);
+    });
+    envelope[64] = 0;
+    gain.gain.setValueCurveAtTime(envelope, start, duration);
+    tone.connect(gain).connect(audio.destination);
+    tone.start(start);
+    tone.stop(start + duration);
+  }
+
+  function unlockAudio(event) {
+    if (event.target !== sound) enableAudio();
+  }
+  window.addEventListener('pointerdown', unlockAudio, { passive: true });
+  window.addEventListener('pointerup', unlockAudio, { passive: true });
+  window.addEventListener('keydown', unlockAudio);
+  enableAudio();
+  syncAudio();
+  function restoreAudio() {
+    if (document.hidden) {
+      pendingTick = null;
+      hovered = null;
+    } else if (audio && soundEnabled()) {
+      enableAudio();
+      syncAudio();
+    }
+  }
+  document.addEventListener('visibilitychange', restoreAudio);
+  window.addEventListener('pageshow', restoreAudio);
+  window.addEventListener('focus', restoreAudio);
+  sound.addEventListener('click', () => {
+    const enabled = !soundEnabled() || sound.hasAttribute('data-blocked') || audio?.state === 'suspended';
+    sound.setAttribute('aria-pressed', String(enabled));
+    pendingTick = null;
+    sound.removeAttribute('data-blocked');
+    updateSoundButton();
+    if (enabled) tick('switch');
+  });
+
+  const theme = document.querySelector('.portfolio-theme');
+  const deviceTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  function setTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    reader.querySelector('iframe')?.contentDocument?.documentElement.classList.toggle('dark', dark);
+    theme.setAttribute('aria-pressed', String(dark));
+    theme.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+  }
+  setTheme(deviceTheme.matches);
+  deviceTheme.addEventListener('change', event => setTheme(event.matches));
+  theme.addEventListener('click', () => {
+    const dark = !document.documentElement.classList.contains('dark');
+    setTheme(dark);
+    tick('switch');
+  });
+
+  const hint = document.querySelector('.cover-hint');
+  const hideHint = () => { hint.hidden = true; };
+  cube.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || event.buttons || !event.target.closest('.portfolio-cover')) return hideHint();
+    hint.hidden = false;
+    const x = Math.min(event.clientX + 14, innerWidth - hint.offsetWidth - 4);
+    const y = event.clientY + 48 > innerHeight ? event.clientY - 38 : event.clientY + 18;
+    hint.style.transform = `translate3d(${x}px,${y}px,0)`;
+  });
+  cube.addEventListener('pointerleave', hideHint);
+  cube.addEventListener('pointerdown', hideHint);
+  window.addEventListener('blur', hideHint);
+  window.addEventListener('keydown', hideHint);
+
+  function tick(kind = 'step') {
+    const now = performance.now();
+    if (kind !== 'hover') {
+      lastTick = now;
+      navigator.vibrate?.(8);
+    }
+    if (!soundEnabled() || !window.AudioContext) return;
+    enableAudio();
+    if (audio.state === 'running') {
+      pendingTick = null;
+      playTick(kind);
+    } else {
+      pendingTick = { kind, time: now };
+      syncAudio();
+    }
+  }
+
+  const previews = covers.map(cover => cover.querySelector('video'));
+  function syncPreviews() {
+    for (const [index, video] of previews.entries()) {
+      if (!video) continue;
+      if (index === activeIndex && detail.hidden && !document.hidden && !motion.matches) {
+        video.play().catch(() => {}); // Keep the poster when autoplay is blocked.
+      } else {
+        video.pause();
+      }
+    }
+  }
+  document.addEventListener('visibilitychange', syncPreviews);
+  motion.addEventListener('change', syncPreviews);
+
+  function activate(index) {
+    if (drag && activeIndex >= 0 && opened < 0) tick();
+    const previous = cases[activeIndex];
+    const moveFocus = previous?.contains(document.activeElement);
+    activeIndex = index;
+    syncPreviews();
+    for (const [i, item] of cases.entries()) {
+      const active = i === index;
+      item.classList.toggle('is-active', active);
+      item.inert = !active;
+      if (active) item.removeAttribute('aria-hidden');
+      else item.setAttribute('aria-hidden', 'true');
+    }
+    status.textContent = `${cases[index].querySelector('h2').textContent}, ${index + 1} из ${count}`;
+    for (const [i, button] of timelineItems.entries()) {
+      if (i === index) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    }
+    if (moveFocus && opened < 0) cases[index].querySelector('.portfolio-cover').focus({ preventScroll: true });
+  }
+
+  function smoothStep(value) {
+    const t = Math.min(1, Math.max(0, value));
+    return t * t * t * (10 + t * (6 * t - 15));
+  }
+
+  function render() {
+    const index = Math.round(position);
+    cube.classList.toggle('is-turning', !motion.matches && position !== index);
+    if (index !== activeIndex) activate(index);
+
+    for (const [i, item] of cases.entries()) {
+      const difference = position - i;
+      const visible = motion.matches ? i === index : Math.abs(difference) < 1;
+      item.classList.toggle('is-visible', visible);
+      if (visible) {
+        item.style.setProperty('--face-angle', `${motion.matches ? 0 : difference * 90}deg`);
+      }
+      const timelinePosition = motion.matches ? index : position;
+      const offset = i - timelinePosition;
+      const entry = historyItems[i];
+      // Extra space above and below the rotating face travels with the list.
+      entry.style.setProperty('--travel', smoothStep(offset));
+      entry.style.setProperty('--past', smoothStep(-offset));
+      entry.style.setProperty('--distance', offset);
+      entry.classList.toggle('is-current', i === index);
+      entry.inert = i === index || (offset > 0 && offset < 1) ||
+        (desktop.matches ? offset < -1.5 || offset > 2.1 : offset < 0 || offset > 1);
+      timelineItems[i].inert = Math.abs(offset) >= 2;
+      timelineItems[i].parentElement.style.setProperty('--timeline-x', `calc(50% + ${offset * 25}vw)`);
+    }
+  }
+
+  function paint(time) {
+    const elapsed = Math.max(0, time - startTime) / 59;
+    const remaining = (1 + elapsed) * Math.exp(-elapsed);
+    position = target + (startPosition - target) * remaining;
+    if (Math.abs(target - position) < 0.0005) {
+      position = target;
+      frame = 0;
+      render();
+      return;
+    }
+    render();
+    frame = requestAnimationFrame(paint);
+  }
+
+  function moveTo(next, immediate = false) {
+    const destination = Math.min(count - 1, Math.max(0, next));
+    if (!immediate && destination === target) return;
+    const turning = !immediate && !drag && opened < 0 && destination !== target;
+    if (turning) tick();
+    target = destination;
+    if (immediate || motion.matches) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      position = target;
+      render();
+      return;
+    }
+    startTime = performance.now();
+    startPosition = position;
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+
+  function step(direction) {
+    wheelGesture = null;
+    const next = direction > 0 ? Math.floor(target + 0.0005) + 1 : Math.ceil(target - 0.0005) - 1;
+    moveTo(next);
+  }
+
+  function settle(origin) {
+    let next = Math.round(target);
+    const distance = target - origin;
+    if (next === Math.round(origin) && Math.abs(distance) >= 0.15) {
+      next = Math.round(origin) + Math.sign(distance);
+    }
+    moveTo(next);
+  }
+
+  const historyItems = cases.map((item, index) => {
+    const button = document.createElement('button');
+    const title = document.createElement('strong');
+    const type = document.createElement('small');
+    title.textContent = item.querySelector('h2').textContent;
+    type.textContent = item.querySelector('.portfolio-case-type').textContent;
+    button.type = 'button';
+    button.className = 'portfolio-history-item';
+    button.dataset.caseIndex = index;
+    button.append(title, type);
+    cube.append(button);
+    return button;
+  });
+
+  cube.classList.add('is-ready');
+  timeline.classList.add('is-ready');
+  render();
+  let transition;
+
+  // Moving the cube under a stationary cursor must not count as a hover.
+  let lastHover = -Infinity;
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const target = event.target.closest('a, button, summary');
+    const current = target?.matches('.portfolio-cover') ? cube : target;
+    if (current === hovered) return;
+    hovered = current;
+    if (!current || event.buttons || !soundEnabled()) return;
+    if ((frame || transition) && (current === cube || current.closest('.portfolio-timeline, .portfolio-cube'))) return;
+    const now = performance.now();
+    if (now - Math.max(lastTick, lastHover) < 45) return;
+    lastHover = now;
+    tick('hover');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { hovered = null; });
+
+  function finishClose(cover) {
+    reader.replaceChildren();
+    menu.replaceChildren();
+    detail.hidden = true;
+    syncPreviews();
+    detail.inert = false;
+    showcase.classList.remove('is-case-open');
+    cover.focus({preventScroll: true});
+  }
+
+  function turnPanel(cover, closing = false) {
+    // Measure the resting face in the current viewport, including after a resize.
+    if (closing) showcase.classList.remove('is-case-open');
+    const face = cover.getBoundingClientRect();
+    const background = getComputedStyle(cover).backgroundColor;
+    // Keep the gallery captions in their original coordinates while the grid changes.
+    const captions = [];
+    if (!motion.matches && face.width) {
+      for (const source of [timeline, ...historyItems]) {
+        const box = source.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > innerHeight) continue;
+        const copy = source.cloneNode(true);
+        copy.inert = true;
+        copy.setAttribute('aria-hidden', 'true');
+        Object.assign(copy.style, {
+          position: 'fixed', left: box.left + 'px', top: box.top + 'px',
+          width: box.width + 'px', height: box.height + 'px', transform: 'none',
+          gridArea: 'auto', pointerEvents: 'none', zIndex: '1'
+        });
+        document.body.append(copy);
+        captions.push(copy);
+      }
+    }
+    showcase.classList.add('is-case-open');
+    if (motion.matches || !face.width) {
+      if (closing) finishClose(cover);
+      return;
+    }
+
+    const panel = detail.getBoundingClientRect();
+    const clone = cover.cloneNode(true);
+    // Use the paused frame on the turning face, including on the way back.
+    const video = cover.querySelector('video');
+    if (video && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !motion.matches) {
+      const still = document.createElement('canvas');
+      still.width = video.videoWidth;
+      still.height = video.videoHeight;
+      still.getContext('2d').drawImage(video, 0, 0);
+      clone.querySelector('video').replaceWith(still);
+    }
+    clone.inert = true;
+    clone.classList.add('portfolio-turn');
+    Object.assign(clone.style, {
+      left: face.left + 'px', top: face.top + 'px',
+      background
+    });
+    clone.style.setProperty('--side', face.height + 'px');
+    clone.style.setProperty('--cover-width', face.width + 'px');
+    document.body.append(clone);
+
+    // Expand from the cover without stretching the project or its typography.
+    const dx = face.left + face.width / 2 - panel.left - panel.width / 2;
+    const dy = face.top + face.height / 2 - panel.top - panel.height / 2;
+    const scale = Math.max(face.width / panel.width, face.height / panel.height);
+    const insetX = Math.max(0, (panel.width - face.width / scale) / 2);
+    const insetY = Math.max(0, (panel.height - face.height / scale) / 2);
+    const options = { duration: 560, direction: closing ? 'reverse' : 'normal', fill: 'both' };
+    const animations = [];
+    function animate(element, frames) {
+      const animation = element.animate(frames, options);
+      animations.push(animation);
+      return animation;
+    }
+    const ease = 'cubic-bezier(.32,0,.18,1)';
+    const zoom = 1 / scale;
+    animate(clone, [
+      { transform: 'scale(1)', easing: ease },
+      { transform: `translate(${-dx}px, ${-dy}px) scale(${zoom})` }
+    ]);
+    animate(clone, [{ opacity: 1 }, { opacity: 1, offset: .15 }, { opacity: 0, offset: .65 }, { opacity: 0 }]);
+    for (const caption of captions) {
+      animate(caption, [{ opacity: 1 }, { opacity: 0, offset: .23 }, { opacity: 0 }]);
+    }
+    animate(back.closest('.portfolio-sections'), [
+      { opacity: 0, transform: 'translateY(6px)' },
+      { opacity: 0, transform: 'translateY(6px)', offset: .46, easing: 'ease-out' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ]);
+    animate(detail, [{ opacity: 0 }, { opacity: 0, offset: .13 }, { opacity: 1, offset: .55 }, { opacity: 1 }]);
+    const panelTurn = animate(detail, [
+      { transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
+        clipPath: `inset(${insetY}px ${insetX}px)`, easing: ease },
+      { transform: 'translate(0px, 0px) scale(1)', clipPath: 'inset(0px 0px)' }
+    ]);
+    function cancel() {
+      panelTurn.onfinish = null;
+      animations.forEach(animation => animation.cancel());
+      captions.forEach(caption => caption.remove());
+      clone.remove();
+      transition = null;
+    }
+    transition = {closing, cancel, animations};
+    panelTurn.onfinish = () => {
+      const returning = transition.closing;
+      cancel();
+      if (returning) finishClose(cover);
+    };
+  }
+
+  function showProject(index, writeHistory = true) {
+    if (index === opened || index >= count) return;
+    wheelGesture = null;
+    drag = null;
+    hideHint();
+    const wasOpen = opened >= 0;
+    if (writeHistory || wasOpen) tick(index < 0 ? 'close' : 'open');
+    const cover = covers[index < 0 ? opened : index];
+    if (index >= 0) {
+      transition?.cancel();
+      detail.inert = false;
+      menu.replaceChildren();
+    }
+    opened = index;
+    if (writeHistory) {
+      const url = new URL(location.href);
+      if (index < 0) url.searchParams.delete('case');
+      else url.searchParams.set('case', projects[index]);
+      history[wasOpen ? 'replaceState' : 'pushState']({ project: index }, '', url);
+    }
+    if (index < 0) {
+      detail.inert = true;
+      if (transition) {
+        // A quick Back reverses the opening at its current angle.
+        transition.closing = true;
+        transition.animations.forEach(animation => animation.reverse());
+      } else {
+        turnPanel(cover, true);
+      }
+      return;
+    }
+    moveTo(index, true);
+    const url = new URL(cover.href);
+    url.searchParams.set('view', 'portfolio');
+    const iframe = document.createElement('iframe');
+    iframe.className = 'portfolio-detail-frame';
+    iframe.title = cases[index].querySelector('h2').textContent;
+    iframe.addEventListener('load', () => {
+      const page = iframe.contentDocument;
+      if (!page) return;
+      const style = page.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = new URL('css/portfolio-dark.css', document.baseURI);
+      page.head.append(style);
+      page.documentElement.classList.toggle('dark', document.documentElement.classList.contains('dark'));
+    });
+    iframe.src = url.href;
+    reader.replaceChildren(iframe);
+    detail.hidden = false;
+    syncPreviews();
+    if (!wasOpen) turnPanel(cover);
+    back.focus({preventScroll: true});
+  }
+
+  function syncAddress() {
+    const slug = new URLSearchParams(location.search).get('case');
+    showProject(projects.indexOf(slug), false);
+  }
+
+  window.addEventListener('popstate', syncAddress);
+  back.addEventListener('click', () => showProject(-1));
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== reader.firstElementChild?.contentWindow) return;
+    if (event.data?.type === 'portfolio-case-close') showProject(-1);
+    if (event.data?.type === 'portfolio-case-open' && projects.includes(event.data.project)) {
+      showProject(projects.indexOf(event.data.project));
+    }
+  });
+
+  document.querySelector('.portfolio-topbar').addEventListener('click', event => {
+    if (transition?.closing && event.target.closest('.case-author, [aria-current]')) {
+      event.preventDefault();
+      return;
+    }
+    if (opened < 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!event.target.closest('.case-author, [aria-current]')) return;
+    event.preventDefault();
+    showProject(-1);
+  });
+
+  syncAddress();
+
+  function selectCase(event) {
+    const button = event.target.closest('[data-case-index]');
+    if (!button) return;
+    wheelGesture = null;
+    const index = Number(button.dataset.caseIndex);
+    if (opened >= 0) {
+      showProject(index);
+      return;
+    }
+    moveTo(index);
+  }
+
+  timeline.addEventListener('click', selectCase);
+
+  window.addEventListener('wheel', event => {
+    if (transition?.closing || opened >= 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (document.querySelector('.portfolio-mentions[open]')?.contains(event.target)) return;
+    event.preventDefault();
+    const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+    if (!delta) return;
+    const direction = Math.sign(delta);
+    const amount = Math.abs(delta);
+    const now = performance.now();
+    const previous = wheelGesture;
+    // A long inertial tail and repeated equal deltas belong to the same swipe.
+    const fresh = !previous || direction !== previous.direction || now - previous.time > 120;
+    const renewed = !fresh && now - previous.started >= 150 &&
+      previous.low <= previous.peak * 0.4 && amount >= Math.max(6, previous.low * 2.5);
+    if (fresh || renewed) {
+      enableAudio();
+      step(direction);
+      wheelGesture = { direction, peak: amount, low: amount, time: now, started: now };
+    } else {
+      if (amount > previous.peak) {
+        previous.peak = previous.low = amount;
+      } else {
+        previous.low = Math.min(previous.low, amount);
+      }
+      previous.time = now;
+    }
+  }, { passive: false });
+
+  window.addEventListener('keydown', event => {
+    if (transition?.closing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (opened >= 0) {
+      if (event.key === 'Escape') showProject(-1);
+      return;
+    }
+    if (!desktop.matches && !cube.contains(event.target) && !timeline.contains(event.target)) return;
+    const direction = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    step(direction);
+  });
+
+  cube.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+    wheelGesture = null;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, axis: null, origin: position };
+  });
+
+  cube.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.axis) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+      drag.axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
+      cube.setPointerCapture(event.pointerId);
+    }
+    const offset = (drag.axis === 'y' ? dy : dx) / pixelsPerCase();
+    const index = Math.round(drag.origin);
+    moveTo(Math.max(index - 1, Math.min(index + 1, drag.origin - offset)), true);
+  });
+
+  function endDrag(event) {
+    if (drag?.id !== event.pointerId) return;
+    if (drag.axis) {
+      ignoreClickUntil = performance.now() + 400;
+      settle(drag.origin);
+    } else if (Math.abs(target - Math.round(target)) > 0.0005) {
+      settle(drag.origin);
+    }
+    drag = null;
+  }
+
+  cube.addEventListener('pointerup', endDrag);
+  cube.addEventListener('pointercancel', endDrag);
+  cube.addEventListener('lostpointercapture', endDrag);
+  cube.addEventListener('click', event => {
+    if (performance.now() < ignoreClickUntil) event.preventDefault();
+  }, true);
+  cube.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.target.closest('.portfolio-history-item')) selectCase(event);
+    const cover = event.target.closest('.portfolio-cover');
+    if (cover) {
+      event.preventDefault();
+      showProject(covers.indexOf(cover));
+    }
+  });
+  desktop.addEventListener('change', render);
+  motion.addEventListener('change', render);
+})();
