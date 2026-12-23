@@ -2,6 +2,21 @@
   if (window === window.top || new URLSearchParams(location.search).get('view') !== 'portfolio') return;
 
   document.documentElement.classList.add('portfolio-embedded');
+  document.documentElement.classList.toggle('dark', window.parent.document.documentElement.classList.contains('dark'));
+  // Signal the opening screen independently of galleries and third-party scripts.
+  document.addEventListener('DOMContentLoaded', async () => {
+    const video = document.querySelector('.case-page > :first-child video[poster]');
+    if (video && video.readyState < 2) {
+      const poster = new Image();
+      poster.src = video.poster;
+      await Promise.race([
+        poster.decode().catch(() => {}),
+        new Promise(resolve => video.addEventListener('loadeddata', resolve, {once: true}))
+      ]);
+    }
+    requestAnimationFrame(() => window.frameElement?.dispatchEvent(new Event('case-ready')));
+  });
+
   const root = new URL(document.baseURI);
   const projects = new Set(['finta', 'antiplagiat', 'sber', 'silkway', 'taxi-troika']);
   const routeFor = url => url.pathname.slice(root.pathname.length).split('/').filter(Boolean);

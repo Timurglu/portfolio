@@ -227,7 +227,32 @@
   document.addEventListener('visibilitychange', syncPreviews);
   motion.addEventListener('change', syncPreviews);
 
+  function projectUrl(cover) {
+    const url = new URL(cover.href);
+    url.searchParams.set('view', 'portfolio');
+    return url.href;
+  }
+
+  const hints = new Set();
+  let warmTimer;
+  function warmProject(cover) {
+    if (opened >= 0 || document.hidden || navigator.connection?.saveData) return;
+    // Fetch only static resources. Speculative frames would run analytics and video.
+    for (const href of [projectUrl(cover), cover.dataset.poster, 'css/portfolio-embed.css?v=3',
+      'js/portfolio-embed.js?v=4', 'css/icon-motion.css', 'js/icon-motion.js', 'js/smooth-scroll.js',
+      'js/case-contents.js?v=2', 'js/script.js']) {
+      if (!href || hints.has(href)) continue;
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = href;
+      document.head.append(link);
+      hints.add(href);
+    }
+  }
+
   function activate(index) {
+    clearTimeout(warmTimer);
+    warmTimer = setTimeout(() => warmProject(covers[index]), 250);
     const previous = cases[activeIndex];
     const moveFocus = previous?.contains(document.activeElement);
     activeIndex = index;
@@ -384,7 +409,7 @@
     cover.focus({preventScroll: true});
   }
 
-  function turnPanel(cover, closing = false) {
+  function turnPanel(cover, closing = false, ready) {
     // Measure the resting face in the current viewport, including after a resize.
     if (closing) showcase.classList.remove('is-case-open');
     const face = cover.getBoundingClientRect();
@@ -403,9 +428,9 @@
           width: box.width + 'px', height: box.height + 'px', transform: 'none',
           gridArea: 'auto', pointerEvents: 'none', zIndex: '1'
         });
-        document.body.append(copy);
         captions.push(copy);
       }
+      document.body.append(...captions);
     }
     showcase.classList.add('is-case-open');
     if (motion.matches || !face.width) {
@@ -414,15 +439,16 @@
     }
 
     const panel = detail.getBoundingClientRect();
-    const clone = cover.cloneNode(true);
     // Use the paused frame on the turning face, including on the way back.
     const video = cover.querySelector('video');
-    if (video && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !motion.matches) {
+    const hasFrame = video && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
+    const clone = cover.cloneNode(!hasFrame);
+    if (hasFrame) {
       const still = document.createElement('canvas');
       still.width = video.videoWidth;
       still.height = video.videoHeight;
       still.getContext('2d').drawImage(video, 0, 0);
-      clone.querySelector('video').replaceWith(still);
+      clone.append(still);
     }
     clone.inert = true;
     clone.classList.add('portfolio-turn');
@@ -449,11 +475,11 @@
     }
     const ease = 'cubic-bezier(.32,0,.18,1)';
     const zoom = 1 / scale;
-    animate(clone, [
+    const expand = animate(clone, [
       { transform: 'scale(1)', easing: ease },
       { transform: `translate(${-dx}px, ${-dy}px) scale(${zoom})` }
     ]);
-    animate(clone, [{ opacity: 1 }, { opacity: 1, offset: .15 }, { opacity: 0, offset: .65 }, { opacity: 0 }]);
+    const fade = animate(clone, [{ opacity: 1 }, { opacity: 1, offset: .15 }, { opacity: 0, offset: .65 }, { opacity: 0 }]);
     for (const caption of captions) {
       animate(caption, [{ opacity: 1 }, { opacity: 0, offset: .23 }, { opacity: 0 }]);
     }
@@ -462,25 +488,50 @@
       { opacity: 0, transform: 'translateY(6px)', offset: .46, easing: 'ease-out' },
       { opacity: 1, transform: 'translateY(0)' }
     ]);
-    animate(detail, [{ opacity: 0 }, { opacity: 0, offset: .13 }, { opacity: 1, offset: .55 }, { opacity: 1 }]);
+    const reveal = animate(detail, [{ opacity: 0 }, { opacity: 0, offset: .13 }, { opacity: 1, offset: .55 }, { opacity: 1 }]);
     const panelTurn = animate(detail, [
       { transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
         clipPath: `inset(${insetY}px ${insetX}px)`, easing: ease },
       { transform: 'translate(0px, 0px) scale(1)', clipPath: 'inset(0px 0px)' }
     ]);
     function cancel() {
-      panelTurn.onfinish = null;
+      fade.onfinish = expand.onfinish = null;
       animations.forEach(animation => animation.cancel());
       captions.forEach(caption => caption.remove());
       clone.remove();
       transition = null;
     }
-    transition = {closing, cancel, animations};
-    panelTurn.onfinish = () => {
+    function finish() {
       const returning = transition.closing;
       cancel();
       if (returning) finishClose(cover);
-    };
+    }
+    function reverse() {
+      transition.closing = true;
+      fade.onfinish = null;
+      expand.onfinish = finish;
+      for (const animation of animations) {
+        if (animation.playState === 'paused') continue;
+        animation.updatePlaybackRate(-1);
+        animation.play();
+      }
+    }
+    transition = {closing, cancel, reverse};
+    fade.onfinish = finish;
+    // Keep both surfaces moving together. Only the crossfade waits for paint.
+    if (ready) {
+      fade.pause();
+      reveal.pause();
+      expand.playbackRate = panelTurn.playbackRate = .45;
+      ready.then(() => {
+        if (transition?.cancel !== cancel || transition.closing) return;
+        for (const animation of [expand, panelTurn]) {
+          if (animation.playState !== 'finished') animation.updatePlaybackRate(1);
+        }
+        fade.play();
+        reveal.play();
+      });
+    }
   }
 
   function showProject(index, writeHistory = true) {
@@ -506,34 +557,27 @@
     if (index < 0) {
       detail.inert = true;
       if (transition) {
-        // A quick Back reverses the opening at its current angle.
-        transition.closing = true;
-        transition.animations.forEach(animation => animation.reverse());
+        transition.reverse();
       } else {
         turnPanel(cover, true);
       }
       return;
     }
     moveTo(index, true);
-    const url = new URL(cover.href);
-    url.searchParams.set('view', 'portfolio');
     const iframe = document.createElement('iframe');
     iframe.className = 'portfolio-detail-frame';
-    iframe.title = cases[index].querySelector('h2').textContent;
-    iframe.addEventListener('load', () => {
-      const page = iframe.contentDocument;
-      if (!page) return;
-      const style = page.createElement('link');
-      style.rel = 'stylesheet';
-      style.href = new URL('css/portfolio-dark.css', document.baseURI);
-      page.head.append(style);
-      page.documentElement.classList.toggle('dark', document.documentElement.classList.contains('dark'));
+    iframe.setAttribute('aria-label', cases[index].querySelector('h2').textContent);
+    const ready = new Promise(resolve => {
+      // A slow response must never expose an empty frame. Native load also
+      // handles old cached documents and error pages without the embed script.
+      iframe.addEventListener('case-ready', resolve, {once: true});
+      iframe.addEventListener('load', resolve, {once: true});
     });
-    iframe.src = url.href;
+    iframe.src = projectUrl(cover);
     reader.replaceChildren(iframe);
     detail.hidden = false;
     syncPreviews();
-    if (!wasOpen) turnPanel(cover);
+    if (!wasOpen) turnPanel(cover, false, ready);
     back.focus({preventScroll: true});
   }
 
