@@ -114,7 +114,9 @@
   grid-template-rows: 60px minmax(0,1fr) 60px;
   height: 100%;
 }
+.portfolio-case--finta,
 .portfolio-case--antiplagiat { --face-bg: #fff; }
+.finta-preview::before,
 .antiplagiat-preview::before {
   content: "";
   position: absolute;
