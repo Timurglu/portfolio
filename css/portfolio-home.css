@@ -250,6 +250,7 @@
   object-fit: contain;
   pointer-events: none;
 }
+.portfolio-cover.finta-preview :is(video, canvas),
 .portfolio-cover.antiplagiat-preview :is(video, canvas),
 .portfolio-cover.silkway-preview :is(video, canvas) {
   aspect-ratio: 4 / 3;
@@ -371,7 +372,6 @@
   border-radius: 50%;
   background: var(--accent);
 }
-.dark .portfolio-home { --accent: #78a6ff; }
 .portfolio-controls {
   --control-size: 26px;
   position: fixed;
@@ -412,19 +412,19 @@
 }
 .portfolio-sound[aria-pressed=false]::after { background: #bbb; }
 .portfolio-sound[data-blocked]::after { background: var(--accent); }
+.portfolio-cube.has-cover-cursor .portfolio-cover { cursor: none; }
 .cover-hint {
   position: fixed;
+  inset: 0 auto auto 0;
   z-index: 10000;
   pointer-events: none;
-  background: var(--bg);
-  color: var(--text);
-}
-.cover-hint {
-  inset: 0 auto auto 0;
-  padding: 6px 9px;
-  font-size: 12px;
-  border-radius: 6px;
-  box-shadow: 0 0 0 1px #8883, 0 3px 12px #0001;
+  width: 130px;
+  height: 30px;
+  background: #101010;
+  color: #d2d2d2;
+  font: 400 14px/30px var(--font-medeo-sans);
+  letter-spacing: 0;
+  text-align: center;
 }
 @media (max-width: 899px) {
   .portfolio-controls { --control-size: 32px; }

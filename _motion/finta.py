@@ -80,15 +80,29 @@ def slider(k,t):
         put(rail,large.crop((src-12,105,src+12,129)),cx-12,mix(102,117,k)-12,1,12)
     return rail
 
-def frame(t):
+cover_size = (1168, 876)
+old_balance = old.crop((304,364,1376,560))
+new_balance = new.crop((304,152,1376,348))
+transactions = new.crop((304,784,1376,1024))
+
+def frame(t, cover=False):
     def q(a,b):return ease((t-a)/(b-a))
     # The two rows close independently as the banner docks.
     dock=q(1.64,2.85)-q(8.93,10.22)
     lift=q(1.87,3.1)-q(8.68,9.94)
     grid=q(3,4.18)-q(7.97,9.12)
-    im=Image.new('RGB',size,'white')
-    y=mix(272,151,lift)-round(29*grid)
-    y2=mix(432,311,q(1.98,3.21)-q(8.58,9.84))-round(29*grid)
+    im=Image.new('RGB',cover_size if cover else size,'white')
+    if cover:
+        top=32
+        balance_y=mix(top+212,56,lift)
+        put(im,Image.blend(old_balance,new_balance,lift),48,balance_y)
+        y=balance_y+220
+        y2=y+160
+        put(im,transactions,48,y2+mix(168,228,grid)+24)
+    else:
+        top=60
+        y=mix(272,151,lift)-round(29*grid)
+        y2=mix(432,311,q(1.98,3.21)-q(8.58,9.84))-round(29*grid)
     put(im,Image.blend(fee,fee2,lift),48,y)
     fade=q(1.48,2.18)-q(9.54,10.32)
     put(im,decline,624,y+round(12*fade),1-fade)
@@ -104,14 +118,18 @@ def frame(t):
     reveal=q(2.85,3.31)-q(8.42,8.93)
     if reveal:
         put(tile,promo,0,round((1-reveal)*bh))
-    put(im,tile,1120-bw,mix(60,y,q(2.08,2.97)-q(8.79,9.71)),1,16)
+    put(im,tile,1120-bw,mix(top,y,q(2.08,2.97)-q(8.79,9.71)),1,16)
     return im
 
 if __name__=='__main__':
-    assert ImageChops.difference(frame(0),frame(11)).getbbox() is None
-    frame(0).save(root/'dashboard-poster.png')
-    encoder=ff.write_frames(str(root/'dashboard.mp4'),size,fps=60,codec='libx264',quality=None,macro_block_size=2,output_params=['-crf','15','-preset','fast','-movflags','+faststart'])
+    import sys
+    cover = '--cover' in sys.argv
+    name = 'dashboard-cover' if cover else 'dashboard'
+    first = frame(0,cover)
+    assert ImageChops.difference(first,frame(11,cover)).getbbox() is None
+    first.save(root/(name+'-poster.png'))
+    encoder=ff.write_frames(str(root/(name+'.mp4')),first.size,fps=60,codec='libx264',quality=None,macro_block_size=2,output_params=['-crf','15','-preset','fast','-movflags','+faststart'])
     encoder.send(None)
     for i in range(660):
-        encoder.send(frame(i/60).tobytes())
+        encoder.send(frame(i/60,cover).tobytes())
     encoder.close()

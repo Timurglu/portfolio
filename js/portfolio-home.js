@@ -174,14 +174,23 @@
   });
 
   const hint = document.querySelector('.cover-hint');
-  const hideHint = () => { hint.hidden = true; };
-  cube.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || event.buttons || !event.target.closest('.portfolio-cover')) return hideHint();
+  function hideHint() {
+    hint.hidden = true;
+    cube.classList.remove('has-cover-cursor');
+  }
+  function moveHint(event) {
+    if (event.pointerType !== 'mouse' || event.buttons || opened >= 0 ||
+        !event.target.closest('.portfolio-case.is-active .portfolio-cover')) return hideHint();
     hint.hidden = false;
-    const x = Math.min(event.clientX + 14, innerWidth - hint.offsetWidth - 4);
-    const y = event.clientY + 48 > innerHeight ? event.clientY - 38 : event.clientY + 18;
+    cube.classList.add('has-cover-cursor');
+    const w = hint.offsetWidth;
+    const h = hint.offsetHeight;
+    const x = Math.max(0, Math.min(event.clientX - w / 2, innerWidth - w));
+    const y = Math.max(0, Math.min(event.clientY - h / 2, innerHeight - h));
     hint.style.transform = `translate3d(${x}px,${y}px,0)`;
-  });
+  }
+  cube.addEventListener('pointerover', moveHint);
+  cube.addEventListener('pointermove', moveHint);
   cube.addEventListener('pointerleave', hideHint);
   cube.addEventListener('pointerdown', hideHint);
   window.addEventListener('blur', hideHint);
