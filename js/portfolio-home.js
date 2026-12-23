@@ -41,6 +41,7 @@
   const pixelsPerCase = () => covers[activeIndex].offsetWidth * 0.8;
 
   const sound = document.querySelector('.portfolio-sound');
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
   let audio;
   let hovered = null;
   let lastTick = -Infinity;
@@ -63,13 +64,20 @@
     }
   }
 
-  function enableAudio() {
-    if (!window.AudioContext || !soundEnabled()) return;
+  function enableAudio(gesture = false) {
+    if (!AudioEngine || !soundEnabled()) return;
     if (!audio || audio.state === 'closed') {
-      audio = new AudioContext();
+      audio = new AudioEngine();
       audio.addEventListener('statechange', syncAudio);
     }
     if (audio.state !== 'running') {
+      if (gesture) {
+        // Start a silent sample inside the trusted gesture for mobile WebKit.
+        const source = audio.createBufferSource();
+        source.buffer = audio.createBuffer(1, 1, audio.sampleRate);
+        source.connect(audio.destination);
+        source.start();
+      }
       audio.resume().then(syncAudio, syncAudio);
       syncAudio();
     }
@@ -117,12 +125,13 @@
   }
 
   function unlockAudio(event) {
-    if (event.target !== sound) enableAudio();
+    if (!sound.contains(event.target)) enableAudio(true);
   }
   window.addEventListener('pointerdown', unlockAudio, { passive: true });
   window.addEventListener('pointerup', unlockAudio, { passive: true });
+  window.addEventListener('touchend', unlockAudio, { passive: true, capture: true });
   window.addEventListener('keydown', unlockAudio);
-  enableAudio();
+  if (!navigator.maxTouchPoints) enableAudio();
   syncAudio();
   function restoreAudio() {
     if (document.hidden) {
@@ -142,7 +151,10 @@
     pendingTick = null;
     sound.removeAttribute('data-blocked');
     updateSoundButton();
-    if (enabled) tick('switch');
+    if (enabled) {
+      enableAudio(true);
+      tick('switch');
+    }
   });
 
   const theme = document.querySelector('.portfolio-theme');
@@ -181,7 +193,7 @@
       lastTick = now;
       navigator.vibrate?.(8);
     }
-    if (!soundEnabled() || !window.AudioContext) return;
+    if (!soundEnabled() || !AudioEngine) return;
     enableAudio();
     if (audio.state === 'running') {
       pendingTick = null;
@@ -207,10 +219,13 @@
   motion.addEventListener('change', syncPreviews);
 
   function activate(index) {
-    if (drag && activeIndex >= 0 && opened < 0) tick();
     const previous = cases[activeIndex];
     const moveFocus = previous?.contains(document.activeElement);
     activeIndex = index;
+    const preview = previews[index];
+    if (preview && covers[index].classList.contains('antiplagiat-preview') && preview.currentTime) {
+      preview.currentTime = 0;
+    }
     syncPreviews();
     for (const [i, item] of cases.entries()) {
       const active = i === index;
@@ -253,7 +268,8 @@
       entry.style.setProperty('--distance', offset);
       entry.classList.toggle('is-current', i === index);
       entry.inert = i === index || (offset > 0 && offset < 1) ||
-        (desktop.matches ? offset < -1.5 || offset > 2.1 : offset < 0 || offset > 1);
+        (desktop.matches ? offset < -1.5 || offset > 2.1 : offset < -previousRows || offset > mobileRows);
+      entry.style.opacity = desktop.matches ? '' : String(Math.min(1, Math.max(0, mobileRows + 1 - offset), Math.max(0, previousRows + 1 + offset)));
       timelineItems[i].inert = Math.abs(offset) >= 2;
       timelineItems[i].parentElement.style.setProperty('--timeline-x', `calc(50% + ${offset * 25}vw)`);
     }
@@ -297,15 +313,6 @@
     moveTo(next);
   }
 
-  function settle(origin) {
-    let next = Math.round(target);
-    const distance = target - origin;
-    if (next === Math.round(origin) && Math.abs(distance) >= 0.15) {
-      next = Math.round(origin) + Math.sign(distance);
-    }
-    moveTo(next);
-  }
-
   const historyItems = cases.map((item, index) => {
     const button = document.createElement('button');
     const title = document.createElement('strong');
@@ -320,8 +327,24 @@
     return button;
   });
 
+  let mobileRows = 1;
+  let previousRows = 0;
+  const layout = cube.closest('.portfolio-layout');
+  function measureHistory() {
+    const space = (cube.clientHeight - covers[0].offsetHeight) / 2;
+    previousRows = space >= 164 && !desktop.matches ? 1 : 0;
+    layout.classList.toggle('has-previous-slot', previousRows === 1);
+    mobileRows = space >= 138 ? 3 : space >= 94 ? 2 : 1;
+  }
+
   cube.classList.add('is-ready');
   timeline.classList.add('is-ready');
+  measureHistory();
+  new ResizeObserver(() => {
+    if (!cube.clientHeight) return;
+    measureHistory();
+    render();
+  }).observe(cube);
   render();
   let transition;
 
@@ -589,32 +612,42 @@
   });
 
   cube.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+    if (!event.isPrimary || opened >= 0 || transition || !['touch', 'pen'].includes(event.pointerType)) return;
     wheelGesture = null;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, axis: null, origin: position };
+    drag = {
+      id: event.pointerId, x: event.clientX, y: event.clientY, axis: null,
+      origin: position, index: Math.round(target), distance: 0,
+      stride: Math.max(1, pixelsPerCase())
+    };
   });
 
-  cube.addEventListener('pointermove', event => {
+  function trackDrag(event) {
     if (drag?.id !== event.pointerId) return;
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
     if (!drag.axis) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
       drag.axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
-      cube.setPointerCapture(event.pointerId);
+      if (event.type === 'pointermove') cube.setPointerCapture(event.pointerId);
     }
-    const offset = (drag.axis === 'y' ? dy : dx) / pixelsPerCase();
-    const index = Math.round(drag.origin);
-    moveTo(Math.max(index - 1, Math.min(index + 1, drag.origin - offset)), true);
-  });
+    drag.distance = drag.axis === 'y' ? -dy : -dx;
+    const { index, origin, distance, stride } = drag;
+    moveTo(Math.max(index - 1, Math.min(index + 1, origin + distance / stride)), true);
+  }
+  cube.addEventListener('pointermove', trackDrag);
 
   function endDrag(event) {
     if (drag?.id !== event.pointerId) return;
-    if (drag.axis) {
+    // Releasing implicit capture on a child link bubbles up during a transfer.
+    if (event.type === 'lostpointercapture' && event.target !== cube) return;
+    if (event.type === 'pointerup') trackDrag(event);
+    const { axis, index, distance, stride } = drag;
+    if (axis) {
       ignoreClickUntil = performance.now() + 400;
-      settle(drag.origin);
-    } else if (Math.abs(target - Math.round(target)) > 0.0005) {
-      settle(drag.origin);
+      const advance = event.type === 'pointerup' && Math.abs(distance) >= Math.min(28, stride * 0.15);
+      const next = Math.max(0, Math.min(count - 1, index + (advance ? Math.sign(distance) : 0)));
+      moveTo(next);
+      if (next !== index) tick();
     }
     drag = null;
   }

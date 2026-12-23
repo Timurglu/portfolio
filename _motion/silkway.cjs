@@ -13,7 +13,11 @@ const buttonTokens = Object.fromEntries(
     .map(([, state, color]) => [state, color])
 );
 const fps = 60, duration = 30.15;
-const film = createCanvas(1920,1080), back = createCanvas(1920,1080);
+const cover = process.env.SILKWAY_COVER === '1';
+const height = cover ? 720 : 540;
+const density = cover ? 4/3 : 2;
+const film = createCanvas(960*density,height*density), back = createCanvas(film.width,film.height);
+const output = base + (cover ? '/cover' : '/ui-kit-motion');
 let c = film.getContext('2d');
 const white='#ffffff', red='#ff0011', ink='#232324', gray='#777878', light='#f5f7fa', blue='#0c73fe';
 const clamp = x=>Math.max(0,Math.min(1,x));
@@ -63,12 +67,12 @@ async function assets(){
     paths[id]=Array.from(body.matchAll(/ d="(.*?)"/g),v=>v[1]).join('');
   }
   images.boots=await loadImage(path.join(__dirname,'martins.svg'));
-  c=back.getContext('2d');c.scale(2,2);
-  const bg=c.createLinearGradient(0,0,960,540);
+  c=back.getContext('2d');c.scale(density,density);
+  const bg=c.createLinearGradient(0,0,960,height);
   bg.addColorStop(0,'#f4f6f9');bg.addColorStop(.53,'#edf0f5');bg.addColorStop(1,'#f6f7fa');
-  c.fillStyle=bg;c.fillRect(0,0,960,540);
-  for(let x=0;x<=960;x+=24) for(let y=6;y<540;y+=24) circle(x,y,.82,'#ccd3dd');
-  c=film.getContext('2d');c.scale(2,2);c.lineCap='round';c.lineJoin='round';
+  c.fillStyle=bg;c.fillRect(0,0,960,height);
+  for(let x=0;x<=960;x+=24) for(let y=6;y<height;y+=24) circle(x,y,.82,'#ccd3dd');
+  c=film.getContext('2d');c.scale(density,density);c.lineCap='round';c.lineJoin='round';
 }
 function img(id,x,y,w){ c.drawImage(images[id],x-w/2,y-w/2,w,w) }
 function check(x,y,s,p,col=white) {
@@ -467,17 +471,25 @@ const chapters=[
 ];
 function frame(t) {
   const loopAt=duration-.32;
-  c.drawImage(back,0,0,960,540);
+  c.drawImage(back,0,0,960,height);
   for(const [i,[start,title,scene]] of [...chapters,[loopAt,...chapters[0].slice(1)]].entries()){
     const end=chapters[i+1]?.[0]??(i===chapters.length?duration+5.2:loopAt);
     if(t<start-.32||t>end+.32)continue;
     const v=(i===0?1:ease(t,start-.32,.64))+ease(t,end-.32,.64);
     const off=v-1;
     const shared=scene===icons&&off>=0 || scene===cards&&off<=0;
+    c.save();
+    if (cover) {
+      const zoom = scene === cards || scene === icons ? 1.14 : 1.33;
+      c.translate(480,370);
+      c.scale(zoom,zoom);
+      c.translate(-480,-270);
+    }
     if(shared && (scene===icons?t<end:t>=start))scene(t-start);
     if(!shared)group(480-980*off,270,1-.12*Math.sin(Math.PI*v)**2,1,()=>{
       c.translate(-480,-270);scene(i===chapters.length?t-duration:t-start);
     });
+    c.restore();
     const heading = scene === cards ? 1 - ease(t - start, codeStart, .32) : 1;
     const a = heading * clamp(1.55 - 3.1 * Math.abs(off));
     fade(a,()=>text(title,925,40-off*26,19,500,'#626b78','right'));
@@ -493,11 +505,11 @@ async function main(){
     return;
   }
   frame(25.25);
-  fs.writeFileSync(base+'/ui-kit-motion.jpg',film.toBuffer('image/jpeg',93));
+  fs.writeFileSync(output+'.jpg',film.toBuffer('image/jpeg',93));
   const ff=spawn(process.env.FFMPEG||'ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba',
-    '-s','1920x1080','-r',String(fps),'-i','-','-an','-c:v','libx264','-preset','fast','-crf','15',
+    '-s',film.width+'x'+film.height,'-r',String(fps),'-i','-','-an','-c:v','libx264','-preset','fast','-crf','15',
     '-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_trc','bt709',
-    '-color_primaries','bt709','-movflags','+faststart',base+'/ui-kit-motion.mp4'],{stdio:['pipe','inherit','inherit']});
+    '-color_primaries','bt709','-movflags','+faststart',output+'.mp4'],{stdio:['pipe','inherit','inherit']});
   const done=once(ff,'close');
   for(let i=0;i<duration*fps;i++){
     frame(i/fps);
