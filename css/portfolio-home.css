@@ -436,7 +436,6 @@
   }
   .portfolio-sound .audio-lines path:nth-child(odd) { animation-delay: -.26s; }
   .portfolio-timeline button { transition: color .15s; }
-  .portfolio-timeline [aria-current] { animation: number-settle .24s ease-out; }
   .portfolio-mentions[open] .portfolio-mentions-links { animation: number-settle .2s ease-out; }
 }
 @keyframes availability {
@@ -482,8 +481,8 @@
   --fade: linear-gradient(#000 16%, rgb(0 0 0 / 80%) 36%, transparent 78%);
   background: color-mix(in srgb, var(--bg) 46%, transparent);
 }
-.portfolio-layout:has(.is-case-open) .portfolio-topbar::before,
-.portfolio-layout:has(.is-case-open) .portfolio-topbar::after {
+.portfolio-layout:has(.is-case-open:not(.is-case-closing)) .portfolio-topbar::before,
+.portfolio-layout:has(.is-case-open:not(.is-case-closing)) .portfolio-topbar::after {
   visibility: visible;
   opacity: 1;
 }
@@ -503,6 +502,12 @@
 }
 
 .portfolio-turn { overflow: hidden; }
+.portfolio-turn.is-landing::before {
+  border: none;
+  border-radius: inherit;
+  box-shadow: inherit;
+}
+.portfolio-turn.is-landing { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-home .portfolio-topbar::before,
   .portfolio-home .portfolio-topbar::after { transition: none; }

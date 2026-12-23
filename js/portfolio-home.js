@@ -273,6 +273,14 @@
       if (i === index) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
     }
+    // Animate actual selection changes only. Showing the timeline again must
+    // preserve the last painted position of the number.
+    if (previous && opened < 0 && !motion.matches) {
+      timelineItems[index].animate([
+        { transform: 'translateY(4px)', opacity: .55 },
+        { transform: 'translateY(0)', opacity: 1 }
+      ], { duration: 240, easing: 'ease-out' });
+    }
     if (moveFocus && opened < 0) cases[index].querySelector('.portfolio-cover').focus({ preventScroll: true });
   }
 
@@ -405,8 +413,214 @@
     detail.hidden = true;
     syncPreviews();
     detail.inert = false;
-    showcase.classList.remove('is-case-open');
+    showcase.classList.remove('is-case-open', 'is-case-closing');
     cover.focus({preventScroll: true});
+  }
+
+  // Build one moving image. The case video stays hidden until the mask lands.
+  function positionIntro(clone, intro, face, box, time, animate) {
+    const preview = clone.firstElementChild;
+    const image = document.createElement('canvas');
+    image.width = intro.videoWidth;
+    image.height = intro.videoHeight;
+    image.getContext('2d').drawImage(intro, 0, 0);
+    const width = box.width - 2;
+    const height = box.height - 2;
+    const ratio = face.width / width;
+    const place = (element, w, h) => Object.assign(element.style, {
+      position: 'absolute', left: '0', top: '0', width: w + 'px', height: h + 'px',
+      transformOrigin: '0 0', maxWidth: 'none', objectFit: 'fill'
+    });
+    place(image, width, height);
+    clone.prepend(image);
+    const pose = (x, y, scale) => `translate(${x}px, ${y}px) scale(${scale})`;
+    const ramp = (a, b) => {
+      const u = Math.min(1, Math.max(0, (time - a) / (b - a)));
+      return u ** 3 * (10 + u * (-15 + 6 * u));
+    };
+    let from;
+    if (clone.classList.contains('antiplagiat-preview')) {
+      // Invert the crop of the cover, using the full frame for the whole move.
+      const progress = ramp(.23, 2.2) * (1 - ramp(12.65, 14.52));
+      const zoom = 1 + .85 * progress;
+      from = pose(face.width * (1 - zoom),
+        face.height / 2 - height * ratio * zoom / 2 + 78 * progress * face.width * zoom / 1920,
+        ratio * zoom);
+      preview.remove();
+    } else {
+      // FINTA has extra balance and transaction rows outside the intro.
+      // Anchor both crops on the card row, using the layout from _motion/finta.py.
+      const lift = ramp(1.87, 3.1) - ramp(8.68, 9.94);
+      const cards = ramp(1.98, 3.21) - ramp(8.58, 9.84);
+      const grid = ramp(3, 4.18) - ramp(7.97, 9.12);
+      const balanceY = Math.round(244 - 188 * lift);
+      const cardY = Math.round(432 - 121 * cards) - Math.round(29 * grid);
+      const shift = balanceY + 380 - cardY;
+      const offset = shift * face.width / 1168;
+      from = pose(0, offset, ratio);
+      place(preview, face.width, face.height);
+      // Keep only the extra rows from the preview. The shared UI is drawn once.
+      if (preview instanceof HTMLCanvasElement) {
+        const ctx = preview.getContext('2d');
+        ctx.clearRect(0, 0, 1168, balanceY);
+        ctx.clearRect(0, balanceY + 196, 1168, 208 + Math.round(168 + 60 * grid));
+        animate(preview, [
+          {transform: pose(0, 0, 1), opacity: 1},
+          {transform: pose(1, 1 - offset / ratio, 1 / ratio), opacity: 0}
+        ]);
+      } else {
+        preview.remove();
+      }
+
+      // The banner sits above the balance on the cover. Move it independently
+      // until it docks in the same row as the fee widget in both recordings.
+      const dock = ramp(2.08, 2.97) - ramp(8.79, 9.71);
+      if (dock < 1) {
+        const resize = ramp(1.64, 2.85) - ramp(8.93, 10.22);
+        const w = Math.round(1072 - 576 * resize);
+        const h = Math.round(188 - 52 * resize);
+        const x = 1120 - w;
+        const y = Math.round(60 + (Math.round(272 - 121 * lift) - Math.round(29 * grid) - 60) * dock);
+        const coverY = Math.round(32 + (balanceY + 220 - 32) * dock);
+        const banner = document.createElement('canvas');
+        banner.width = w;
+        banner.height = h;
+        banner.getContext('2d').drawImage(image, x, y, w, h, 0, 0, w, h);
+        image.getContext('2d').clearRect(x, y, w, h);
+        const unit = width / 1168;
+        place(banner, w * unit, h * height / 636);
+        clone.append(banner);
+        animate(banner, [
+          {transform: pose(x * unit * ratio, coverY * unit * ratio, ratio)},
+          {transform: pose(1 + x * unit, 1 + y * height / 636, 1)}
+        ]);
+      }
+    }
+    animate(image, [{transform: from}, {transform: pose(1, 1, 1)}]);
+  }
+
+  function turnVideoCover({cover, clone, face, captions, ready, closing}) {
+    const frame = reader.firstElementChild;
+    const preview = cover.querySelector('video');
+    let time = preview.readyState >= 2 ? preview.currentTime : 0;
+    const animations = [];
+    let intro, flight;
+    // Finish the geometry before changing renderers. A transformed canvas and
+    // a native video round fractional pixels differently, even at the same time.
+    const duration = 520;
+    const landed = .82;
+    function track(element, frames, options = {}) {
+      const animation = element.animate(frames, {duration, fill: 'both', ...options});
+      animations.push(animation);
+      return animation;
+    }
+    function animate(element, frames) {
+      if (closing) return track(element, frames, {
+        direction: 'reverse', easing: 'cubic-bezier(.65,0,.75,1)'
+      });
+      return track(element, frames, {
+        duration: duration * landed, endDelay: duration * (1 - landed), easing: 'cubic-bezier(.28,0,.18,1)'
+      });
+    }
+    const navigation = back.closest('.portfolio-sections');
+    detail.style.pointerEvents = 'none';
+    if (closing) {
+      clone.style.visibility = 'hidden';
+      captions.forEach(item => item.style.opacity = '0');
+    } else {
+      detail.style.opacity = '0';
+      navigation.style.opacity = '0';
+      for (const caption of captions) caption.animate([{opacity: 1}, {opacity: 0}], {duration: 140, fill: 'both'});
+    }
+
+    function cancel() {
+      for (const animation of animations) {
+        animation.onfinish = null;
+        animation.cancel();
+      }
+      captions.forEach(item => item.remove());
+      clone.remove();
+      detail.style.removeProperty('opacity');
+      detail.style.removeProperty('pointer-events');
+      navigation.style.removeProperty('opacity');
+      intro?.style.removeProperty('visibility');
+      transition = null;
+    }
+    function finish() {
+      const closing = transition.closing;
+      cancel();
+      if (closing) finishClose(cover);
+      else if (intro && !intro.ownerDocument.hidden) intro.play().catch(() => {});
+    }
+    function reverse() {
+      transition.closing = true;
+      if (!flight) return finish();
+      animations.forEach(animation => animation.reverse());
+    }
+    transition = {closing, cancel, reverse};
+    const current = () => transition?.cancel === cancel && transition.closing === closing;
+
+    Promise.resolve(ready).then(async () => {
+      if (!current()) return;
+      intro = frame.contentDocument?.querySelector('.case-page > :first-child video.case-delivery-video');
+      if (!intro) return finish();
+      intro.pause();
+      // The visible video owns the timestamp. Seek only the hidden one.
+      if (closing) time = intro.currentTime;
+      const target = closing ? preview : intro;
+      if (target.preload === 'none') target.preload = 'auto';
+      if (Math.abs(target.currentTime - time) > 1 / 60) target.currentTime = time;
+      if (target.seeking || target.readyState < 2) {
+        await Promise.race([
+          new Promise(resolve => target.addEventListener(target.seeking ? 'seeked' : 'loadeddata', resolve, {once:true})),
+          new Promise(resolve => setTimeout(resolve, 650))
+        ]);
+      }
+      if (!current()) return;
+      intro.pause();
+      if (closing) {
+        if (target.seeking || target.readyState < 2) return finish();
+        const still = document.createElement('canvas');
+        still.width = preview.videoWidth;
+        still.height = preview.videoHeight;
+        still.getContext('2d').drawImage(preview, 0, 0);
+        clone.replaceChildren(still);
+        clone.style.removeProperty('visibility');
+        for (const caption of captions) {
+          animate(caption, [{opacity: 1}, {opacity: 0, offset: .27}, {opacity: 0}]);
+        }
+      }
+      const box = intro.getBoundingClientRect();
+      const host = frame.getBoundingClientRect();
+      if (!box.width || !box.height) return finish();
+      if (closing) intro.style.visibility = 'hidden';
+      clone.classList.add('is-landing');
+      const border = getComputedStyle(intro).borderColor;
+      flight = animate(clone, [
+        {transform: 'translate(0px,0px)', width: face.width + 'px', height: face.height + 'px',
+          borderRadius: '0px', boxShadow: 'inset 0 0 0 2px #dedede'},
+        {transform: `translate(${host.left + box.left - face.left}px,${host.top + box.top - face.top}px)`,
+          width: box.width + 'px', height: box.height + 'px', borderRadius: '8px',
+          boxShadow: `inset 0 0 0 1px ${border}`}
+      ]);
+      if (intro.readyState >= 2 && !intro.seeking) {
+        positionIntro(clone, intro, face, box, time, animate);
+      }
+      const reveal = [{opacity: 0}, {opacity: 0, offset: .55}, {opacity: 1}];
+      animate(detail, reveal);
+      animate(navigation, reveal);
+      if (!closing) {
+        // Both surfaces stay paused on the same frame throughout the handoff.
+        track(intro, [
+          {opacity: 0}, {opacity: 0, offset: landed - .04},
+          {opacity: 1, offset: landed}, {opacity: 1}
+        ]);
+        flight = track(clone, [
+          {opacity: 1}, {opacity: 1, offset: landed, easing: 'ease-in-out'}, {opacity: 0}
+        ]);
+      }
+      flight.onfinish = finish;
+    });
   }
 
   function turnPanel(cover, closing = false, ready) {
@@ -418,6 +632,7 @@
     const captions = [];
     if (!motion.matches && face.width) {
       for (const source of [timeline, ...historyItems]) {
+        if (source.style.opacity === '0') continue;
         const box = source.getBoundingClientRect();
         if (box.bottom < 0 || box.top > innerHeight) continue;
         const copy = source.cloneNode(true);
@@ -460,6 +675,15 @@
     clone.style.setProperty('--cover-width', face.width + 'px');
     document.body.append(clone);
 
+    const intro = closing && cover.dataset.poster && reader.firstElementChild?.contentDocument
+      ?.querySelector('.case-page > :first-child video.case-delivery-video');
+    const visibleIntro = intro && intro.readyState >= 2 && !intro.seeking &&
+      intro.getBoundingClientRect().top >= 0 && intro.getBoundingClientRect().top < panel.height;
+    if (video && cover.dataset.poster && (ready || visibleIntro)) {
+      turnVideoCover({cover, clone, face, captions, ready, closing});
+      return;
+    }
+
     // Expand from the cover without stretching the project or its typography.
     const dx = face.left + face.width / 2 - panel.left - panel.width / 2;
     const dy = face.top + face.height / 2 - panel.top - panel.height / 2;
@@ -479,7 +703,9 @@
       { transform: 'scale(1)', easing: ease },
       { transform: `translate(${-dx}px, ${-dy}px) scale(${zoom})` }
     ]);
-    const fade = animate(clone, [{ opacity: 1 }, { opacity: 1, offset: .15 }, { opacity: 0, offset: .65 }, { opacity: 0 }]);
+    // Away from the intro, clear the reading surface before revealing the cube.
+    const fade = animate(clone, [{ opacity: 1 }, { opacity: 1, offset: .15 },
+      { opacity: 0, offset: closing ? .52 : .65 }, { opacity: 0 }]);
     for (const caption of captions) {
       animate(caption, [{ opacity: 1 }, { opacity: 0, offset: .23 }, { opacity: 0 }]);
     }
@@ -488,7 +714,8 @@
       { opacity: 0, transform: 'translateY(6px)', offset: .46, easing: 'ease-out' },
       { opacity: 1, transform: 'translateY(0)' }
     ]);
-    const reveal = animate(detail, [{ opacity: 0 }, { opacity: 0, offset: .13 }, { opacity: 1, offset: .55 }, { opacity: 1 }]);
+    const reveal = animate(detail, [{ opacity: 0 }, { opacity: 0, offset: closing ? .52 : .13 },
+      { opacity: 1, offset: closing ? .86 : .55 }, { opacity: 1 }]);
     const panelTurn = animate(detail, [
       { transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
         clipPath: `inset(${insetY}px ${insetX}px)`, easing: ease },
@@ -543,6 +770,7 @@
     if (writeHistory || wasOpen) tick(index < 0 ? 'close' : 'open');
     const cover = covers[index < 0 ? opened : index];
     if (index >= 0) {
+      showcase.classList.remove('is-case-closing');
       transition?.cancel();
       detail.inert = false;
       menu.replaceChildren();
@@ -556,6 +784,7 @@
     }
     if (index < 0) {
       detail.inert = true;
+      showcase.classList.add('is-case-closing');
       if (transition) {
         transition.reverse();
       } else {
