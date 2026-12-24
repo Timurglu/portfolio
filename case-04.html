@@ -53,6 +53,27 @@ redirect_from:
   <link rel="stylesheet" href="css/portfolio-dark.css">
   <script src="js/portfolio-embed.js?v=4" defer></script>
   <script src="js/case-contents.js?v=2" defer></script>
+  <style>
+    .finta-selection {
+      margin: 8px 0 0;
+    }
+
+    .finta-selection iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 704 / 384;
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .finta-selection figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 20px;
+    }
+  </style>
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/108725720" style="position:absolute; left:-9999px;" alt=""></div></noscript>
@@ -112,6 +133,11 @@ redirect_from:
                 <li><strong>Пользователи пропускали сообщения в&nbsp;баннерах.</strong> Люди жаловались, что баннеры слишком громоздкие, а&nbsp;сами сообщения пропускали. В&nbsp;поддержку приходили вопросы, ответы на&nbsp;которые уже были в&nbsp;баннерах.</li>
               </ul>
             </div>
+            <figure class="finta-selection">
+              <iframe src="assets/cases/FINTA/card-selection.html?v=4" loading="lazy" tabindex="-1"
+                title="Пользователь открывает Instagram/FB, возвращается на дашборд и выбирает Universal Card."></iframe>
+              <figcaption>Реконструкция выбора карты по данным аналитики</figcaption>
+            </figure>
           </section>
 
           <section id="task">

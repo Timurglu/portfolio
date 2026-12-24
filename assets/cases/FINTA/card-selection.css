@@ -1,0 +1,115 @@
+@font-face {
+  font-family: Roboto;
+  src: url(../../fonts/roboto/roboto-latin-wght-normal.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Roboto;
+  src: url(../../fonts/roboto/roboto-cyrillic-wght-normal.woff2);
+  font-weight: 100 900;
+  unicode-range: U+0400-052F;
+}
+* { box-sizing: border-box }
+body { margin: 0; overflow: hidden; background: white; -webkit-text-size-adjust: none; text-size-adjust: none }
+main {
+  transform-origin: top left;
+  position: relative;
+  width: 704px;
+  height: 384px;
+  color: #2c3044;
+  font: 500 16px/24px Roboto, sans-serif;
+  white-space: nowrap;
+  --blue: #1664ff;
+  --muted: #666d84;
+}
+.panel {
+  position: absolute;
+  left: 15px;
+  padding: 24px;
+  background: #f7f9fb;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px #e2e8f2;
+}
+.fees, .decline { top: -52px; height: 136px; width: 552px }
+.fees { padding-top: 78px; font-weight: 400 }
+.progress { margin-bottom: 10px; height: 4px; border-radius: 4px; background: linear-gradient(90deg,var(--blue) 40%,#edf0f5 40%) }
+.fees span { float: right; font-size: 14px; color: var(--muted) }
+.decline { left: 591px; padding-top: 56px }
+.decline b { position: absolute; top: 72px; left: 24px; width: 56px; text-align: center }
+.decline i { position: absolute; left: 92px; top: 74px; width: 20px; text-align: center; border-radius: 50%; background: #119c5b; color: white; font: 16px/20px Arial }
+.cards { top: 108px; width: 1072px; height: 168px }
+.tabs { display: inline-flex; vertical-align: middle; margin-left: 12px; font: 400 12px/12px Roboto }
+em { font-style: normal; border-left: 1px solid #2c3044; margin-left: 8px; padding-left: 8px; color: #979caf }
+.strip {
+  display: flex;
+  position: absolute;
+  top: 60px;
+  left: -41px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  mask-image: linear-gradient(90deg, transparent 75px, black 132px, black 648px, transparent 715px);
+}
+.strip > div { width: 152px }
+.mini {
+  width: 64px;
+  height: 40px;
+  margin: 0 auto 8px;
+  padding: 6px;
+  border-radius: 4px;
+  text-align: left;
+  font: 500 12px/16px Roboto;
+  background: linear-gradient(110deg,#eee,#cfd0d3);
+}
+.mini::after { content: 'VISA'; display: block; color: #1969ee; text-align: right; font: italic 900 11px/14px Roboto }
+.gold { background: linear-gradient(120deg,#ffd499,#f39a00) }
+.gold::after { content: ''; width: 11px; height: 11px; margin: 1px 0 0 auto; border-radius: 50%; background: #ffddb0; box-shadow: -6px 0 #ffca79 }
+small { display: block; color: var(--muted); font: 500 12px/16px Roboto }
+.arrow { position: absolute; top: 90px; left: 24px; width: 24px; height: 24px; border-radius: 50%; background: white; box-shadow: 0 2px 5px #0001 }
+.arrow::after { content: ''; position: absolute; inset: 8px 7px 8px 9px; border: solid var(--muted); border-width: 0 0 1px 1px; transform: rotate(45deg) }
+.right { left: 658px; transform: rotate(180deg) }
+.withdrawals, .deposits { top: 300px; width: 524px }
+.deposits { left: 563px }
+.withdrawals small { position: absolute; top: 28px; right: 24px; color: var(--blue) }
+.row { margin-top: 12px; font: 400 14px/20px Roboto }
+.row strong { position: absolute; left: 225px; color: #087da1; font-weight: 500 }
+.row small { top: 72px }
+/* 744px crop of the 1440px card overview, starting at (288, 56). */
+.detail {
+  position: absolute;
+  inset: 0;
+  width: 744px;
+  height: 406px;
+  scale: calc(704 / 744);
+  transform-origin: top left;
+  background: white;
+  color: #303345;
+  opacity: 0;
+  overflow: hidden;
+}
+header, .title, nav, aside, .face { position: absolute; left: 15px }
+header, .title { display: flex; align-items: center }
+header { top: 24px; gap: 12px; line-height: 20px }
+.title { top: 72px; gap: 8px }
+h1 { margin: 0; font: 700 24px/28px Roboto }
+nav { top: 80px; left: 531px; height: 44px; display: flex; gap: 32px; font: 400 16px/20px Roboto }
+nav span:first-child { border-bottom: 2px solid var(--blue) }
+.detail::after { content: ''; position: absolute; top: 124px; left: 15px; right: 0; height: 1px; background: #e1e8f1 }
+.face { top: 156px; width: 330px; height: 208px; border-radius: 12px; overflow: hidden; color: white; background: linear-gradient(100deg,#926894,#866237) }
+.face::before { content: ''; position: absolute; inset: 0 0 0 158px; background: radial-gradient(#765c62 2px,transparent 2.5px) 0 0/8px 8px }
+.universal .face { background: #202020 url(universal-bg.png) center/cover }
+.universal .face::before { display: none }
+.face b, .digits, .product, .face i { position: absolute; left: 20px }
+.face b { top: 20px; font: 700 24px/30px Roboto }
+.digits { top: 116px; display: grid; grid-template-columns: 111px 110px 53px; font: 16.46px/22px monospace; letter-spacing: 3px }
+.product { top: 164px; letter-spacing: 4px; text-transform: uppercase }
+.face i { left: auto; right: 20px; top: 164px; font: italic 900 24px/24px Roboto }
+aside { top: 156px; left: 369px; padding-top: 4px; font: 700 20px/24px Roboto }
+aside div { position: absolute; padding: 10px 12px; font: 500 10px/12px Roboto; color: var(--muted); box-shadow: inset 0 0 0 1px #e1e8f1; border-radius: 8px; height: 56px }
+.number { top: 76px; width: 368px }
+.holder { top: 148px; width: 260px }
+.address { top: 148px; left: 276px; width: 444px }
+aside span { display: block; margin-top: 4px; color: #303345; font: 500 14px/20px Roboto }
+.pointer { position: absolute; top: 0; left: 0; transform: translate(419px,270px) }
+.pointer svg { overflow: visible; transform-origin: top left }
+.pulse { position: absolute; inset: -30px auto auto -30px; width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--blue); background: #1664ff33; opacity: 0 }
