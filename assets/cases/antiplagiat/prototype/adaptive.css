@@ -1,0 +1,43 @@
+.prototype-toolbar {
+  display: none;
+}
+
+.prototype-stage {
+  background: #fff;
+}
+
+.prototype-scale {
+  animation: none;
+}
+
+main[data-viewport="tablet"] .assistant-panel[data-motion="enter"] {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(.3, 0, .2, 1);
+}
+
+main[data-viewport="mobile"] .assistant-panel {
+  z-index: 2;
+}
+
+main[data-viewport="mobile"] .assistant-panel[data-motion="enter"] {
+  animation: sheet-enter 560ms cubic-bezier(.35, 0, .18, 1) both;
+}
+
+main[data-viewport="mobile"] .assistant-panel[data-motion="exit"] {
+  animation-name: sheet-settle;
+  animation-timing-function: cubic-bezier(.3, 0, .28, 1);
+}
+
+.adaptive-dashboard-underlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@keyframes sheet-settle {
+  to { transform: translateY(calc(100% - 68px)); }
+}
+
+.continuous-conversation {
+  overscroll-behavior: contain;
+}

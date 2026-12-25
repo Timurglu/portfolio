@@ -297,11 +297,25 @@
   .portfolio-sections .case-contents { overflow-x: auto; }
   .portfolio-sections .case-contents ol { display: flex; gap: 12px; width: max-content; }
 }
-.portfolio-home .portfolio-detail-back { color: var(--accent); }
+.portfolio-home button.portfolio-detail-back {
+  color: #000;
+  text-decoration: none;
+  font: 500 14px/20px var(--font-medeo-sans);
+  letter-spacing: -.015em;
+}
+.portfolio-detail-back .arrow-left { stroke-width: 1.5; }
 .portfolio-home .portfolio-detail-back:focus-visible {
   outline: none;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+}
+.dark .portfolio-home button.portfolio-detail-back { color: var(--text); }
+.portfolio-home button.portfolio-detail-back:is(:hover, :active) { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-home button.portfolio-detail-back { transition: color .15s ease; }
+  .portfolio-detail-back:hover .arrow-left { animation: back-arrow .4s ease-in-out; }
+}
+@keyframes back-arrow {
+  0%, 100% { transform: translateX(0); }
+  45% { transform: translateX(-4px); }
 }
 .portfolio-detail-frame { width: 100%; height: 100%; border: 0; display: block; }
 .portfolio-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

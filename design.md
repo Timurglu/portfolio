@@ -8,7 +8,7 @@
 - [Silkway · Foundations](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15037-54907) — палитра, образцы типографики, отступы, радиусы и размеры.
 - [Silkway · Components](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15038-55714) — пять семейств компонентов с привязками к переменным.
 - [SILKWAY PROD](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=7284-60120) — исходные экраны и варианты, на которые опирается UI-кит.
-- [UI-кит на локальном сайте](http://localhost:4173/portfolio/silkway/profile/#ui-kit) — HTML-примеры для кейса.
+- [UI-кит на локальном сайте](http://localhost:4173/portfolio/silkway/design-system/#ui-kit) — HTML-примеры для кейса.
 
 В новом интерфейсе Figma переменные открываются через **Variables** в левой вертикальной панели. В прежнем интерфейсе сними выделение клавишей **Esc** и открой **Design → Local variables → Open variables** справа. Коллекции доступны из любой страницы файла.
 
@@ -213,11 +213,11 @@
 
 | Блок на сайте | Исходный фрейм Figma |
 | --- | --- |
-| [Цветовая палитра](http://localhost:4173/portfolio/silkway/profile/#ui-kit-colors) | [Colors](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15032-84768) |
-| [Типографика](http://localhost:4173/portfolio/silkway/profile/#ui-kit-typography) | [Text](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15032-84711) |
-| [Кнопки](http://localhost:4173/portfolio/silkway/profile/#ui-kit-buttons) | [Button](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15033-84932) |
-| [Элементы управления](http://localhost:4173/portfolio/silkway/profile/#ui-kit-controls) | [Controls](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15033-85218) |
-| [Поля ввода](http://localhost:4173/portfolio/silkway/profile/#ui-kit-inputs) | [Input](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15033-85331) |
+| [Цветовая палитра](http://localhost:4173/portfolio/silkway/design-system/#ui-kit-colors) | [Colors](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15032-84768) |
+| [Типографика](http://localhost:4173/portfolio/silkway/design-system/#ui-kit-typography) | [Text](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15032-84711) |
+| [Кнопки](http://localhost:4173/portfolio/silkway/design-system/#ui-kit-buttons) | [Button](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15033-84932) |
+| [Элементы управления](http://localhost:4173/portfolio/silkway/design-system/#ui-kit-controls) | [Controls](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15033-85218) |
+| [Поля ввода](http://localhost:4173/portfolio/silkway/design-system/#ui-kit-inputs) | [Input](https://www.figma.com/design/AHL32NMC1k34DErPoO6OTc/Yabao---UI-Design--Copy-?node-id=15033-85331) |
 
 | Файл | Назначение |
 | --- | --- |
