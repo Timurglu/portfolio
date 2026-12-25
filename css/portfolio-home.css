@@ -9,6 +9,40 @@
 }
 
 .portfolio-home::before { content: none; }
+.portfolio-loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: var(--bg);
+  color: var(--text);
+}
+.is-loading .portfolio-loader,
+.portfolio-loader.is-leaving { display: grid; }
+.portfolio-loader.is-leaving { pointer-events: none; }
+.loader-count {
+  font-size: 24px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+}
+.loader-track {
+  width: min(160px, 40vw);
+  height: 2px;
+  background: var(--line-soft);
+}
+.loader-track::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  transition: transform .14s ease-out;
+}
 .portfolio-layout {
   height: 100dvh;
   display: grid;

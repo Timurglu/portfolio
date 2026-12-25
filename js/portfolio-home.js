@@ -214,11 +214,79 @@
   }
 
   const previews = covers.map(cover => cover.querySelector('video'));
+  const root = document.documentElement;
+  const loading = () => root.classList.contains('is-loading');
+  const first = previews[0];
+  let backgroundStarted = false;
+
+  function preloadCovers() {
+    if (backgroundStarted || document.hidden || motion.matches || navigator.connection?.saveData) return;
+    backgroundStarted = true;
+    // Reuse the cube's native video buffers. Only the active face plays.
+    for (const video of previews) {
+      if (video && video.paused) video.preload = 'auto';
+    }
+  }
+
+  function prepareEntrance() {
+    const loader = document.querySelector('.portfolio-loader');
+    const counter = loader.querySelector('.loader-count');
+    const events = new AbortController();
+    const options = {signal: events.signal};
+    let fontReady = false;
+    let playing = false;
+    let progress = 0;
+    const timeout = setTimeout(() => finish(false), 4000);
+
+    function finish(ready) {
+      if (events.signal.aborted) return;
+      events.abort();
+      clearTimeout(timeout);
+      const reveal = loading() && !motion.matches && !document.hidden && opened < 0;
+      root.classList.remove('is-loading');
+      if (!reveal) return;
+      loader.classList.add('is-leaving');
+      loader.animate([{opacity: 1}, {opacity: 0}], {duration: 260, easing: 'ease-in'})
+        .onfinish = () => loader.remove();
+      if (!ready) return;
+      playTick('switch');
+      covers[0].animate([{clipPath: 'inset(48% 0)'}, {clipPath: 'inset(0)'}],
+        {duration: 520, easing: 'cubic-bezier(.22,.8,.2,1)'});
+    }
+
+    // Progress represents readiness milestones, not the bytes of the entire film.
+    function update() {
+      if (events.signal.aborted) return;
+      const media = playing ? 80 : [0, 20, 45, 60, 70][first.readyState];
+      progress = Math.max(progress, media + (fontReady ? 20 : 0));
+      counter.textContent = String(progress).padStart(3, '0');
+      loader.style.setProperty('--progress', progress / 100);
+      if (playing && fontReady) finish(true);
+    }
+    document.fonts.load('500 16px "Medeo Sans"').catch(() => {}).then(() => {
+      fontReady = true;
+      update();
+    });
+    for (const event of ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough']) {
+      first.addEventListener(event, update, options);
+    }
+    first.addEventListener('playing', () => { playing = true; update(); }, options);
+    first.addEventListener('error', () => finish(false), options);
+    motion.addEventListener('change', () => finish(false), options);
+    window.addEventListener('popstate', () => finish(false), options);
+    return () => finish(false);
+  }
+
+  const dismissLoader = loading() && first ? prepareEntrance() : () => {};
+  for (const video of previews) video?.addEventListener('playing', preloadCovers);
   function syncPreviews() {
     for (const [index, video] of previews.entries()) {
       if (!video) continue;
       if (index === activeIndex && detail.hidden && !document.hidden && !motion.matches) {
-        video.play().catch(() => {}); // Keep the poster when autoplay is blocked.
+        video.play().catch(error => {
+          // A tab switch can interrupt playback without blocking autoplay.
+          if (error.name !== 'AbortError') dismissLoader();
+        });
       } else {
         video.pause();
       }
@@ -236,7 +304,7 @@
   const hints = new Set();
   let warmTimer;
   function warmProject(cover) {
-    if (opened >= 0 || document.hidden || navigator.connection?.saveData) return;
+    if (loading() || opened >= 0 || document.hidden || navigator.connection?.saveData) return;
     // Fetch only static resources. Speculative frames would run analytics and video.
     for (const href of [projectUrl(cover), cover.dataset.poster, 'css/portfolio-embed.css?v=3',
       'js/portfolio-embed.js?v=4', 'css/icon-motion.css', 'js/icon-motion.js', 'js/smooth-scroll.js',
@@ -853,6 +921,7 @@
   timeline.addEventListener('click', selectCase);
 
   window.addEventListener('wheel', event => {
+    if (loading()) return;
     if (transition?.closing || opened >= 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (document.querySelector('.portfolio-mentions[open]')?.contains(event.target)) return;
     event.preventDefault();
@@ -881,6 +950,10 @@
   }, { passive: false });
 
   window.addEventListener('keydown', event => {
+    if (loading()) {
+      if (event.key === 'Tab' || event.key === 'Escape') dismissLoader();
+      return;
+    }
     if (transition?.closing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (opened >= 0) {
       if (event.key === 'Escape') showProject(-1);
