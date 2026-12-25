@@ -54,6 +54,10 @@ redirect_from:
   <script src="js/portfolio-embed.js?v=4" defer></script>
   <script src="js/case-contents.js?v=2" defer></script>
   <style>
+    .case-hypotheses {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, 40%)), 1fr));
+    }
+
     .finta-selection {
       margin: 8px 0 0;
     }
@@ -118,7 +122,7 @@ redirect_from:
             </div>
             <section id="role" class="antiplagiat-audience">
               <h3>Моя роль</h3>
-              <p>Я отвечал за&nbsp;редизайн дашборда от&nbsp;первых гипотез до&nbsp;запуска. Сформулировал три гипотезы о&nbsp;том, как упростить выбор карты, сделать сообщения заметнее и&nbsp;помочь пользователям быстрее находить статистику расходов.</p>
+              <p>Я отвечал за&nbsp;редизайн дашборда от&nbsp;первых гипотез до&nbsp;запуска. Сформулировал четыре гипотезы о&nbsp;том, как упростить выбор карты, сделать сообщения заметнее и&nbsp;помочь пользователям быстрее находить статистику расходов.</p>
               <p>Вместе с&nbsp;продактом и&nbsp;разработчиками обсудил ограничения и&nbsp;согласовал итоговый вариант. Затем подготовил финальные макеты и&nbsp;сопровождал разработку до&nbsp;релиза.</p>
             </section>
           </div>
@@ -156,8 +160,8 @@ redirect_from:
 
         <section id="hypotheses" class="case-research-cards" aria-labelledby="hypotheses-title">
           <h3 id="hypotheses-title">Гипотезы</h3>
-          <p class="case-hypotheses-intro">На основе аналитики и обращений в поддержку я сформулировал три гипотезы.</p>
-          <ul class="case-research-row case-hypotheses" aria-label="Три продуктовые гипотезы">
+          <p class="case-hypotheses-intro">На основе аналитики и обращений в поддержку я сформулировал четыре гипотезы.</p>
+          <ul class="case-research-row case-hypotheses" aria-label="Четыре продуктовые гипотезы">
             <li>
               <strong>Если</strong> разместить сообщения и рекламу на месте Decline в стиле соседних карточек,
               <strong>то</strong> пользователи будут реже пропускать их,
@@ -172,6 +176,11 @@ redirect_from:
               <strong>Если</strong> вынести статистику расходов в отдельный блок,
               <strong>то</strong> пользователям будет проще оценить расходы,
               <strong>потому что</strong> они увидят сводку отдельно от балансов конкретных карт.
+            </li>
+            <li>
+              <strong>Если</strong> автоматически менять баннеры на дашборде,
+              <strong>то</strong> пользователи увидят несколько сообщений за одно посещение,
+              <strong>потому что</strong> за время проверки баланса и выбора карты успеет появиться следующий баннер.
             </li>
           </ul>
         </section>
