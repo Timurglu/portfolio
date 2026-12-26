@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Обложка портфолио Тимура Глухова</title>
+<link rel="stylesheet" href="../css/medeo.css">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; font-family: var(--font-medeo-sans); color: white }
+  main { width: 1200px; height: 630px; background: #165dff; position: relative; overflow: hidden }
+  h1 { position: absolute; top: 159px; left: 60px; font-size: 138px; line-height: .99; letter-spacing: -.015em; margin: 0; font-weight: 550 }
+  p { position: absolute; left: 67px; bottom: 68px; font-size: 36px; letter-spacing: -.005em; margin: 0 }
+  .mark { position: absolute; top: 60px; left: 67px; width: 63px; filter: invert(1) }
+  .portrait { position: absolute; width: 400px; left: 638px; top: 53px; transform: rotate(6deg); border: 9px solid white; box-shadow: 0 20px 45px #06256852 }
+  .card { position: absolute; width: 224px; height: 134px; left: 933px; top: 91px; transform: rotate(14deg); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 28px #07133142; background: linear-gradient(160deg,#5774c7 15%,#c5d786 65%,#242424); padding: 14px; font: 600 20px Arial }
+  .card::before { content: ""; position: absolute; inset: -25px -32px 0 26px; border-radius: 44px; background: radial-gradient(circle at 197px 72px,#89c978 35px,#232323 36px) }
+  .card::after { content: ""; position: absolute; left: -55px; bottom: -68px; width: 210px; height: 119px; border: 1px solid #ffffff55; border-radius: 60px; background: linear-gradient(45deg,#c8dc72,#638575 54%,#252527) }
+  .card span { position: relative; z-index: 1 }
+  .card small { position: absolute; bottom: 15px; font: 16px Arial; left: 14px; z-index: 1 }
+  .card i { position: absolute; right: 12px; bottom: 12px; width: 21px; height: 21px; border-radius: 50%; background: #ffa200; box-shadow: -14px 0 #ec0000 }
+  .product { position: absolute; top: 333px; left: 547px; width: 183px; height: 201px; border-radius: 28px; background: white; color: #202125; display: grid; place-content: center; justify-items: center; gap: 5px; transform: rotate(-10deg); box-shadow: 0 15px 32px #07133142; font-size: 23px; font-weight: 600 }
+  .product svg { position: absolute; top: 14px; right: 14px }
+</style>
+<main>
+  <img class="mark" src="../favicon.svg" alt="">
+  <h1>Тимур<br>Глухов</h1>
+  <p>Продуктовый дизайнер</p>
+  <img class="portrait" src="../assets/images/profile-photo.jpg" alt="">
+  <div class="card"><span>$44 440.00</span><small>•••• 2413</small><i></i></div>
+  <div class="product">
+    <img src="martins.svg" width="139" alt="">
+    <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#ff1026" d="M12 21 3 12C-3 5 6-1 12 5 18-1 27 5 21 12Z"/></svg>
+    128 499 ¥
+  </div>
+</main>
+</html>
