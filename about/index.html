@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="About — Timur Gluhov">Обо мне — Тимур Глухов</title>
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Тимур Глухов — портфолио">
+  <meta property="og:description" content="Продуктовый дизайнер с опытом работы над B2B- и B2C-продуктами в e-commerce и FinTech.">
+  <meta property="og:url" content="https://timurglu.github.io/portfolio/about/">
+  <meta property="og:image" content="https://timurglu.github.io/portfolio/assets/images/portfolio-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Тимур Глухов, продуктовый дизайнер. Карта FINTA и карточка товара Silkway.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Тимур Глухов, продуктовый дизайнер. Опыт, контакты и резюме.">
+  <link rel="canonical" href="https://timurglu.github.io/portfolio/about/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/medeo.css">
+  <link rel="stylesheet" href="../css/styles.css?v=case-page-2">
+  <link rel="stylesheet" href="../css/portfolio-dark.css">
+  <link rel="stylesheet" href="../css/lucide-animated.css?v=6">
+  <link rel="stylesheet" href="../css/portfolio-about.css?v=3">
+  <script>
+    let theme;
+    try { theme = localStorage.getItem('portfolio-theme'); } catch {}
+    document.documentElement.classList.toggle('dark',
+      theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+  </script>
+  <script src="../js/portfolio-language.js?v=1" defer></script>
+</head>
+<body class="about-page">
+  <header class="about-header">
+    <a class="about-brand" href="../" aria-label="На главную" data-en-label="Back to projects">
+      <img src="../assets/images/profile-photo.jpg" width="34" height="34" alt="">
+      <span>Timur Gluhov<small data-en="Product designer">Продуктовый дизайнер</small></span>
+    </a>
+    <a class="about-work" href="../" data-en="Projects">Проекты</a>
+    <button class="about-language" type="button" data-language-toggle aria-label="Переключить на английский">RU</button>
+  </header>
+  <main class="about-layout" aria-label="Обо мне" data-en-label="About me">
+    <img id="portrait" class="about-portrait" src="../assets/images/profile-photo.jpg" alt="Тимур Глухов" data-en-alt="Timur Gluhov" width="724" height="939" fetchpriority="high">
+    <section class="about-content" id="information" aria-labelledby="about-name">
+      <div class="about-intro">
+        <h1 id="about-name" data-en="Timur Gluhov">Тимур Глухов</h1>
+        <p data-en="I’m a product designer with over three years of experience working on B2B and B2C products in e-commerce and fintech.">Я продуктовый дизайнер. Более трёх лет работаю с B2B- и B2C-продуктами в e-commerce и финтехе.</p>
+        <p data-en="I independently take projects from concept and design in Figma through AI-assisted frontend development, animation and website launch.">Самостоятельно веду проекты от концепции и дизайна в Figma до AI-assisted frontend-разработки, анимации и запуска готовых сайтов.</p>
+      </div>
+      <div class="about-contact">
+        <p data-en="Open to new projects">Открыт к новым проектам</p>
+        <ul class="about-contact-links">
+          <li><a href="mailto:gluhovtimurdm@yandex.ru"><svg class="lucide at-sign" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" pathLength="1"/><path pathLength="1" d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg><span>Email</span></a></li>
+          <li><a href="https://t.me/Timurgl" target="_blank" rel="noopener noreferrer"><svg class="lucide send" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></g><path pathLength="1" d="M -3 28 C -0.5 26.8 1.6 24.6 3.3 22 C 4.8 19.7 5.2 17.6 4.2 16.1 C 3.2 14.7 1.4 14.5 0.3 15.8 C -0.9 17.2 -0.6 19.4 1.2 20.4 C 3.4 21.5 6.4 19.4 9 15.8"/></svg><span>Telegram</span></a></li>
+          <li><a href="../assets/timur-gluhov-cv.pdf" target="_blank" rel="noopener" aria-label="Резюме в PDF" data-en-label="Résumé PDF"><svg class="lucide file-text" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path pathLength="1" d="M10 9H8"/><path pathLength="1" d="M16 13H8"/><path pathLength="1" d="M16 17H8"/></svg><span>CV</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

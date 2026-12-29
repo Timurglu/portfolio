@@ -41,7 +41,11 @@ html.portfolio-embedded:has(.site-shell) {
   }
 }
 @media (max-width: 899px) {
-  .portfolio-embedded .site-shell { width: calc(100% - 60px); }
+  html.portfolio-embedded:has(.site-shell) { scroll-padding-top: 98px; }
+  .portfolio-embedded .site-shell {
+    width: calc(100% - 60px);
+    padding-top: 82px;
+  }
 }
 
 .portfolio-embedded .case-page { container-type: inline-size; }

@@ -9,7 +9,7 @@ end = home.index('  <script type="application/ld+json">', start)
 preview = home[start:end]
 base = 'https://timurglu.github.io/portfolio/'
 redirect = root / '_layouts/redirect.html'
-pages = [*root.glob('*.html'), *root.glob('communication/**/*.html'),
+pages = [*root.glob('*.html'), root / 'about/index.html', *root.glob('communication/**/*.html'),
          *root.glob('assets/cases/**/*.html'), redirect]
 for page in pages:
     if page == root / 'index.html':

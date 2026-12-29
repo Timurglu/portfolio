@@ -8,6 +8,11 @@
   const reader = detail.querySelector('.portfolio-reader');
   const menu = document.querySelector('[data-case-menu]');
   const back = document.querySelector('[data-case-close]');
+  const topbar = document.querySelector('.portfolio-topbar');
+  const homeLink = topbar.querySelector('.case-author');
+  const mobileMenu = document.querySelector('#portfolio-mobile-menu');
+  const menuTrigger = topbar.querySelector('.portfolio-menu-trigger');
+  const isEnglish = () => document.documentElement.lang === 'en';
   const covers = cases.map(item => item.querySelector('.portfolio-cover'));
   const projects = covers.map(link => link.pathname.split('/').filter(Boolean).at(-1));
   let opened = -1;
@@ -42,6 +47,7 @@
 
   const sound = document.querySelector('.portfolio-sound');
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const hasTouch = navigator.maxTouchPoints > 0;
   let audio;
   let hovered = null;
   let lastTick = -Infinity;
@@ -50,7 +56,9 @@
 
   function updateSoundButton() {
     const active = soundEnabled() && !sound.hasAttribute('data-blocked');
-    sound.title = active ? 'Выключить звук' : 'Включить звук';
+    sound.title = isEnglish()
+      ? (active ? 'Mute sound' : 'Enable sound')
+      : (active ? 'Выключить звук' : 'Включить звук');
   }
   let pendingTick;
   function syncAudio() {
@@ -60,13 +68,20 @@
     if (running && pendingTick) {
       const { kind, time } = pendingTick;
       pendingTick = null;
-      if (!document.hidden && performance.now() - time < 250) playTick(kind);
+      if (!document.hidden && performance.now() - time < 600) playTick(kind);
     }
   }
 
   function enableAudio(gesture = false) {
     if (!AudioEngine || !soundEnabled()) return;
+    if (gesture && audio?.state === 'interrupted') {
+      // WebKit can leave the context interrupted after the tab returns.
+      audio.removeEventListener('statechange', syncAudio);
+      audio.close().catch(() => {});
+      audio = undefined;
+    }
     if (!audio || audio.state === 'closed') {
+      if (hasTouch && !gesture) return;
       audio = new AudioEngine();
       audio.addEventListener('statechange', syncAudio);
     }
@@ -119,19 +134,24 @@
     });
     envelope[64] = 0;
     gain.gain.setValueCurveAtTime(envelope, start, duration);
-    tone.connect(gain).connect(audio.destination);
+    tone.connect(gain);
+    gain.connect(audio.destination);
     tone.start(start);
     tone.stop(start + duration);
   }
 
   function unlockAudio(event) {
-    if (!sound.contains(event.target)) enableAudio(true);
+    if (event.isTrusted && !sound.contains(event.target)) enableAudio(true);
   }
-  window.addEventListener('pointerdown', unlockAudio, { passive: true });
-  window.addEventListener('pointerup', unlockAudio, { passive: true });
-  window.addEventListener('touchend', unlockAudio, { passive: true, capture: true });
-  window.addEventListener('keydown', unlockAudio);
-  if (!navigator.maxTouchPoints) enableAudio();
+  function listenForAudioGestures(target) {
+    const options = {passive: true, capture: true};
+    target.addEventListener('pointerup', unlockAudio, options);
+    target.addEventListener('touchend', unlockAudio, options);
+    target.addEventListener('click', unlockAudio, options);
+    target.addEventListener('keydown', unlockAudio, options);
+  }
+  listenForAudioGestures(window);
+  if (!hasTouch) enableAudio();
   syncAudio();
   function restoreAudio() {
     if (document.hidden) {
@@ -163,23 +183,27 @@
     document.documentElement.classList.toggle('dark', dark);
     reader.querySelector('iframe')?.contentDocument?.documentElement.classList.toggle('dark', dark);
     theme.setAttribute('aria-pressed', String(dark));
-    theme.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+    theme.title = isEnglish()
+      ? (dark ? 'Switch to light theme' : 'Switch to dark theme')
+      : (dark ? 'Включить светлую тему' : 'Включить тёмную тему');
   }
-  setTheme(deviceTheme.matches);
+  setTheme(document.documentElement.classList.contains('dark'));
   deviceTheme.addEventListener('change', event => setTheme(event.matches));
   theme.addEventListener('click', () => {
     const dark = !document.documentElement.classList.contains('dark');
     setTheme(dark);
+    try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch {}
     tick('switch');
   });
 
+  const canHover = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)');
   const hint = document.querySelector('.cover-hint');
   function hideHint() {
     hint.hidden = true;
     cube.classList.remove('has-cover-cursor');
   }
   function moveHint(event) {
-    if (event.pointerType !== 'mouse' || event.buttons || opened >= 0 ||
+    if (!canHover.matches || event.pointerType !== 'mouse' || event.buttons || opened >= 0 ||
         !event.target.closest('.portfolio-case.is-active .portfolio-cover')) return hideHint();
     hint.hidden = false;
     cube.classList.add('has-cover-cursor');
@@ -189,6 +213,7 @@
     const y = Math.max(0, Math.min(event.clientY - h / 2, innerHeight - h));
     hint.style.transform = `translate3d(${x}px,${y}px,0)`;
   }
+  canHover.addEventListener('change', hideHint);
   cube.addEventListener('pointerover', moveHint);
   cube.addEventListener('pointermove', moveHint);
   cube.addEventListener('pointerleave', hideHint);
@@ -204,7 +229,7 @@
     }
     if (!soundEnabled() || !AudioEngine) return;
     enableAudio();
-    if (audio.state === 'running') {
+    if (audio?.state === 'running') {
       pendingTick = null;
       playTick(kind);
     } else {
@@ -306,8 +331,8 @@
   function warmProject(cover) {
     if (loading() || opened >= 0 || document.hidden || navigator.connection?.saveData) return;
     // Fetch only static resources. Speculative frames would run analytics and video.
-    for (const href of [projectUrl(cover), cover.dataset.poster, 'css/portfolio-embed.css?v=3',
-      'js/portfolio-embed.js?v=4', 'css/icon-motion.css', 'js/icon-motion.js', 'js/smooth-scroll.js',
+    for (const href of [projectUrl(cover), cover.dataset.poster, 'css/portfolio-embed.css?v=4',
+      'js/portfolio-embed.js?v=4', 'css/icon-motion.css?v=touch-1', 'js/icon-motion.js', 'js/smooth-scroll.js',
       'js/case-contents.js?v=2', 'js/script.js']) {
       if (!href || hints.has(href)) continue;
       const link = document.createElement('link');
@@ -336,7 +361,7 @@
       if (active) item.removeAttribute('aria-hidden');
       else item.setAttribute('aria-hidden', 'true');
     }
-    status.textContent = `${cases[index].querySelector('h2').textContent}, ${index + 1} из ${count}`;
+    announceCase();
     for (const [i, button] of timelineItems.entries()) {
       if (i === index) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
@@ -381,7 +406,7 @@
         (desktop.matches ? offset < -1.5 || offset > 2.1 : offset < -previousRows || offset > mobileRows);
       entry.style.opacity = desktop.matches ? '' : String(Math.min(1, Math.max(0, mobileRows + 1 - offset), Math.max(0, previousRows + 1 + offset)));
       timelineItems[i].inert = Math.abs(offset) >= 2;
-      timelineItems[i].parentElement.style.setProperty('--timeline-x', `calc(50% + ${offset * 25}vw)`);
+      timelineItems[i].parentElement.style.setProperty('--timeline-x', `calc(50% + ${offset} * var(--timeline-step))`);
     }
   }
 
@@ -439,12 +464,29 @@
 
   let mobileRows = 1;
   let previousRows = 0;
-  const layout = cube.closest('.portfolio-layout');
+  function announceCase() {
+    const name = cases[activeIndex].querySelector('h2').textContent;
+    status.textContent = `${name}, ${activeIndex + 1} ${isEnglish() ? 'of' : 'из'} ${count}`;
+  }
+
+  document.addEventListener('portfolio-languagechange', () => {
+    cases.forEach((item, index) => {
+      const name = item.querySelector('h2').textContent;
+      historyItems[index].querySelector('strong').textContent = name;
+      historyItems[index].querySelector('small').textContent = item.querySelector('.portfolio-case-type').textContent;
+      const number = timelineItems[index].textContent;
+      timelineItems[index].setAttribute('aria-label', `${number} ${name}`);
+    });
+    if (opened >= 0) reader.firstElementChild?.setAttribute('aria-label', cases[opened].querySelector('h2').textContent);
+    if (activeIndex >= 0) announceCase();
+    updateSoundButton();
+    setTheme(document.documentElement.classList.contains('dark'));
+  });
   function measureHistory() {
     const space = (cube.clientHeight - covers[0].offsetHeight) / 2;
-    previousRows = space >= 164 && !desktop.matches ? 1 : 0;
-    layout.classList.toggle('has-previous-slot', previousRows === 1);
-    mobileRows = space >= 138 ? 3 : space >= 94 ? 2 : 1;
+    timeline.style.setProperty('--mobile-cover-top', `${space}px`);
+    previousRows = space >= 154 ? 1 : 0;
+    mobileRows = space >= 171 ? 3 : space >= 125 ? 2 : 1;
   }
 
   cube.classList.add('is-ready');
@@ -461,7 +503,7 @@
   // Moving the cube under a stationary cursor must not count as a hover.
   let lastHover = -Infinity;
   document.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (!canHover.matches || event.pointerType !== 'mouse') return;
     const target = event.target.closest('a, button, summary');
     const current = target?.matches('.portfolio-cover') ? cube : target;
     if (current === hovered) return;
@@ -871,11 +913,17 @@
       iframe.addEventListener('load', resolve, {once: true});
     });
     iframe.src = projectUrl(cover);
+    iframe.addEventListener('load', () => {
+      if (iframe.contentDocument) listenForAudioGestures(iframe.contentDocument);
+    });
     reader.replaceChildren(iframe);
     detail.hidden = false;
     syncPreviews();
     if (!wasOpen) turnPanel(cover, false, ready);
-    back.focus({preventScroll: true});
+    if (writeHistory || back.offsetWidth) {
+      const returnControl = back.offsetWidth ? back : homeLink;
+      returnControl.focus({preventScroll: true});
+    }
   }
 
   function syncAddress() {
@@ -893,7 +941,7 @@
     }
   });
 
-  document.querySelector('.portfolio-topbar').addEventListener('click', event => {
+  topbar.addEventListener('click', event => {
     if (transition?.closing && event.target.closest('.case-author, [aria-current]')) {
       event.preventDefault();
       return;
@@ -904,6 +952,43 @@
     showProject(-1);
   });
 
+  const menuProjects = mobileMenu.querySelector('[data-menu-projects]');
+  const menuTools = mobileMenu.querySelector('.portfolio-menu-tools');
+  const headerLinks = topbar.querySelector('.case-header-links');
+  const controls = sound.closest('.portfolio-controls');
+  const controlsHome = controls.parentElement;
+  const mobileLayout = matchMedia('(max-width: 899px)');
+
+  function placeMobileControls() {
+    if (mobileLayout.matches) {
+      menuTools.append(controls, headerLinks);
+    } else {
+      if (mobileMenu.open) mobileMenu.close();
+      controlsHome.insertBefore(controls, hint);
+      topbar.insertBefore(headerLinks, menuTrigger);
+    }
+  }
+  placeMobileControls();
+  mobileLayout.addEventListener('change', placeMobileControls);
+
+  menuTrigger.addEventListener('click', () => {
+    if (!mobileLayout.matches || mobileMenu.open) return;
+    if (opened < 0) menuProjects.setAttribute('aria-current', 'page');
+    else menuProjects.removeAttribute('aria-current');
+    mobileMenu.showModal();
+    menuTrigger.setAttribute('aria-expanded', 'true');
+    tick('switch');
+  });
+  mobileMenu.addEventListener('close', () => {
+    menuTrigger.setAttribute('aria-expanded', 'false');
+  });
+  mobileMenu.addEventListener('click', event => {
+    if (event.target === mobileMenu) mobileMenu.close();
+  });
+  menuProjects.addEventListener('click', () => {
+    mobileMenu.close();
+    if (opened >= 0) showProject(-1);
+  });
   syncAddress();
 
   function selectCase(event) {
@@ -921,7 +1006,7 @@
   timeline.addEventListener('click', selectCase);
 
   window.addEventListener('wheel', event => {
-    if (loading()) return;
+    if (loading() || mobileMenu.open) return;
     if (transition?.closing || opened >= 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (document.querySelector('.portfolio-mentions[open]')?.contains(event.target)) return;
     event.preventDefault();
@@ -950,6 +1035,7 @@
   }, { passive: false });
 
   window.addEventListener('keydown', event => {
+    if (mobileMenu.open) return;
     if (loading()) {
       if (event.key === 'Tab' || event.key === 'Escape') dismissLoader();
       return;

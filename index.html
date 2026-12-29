@@ -10,7 +10,10 @@ permalink: /
   <link rel="canonical" href="https://timurglu.github.io/portfolio/">
   <meta name="author" content="Тимур Глухов">
   <script>
-    document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches);
+    let theme;
+    try { theme = localStorage.getItem('portfolio-theme'); } catch {}
+    document.documentElement.classList.toggle('dark',
+      theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
     if (!new URLSearchParams(location.search).has('case') &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('is-loading');
@@ -23,7 +26,7 @@ permalink: /
       );
     }
   </script>
-  <title>Тимур Глухов — портфолио продуктового дизайнера</title>
+  <title data-en="Timur Gluhov — Product design portfolio">Тимур Глухов — портфолио продуктового дизайнера</title>
   <meta name="description" content="Продуктовый дизайнер с опытом работы над B2B- и B2C-продуктами в e-commerce и FinTech.">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="ru_RU">
@@ -58,8 +61,8 @@ permalink: /
   <link rel="preload" href="assets/fonts/medeo/MedeoSansVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/cases/FINTA/dashboard-cover-poster.png" as="image">
   <link rel="stylesheet" href="css/medeo.css">
-  <link rel="stylesheet" href="css/styles.css?v=case-page">
-  <link rel="stylesheet" href="css/portfolio-home.css?v=work-64">
+  <link rel="stylesheet" href="css/styles.css?v=case-page-2">
+  <link rel="stylesheet" href="css/portfolio-home.css?v=work-75">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="alternate icon" href="favicon.ico">
@@ -93,56 +96,64 @@ permalink: /
       trackLinks: true
     });
   </script>
-  <link rel="stylesheet" href="css/lucide-animated.css?v=5">
+  <link rel="stylesheet" href="css/lucide-animated.css?v=6">
   <link rel="stylesheet" href="css/portfolio-dark.css">
 </head>
 <body class="portfolio-home">
   <div class="portfolio-loader" role="status">
-    <span class="portfolio-sr-only">Загрузка портфолио</span>
+    <span class="portfolio-sr-only" data-en="Loading portfolio">Загрузка портфолио</span>
     <span class="loader-count" aria-hidden="true">000</span>
     <span class="loader-track" aria-hidden="true"></span>
   </div>
   <noscript><div><img src="https://mc.yandex.ru/watch/108725720" style="position:absolute; left:-9999px;" alt=""></div></noscript>
   <div class="portfolio-layout">
     <header class="topbar case-topbar portfolio-topbar">
-      <h1>
-        <a class="case-author" href="{{ site.baseurl }}/" rel="author">
+      <div class="portfolio-identity">
+        <a class="portfolio-profile-trigger" href="about/" aria-label="Обо мне" data-en-label="About me">
           <img class="portfolio-photo" src="assets/images/profile-photo.jpg" alt="" width="40" height="40">
-          <span>Timur Gluhov</span>
-          <span class="portfolio-role">Продуктовый дизайнер</span>
         </a>
-      </h1>
-      <nav class="case-header-links" aria-label="Ссылки портфолио">
+        <h1>
+          <a class="case-author" href="{{ site.baseurl }}/" rel="author">
+            <span>Timur Gluhov</span>
+            <span class="portfolio-role" data-en="Product designer">Продуктовый дизайнер</span>
+          </a>
+        </h1>
+      </div>
+      <nav class="case-header-links" aria-label="Ссылки портфолио" data-en-label="Portfolio links">
         <a href="mailto:gluhovtimurdm@yandex.ru"><svg class="lucide at-sign" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" pathLength="1"/><path pathLength="1" d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg><span>Email</span></a>
         <a href="https://t.me/Timurgl" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg class="lucide send" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></g><path pathLength="1" d="M -3 28 C -0.5 26.8 1.6 24.6 3.3 22 C 4.8 19.7 5.2 17.6 4.2 16.1 C 3.2 14.7 1.4 14.5 0.3 15.8 C -0.9 17.2 -0.6 19.4 1.2 20.4 C 3.4 21.5 6.4 19.4 9 15.8"/></svg><span>tg</span></a>
-        <a href="assets/timur-gluhov-cv.pdf" target="_blank" rel="noopener" aria-label="Резюме в PDF"><svg class="lucide file-text" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path pathLength="1" d="M10 9H8"/><path pathLength="1" d="M16 13H8"/><path pathLength="1" d="M16 17H8"/></svg><span>cv.pdf</span></a>
+        <a href="assets/timur-gluhov-cv.pdf" target="_blank" rel="noopener" aria-label="Резюме в PDF" data-en-label="Résumé PDF"><svg class="lucide file-text" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path pathLength="1" d="M10 9H8"/><path pathLength="1" d="M16 13H8"/><path pathLength="1" d="M16 17H8"/></svg><span>cv.pdf</span></a>
       </nav>
+      <button class="portfolio-menu-trigger" type="button" aria-label="Проекты и меню" data-en-label="Projects and menu" aria-haspopup="dialog" aria-controls="portfolio-mobile-menu" aria-expanded="false">
+        <span data-en="Projects">Проекты</span>
+        <svg class="lucide" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
     </header>
 
-    <aside class="portfolio-sections" aria-label="Навигация по кейсу">
+    <aside class="portfolio-sections" aria-label="Навигация по кейсу" data-en-label="Case study navigation">
       <button type="button" class="portfolio-detail-back" data-case-close>
         <svg class="lucide arrow-left" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
           <path d="M12 8H4m3-3L4 8l3 3"/>
         </svg>
-        <span>На главную</span>
+        <span data-en="Back to projects">На главную</span>
       </button>
       <div data-case-menu></div>
     </aside>
 
-    <nav class="portfolio-timeline" aria-label="Все кейсы">
+    <nav class="portfolio-timeline" aria-label="Все кейсы" data-en-label="All projects">
       <ol></ol>
     </nav>
 
-    <main class="portfolio-showcase" id="work" aria-label="Избранные кейсы">
+    <main class="portfolio-showcase" id="work" aria-label="Избранные кейсы" data-en-label="Selected projects">
       <div class="portfolio-cube" data-case-cube>
         <article class="portfolio-case portfolio-case--finta" data-case>
           <div class="portfolio-case-heading">
             <div>
               <h2>FINTA</h2>
-              <p class="portfolio-case-type">B2B Fintech Дашборд</p>
+              <p class="portfolio-case-type" data-en="B2B Fintech Dashboard">B2B Fintech Дашборд</p>
             </div>
           </div>
-          <a class="portfolio-cover finta-preview" href="finta/" data-poster="assets/cases/FINTA/dashboard-poster.png" aria-label="Открыть кейс FINTA">
+          <a class="portfolio-cover finta-preview" href="finta/" data-poster="assets/cases/FINTA/dashboard-poster.png" aria-label="Открыть кейс FINTA" data-en-label="Open FINTA case study">
             <video src="assets/cases/FINTA/dashboard-cover.mp4" poster="assets/cases/FINTA/dashboard-cover-poster.png"
               muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
           </a>
@@ -150,11 +161,11 @@ permalink: /
         <article class="portfolio-case portfolio-case--antiplagiat" data-case>
           <div class="portfolio-case-heading">
             <div>
-              <h2>Антиплагиат</h2>
-              <p class="portfolio-case-type">EdTech AI-ассистент</p>
+              <h2 data-en="Antiplagiat">Антиплагиат</h2>
+              <p class="portfolio-case-type" data-en="EdTech AI Assistant">EdTech AI-ассистент</p>
             </div>
           </div>
-          <a class="portfolio-cover antiplagiat-preview" href="antiplagiat/" data-poster="assets/cases/antiplagiat/assistant-demo-open-poster.jpg?v=3" aria-label="Открыть кейс Антиплагиат">
+          <a class="portfolio-cover antiplagiat-preview" href="antiplagiat/" data-poster="assets/cases/antiplagiat/assistant-demo-open-poster.jpg?v=3" aria-label="Открыть кейс Антиплагиат" data-en-label="Open Antiplagiat case study">
             <video src="assets/cases/antiplagiat/cover-chat.mp4?v=3" poster="assets/cases/antiplagiat/cover-chat.jpg?v=3"
               muted loop playsinline preload="none" aria-hidden="true"></video>
           </a>
@@ -166,7 +177,7 @@ permalink: /
               <p class="portfolio-case-type">B2B / B2C E-commerce</p>
             </div>
           </div>
-          <a class="portfolio-cover silkway-preview" href="silkway/" aria-label="Открыть кейс Silkway">
+          <a class="portfolio-cover silkway-preview" href="silkway/" aria-label="Открыть кейс Silkway" data-en-label="Open Silkway case study">
             <video src="assets/cases/silkway/task2/cover.mp4?v=2" poster="assets/cases/silkway/task2/cover.jpg?v=2"
               muted loop playsinline preload="none" aria-hidden="true"></video>
           </a>
@@ -175,10 +186,10 @@ permalink: /
           <div class="portfolio-case-heading">
             <div>
               <h2>Sber CIB</h2>
-              <p class="portfolio-case-type">B2B Fintech Аналитика</p>
+              <p class="portfolio-case-type" data-en="B2B Fintech Analytics">B2B Fintech Аналитика</p>
             </div>
           </div>
-          <a class="portfolio-cover" href="sber/" aria-label="Открыть кейс Sber CIB">
+          <a class="portfolio-cover" href="sber/" aria-label="Открыть кейс Sber CIB" data-en-label="Open Sber CIB case study">
             <img src="assets/images/prime-sber.webp" alt="Интерфейс финансовой аналитики Сбер CIB" decoding="async" loading="lazy">
           </a>
         </article>
@@ -186,49 +197,68 @@ permalink: /
           <div class="portfolio-case-heading">
             <div>
               <h2>Taxi Troika</h2>
-              <p class="portfolio-case-type">B2C Такси Приложение для водителей</p>
+              <p class="portfolio-case-type" data-en="B2C Taxi Driver App">B2C Такси Приложение для водителей</p>
             </div>
           </div>
-          <a class="portfolio-cover" href="taxi-troika/" aria-label="Открыть кейс Taxi Troika">
+          <a class="portfolio-cover" href="taxi-troika/" aria-label="Открыть кейс Taxi Troika" data-en-label="Open Taxi Troika case study">
             <img src="assets/images/prime-taxi-troika.webp" alt="Интерфейс водительского приложения Taxi Troika" decoding="async" loading="lazy">
           </a>
         </article>
       </div>
       <p class="portfolio-sr-only" data-case-status role="status" aria-live="polite"></p>
-      <section class="portfolio-detail" data-case-detail aria-label="Открытый кейс" hidden>
+      <section class="portfolio-detail" data-case-detail aria-label="Открытый кейс" data-en-label="Open case study" hidden>
         <div class="portfolio-reader"></div>
       </section>
     </main>
 
     <footer class="portfolio-contact" id="contact">
-      <section class="portfolio-profile" id="hero" aria-label="О дизайнере">
-        <p class="portfolio-bio">Более 3&nbsp;лет работаю с&nbsp;B2B- и&nbsp;B2C-продуктами в&nbsp;e-commerce и&nbsp;финтехе.</p>
+      <section class="portfolio-profile" id="hero" aria-label="О дизайнере" data-en-label="About the designer">
+        <p class="portfolio-bio" data-en="I’ve spent over three years designing B2B and B2C products in e-commerce and fintech.">Более 3&nbsp;лет работаю с&nbsp;B2B- и&nbsp;B2C-продуктами в&nbsp;e-commerce и&nbsp;финтехе.</p>
       </section>
-      <p>Открыт к&nbsp;новым проектам</p>
+      <p data-en="Open to new projects">Открыт к&nbsp;новым проектам</p>
       <details class="portfolio-mentions">
-        <summary><svg class="lucide chevron-down" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Упоминания</span></summary>
+        <summary><svg class="lucide chevron-down" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span data-en="Mentions">Упоминания</span></summary>
         <div class="portfolio-mentions-links">
-          <a href="https://www.instagram.com/reel/DMGOGuWoJtP/?igsh=MTNsdzd3YWExYXE4eg==" target="_blank" rel="noopener noreferrer">Дизайн батл Perasperadastra</a>
-          <a href="https://vk.com/wall-13549015_4910" target="_blank" rel="noopener noreferrer">Спикер на медиа школе</a>
+          <a href="https://www.instagram.com/reel/DMGOGuWoJtP/?igsh=MTNsdzd3YWExYXE4eg==" target="_blank" rel="noopener noreferrer" data-en="Perasperadastra Design Battle">Дизайн батл Perasperadastra</a>
+          <a href="https://vk.com/wall-13549015_4910" target="_blank" rel="noopener noreferrer" data-en="Guest speaker at Media School">Спикер на медиа школе</a>
         </div>
       </details>
     </footer>
-    <div class="portfolio-controls" role="group" aria-label="Настройки интерфейса">
-      <button class="portfolio-sound" type="button" aria-pressed="true" aria-label="Звук интерфейса" title="Выключить звук">
+    <div class="portfolio-controls" role="group" aria-label="Настройки интерфейса" data-en-label="Interface settings">
+      <button class="portfolio-sound" type="button" aria-pressed="true" aria-label="Звук интерфейса" data-en-label="Interface sounds" title="Выключить звук">
         <svg class="lucide audio-lines" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
         snd
       </button>
-      <button class="portfolio-theme" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Включить тёмную тему"></button>
+      <button class="portfolio-theme" type="button" aria-label="Тёмная тема" data-en-label="Dark mode" aria-pressed="false" title="Включить тёмную тему"></button>
+      <button class="portfolio-language" type="button" data-language-toggle aria-label="Переключить на английский">RU</button>
     </div>
-    <span class="cover-hint" hidden aria-hidden="true">ПОСМОТРЕТЬ</span>
+    <span class="cover-hint" hidden aria-hidden="true" data-en="VIEW PROJECT">ПОСМОТРЕТЬ</span>
 
   </div>
+
+  <dialog class="portfolio-mobile-menu" id="portfolio-mobile-menu" aria-label="Меню портфолио" data-en-label="Portfolio menu">
+    <div class="portfolio-menu-panel" tabindex="-1" autofocus>
+      <nav class="portfolio-menu-links" aria-label="Разделы портфолио" data-en-label="Portfolio sections">
+        <button type="button" data-menu-projects>
+          <span data-en="Projects">Проекты</span><small data-en="Selected work">Избранные рабочие кейсы</small>
+        </button>
+        <a href="about/">
+          <span data-en="About">Обо мне</span><small data-en="Experience and résumé">Опыт работы и резюме</small>
+        </a>
+        <a href="communication/">
+          <span data-en="Gallery">Галерея</span><small data-en="Communication design">Коммуникационный дизайн</small>
+        </a>
+      </nav>
+      <div class="portfolio-menu-tools" aria-label="Настройки и контакты" data-en-label="Settings and contact links" role="group"></div>
+    </div>
+  </dialog>
 
   <script>
     if (document.documentElement.classList.contains('is-loading')) {
       document.querySelector('.finta-preview video').preload = 'auto';
     }
   </script>
-  <script src="js/portfolio-home.js?v=work-64" defer></script>
+  <script src="js/portfolio-language.js?v=1" defer></script>
+  <script src="js/portfolio-home.js?v=work-75" defer></script>
 </body>
 </html>
